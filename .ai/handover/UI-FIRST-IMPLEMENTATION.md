@@ -57,3 +57,9 @@
 
 - Candidate `eb8f3d572e6d09fc052caf9634b9473671170e07`, verified re-review packet `a2e13ff497b51b07b93876ef6e245a620c71bee794ce9c58761e2d52c713c8d9`. The handoff correction passed independent UX review; read/search findings and command-capable checks are recorded separately in `.ai/evidence/UI-001/review/UX.md`. No visual gate passed; routine closure is delegated.
 - Writer released: yes. Next in M1: UI-002 (#17), route, navigation and accessible-state patterns; both UI-001 and PLAN-003 are accepted.
+
+## UI-002 — intake
+
+- Full issue #17 and embedded prompt fetched, pinned plan unchanged. Accepted dependencies UI-001 and PLAN-003. Starting revision `f97b67d4c998418690c17f3a09146092d5843192`.
+- Reuse the S01-S21/X01-X10 screen specifications, protected gallery and D06, the PLAN-003 ports/states and the UI-001 comparison and icon proposals. No existing navigation/component proposal to replace. Route map traces destinations and unresolved entries; component patterns trace focus, continuation, retry and bilingual reflow. Carry the S06 selection finding and related unresolved S03/S13 behavior from UI-001; no new designs or production code.
+- Both writers released: `ux-designer` (`a946317e-4307-4615-9835-9a997a1c5731`) and `business-analyst` (`ac8fb587-b5d4-4b59-bd8f-75bb7f8fbee4`). Packet `ea62fbdc81e2f9474b80ac4d413944d00eba714fde4836926c8b6af0bd091196` verified. Static source-link, route/state and fixture checks passed. Proposal SHA-256: route map `d7a7bc323e6732dc6dd2fb18f8d72087226dba4250604ae22f1a69a2cee00c0f`, state patterns `716d5336262b4b56cec9d847ccffd005dac46225114f021d45ead5394ae360f2`. Next: independent UX review of exact result.
