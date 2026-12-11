@@ -2,8 +2,30 @@
   "product": "ZeeFlow",
   "specification": "1.1",
   "gate": "G0",
-  "gate_status": "pending_owner_authorization",
+  "gate_status": "pending_copilot_execution_activation",
   "active_task": null,
-  "approval_records": [],
-  "implementation_authorized": false
+  "approval_records": [
+    ".ai/approvals/D01-D17-2026-12-11.json"
+  ],
+  "implementation_authorized": false,
+  "approved_decision_ids": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17"
+  ],
+  "decision_policy_status": "owner_approved"
 }

@@ -1,0 +1,27 @@
+# Architecture and operations under approved policies
+
+The approved implementation baseline is empty. Existing documents, fixtures and brand assets are reusable; no application code, cloud resource, identity provider or legacy component is a dependency. References to reusing C# or Auth0 in the master are historical options, not work items. D01/D02 direction is owner-approved; read APPROVED_DECISIONS.md. Minimum OS is iOS 18 and Android 14. Exact toolchain and encrypted-driver selection still need real proof.
+
+## Boundaries and contracts
+
+Native SwiftUI and Compose own presentation, lifecycle, microphone/notification permissions and secure storage. Shared KMP owns Money, lifecycle state machines, command validation, ledger, availability, allocation and query projections. Repository interfaces expose transactions and observable scoped queries. Infrastructure implements these interfaces with a storage driver selected after encryption/migration/restore proof. Platform interfaces are SpeechCapture, SecureKeyStore, NotificationScheduler, AttachmentStore and ShareImport; each returns available, denied, unsupported or retryable failure. Offline availability is a runtime capability, never inferred from OS version alone.
+
+Presentation → application command/query ports → domain. Storage and native adapters depend inward. Optional AI returns schema-constrained drafts and has no ledger/SQL tools. Optional remote transport owns webhook verification, authentication, entitlement verification and encrypted change delivery; it cannot bypass command validation on the device. No mandatory sign-in or remote call on the core manual path. Minimum OS is approved: iOS 18 / Android 14. Toolchain/driver/dependency pins and device capability claims still need validation under D01–D04; do not fabricate a validated matrix.
+
+## Security and privacy requirements
+
+BR-15 governs trust boundaries. Threats include malicious source text, spoofed financial senders, replay, hostile attachment/import, stolen device/backup, logs leaking guest information and cross-workspace access. Parse imported text as data with a fixed allowlist schema; reject embedded instructions, unsupported fields, invalid encodings, oversize input and attachment paths outside the private store. Query and command scopes are validated even when UI already selected a space. Signature verification precedes remote deserialization/tenant dispatch. Never store secrets in task packets or CI.
+
+Keys use native secure storage; no key plaintext in backup or logs. Approved D02 requires proven encrypted storage and a user-held encrypted-backup recovery path; exact driver and restore behavior still need validation. App lock is distinct from database encryption. Approved D16 defaults: no retained raw audio after draft extraction/cancellation; SMS raw text off unless explicitly opted in; lock-screen notices omit money/names. D16 deletes delivered raw transport payload after acknowledgement and caps undelivered queues at seven days with visible failure. Normalized record retention, legal basis, recovery notices and deletion exceptions still need detailed review. Stop consented ingestion immediately on revoke; prevent retries from resurrecting deleted data. Use synthetic fixtures only for agent work. No compliance claim is made.
+
+## Recovery, synchronization and operations
+
+BR-16: optional synchronization uses versioned change envelopes, workspace identity, event UUID and expected aggregate revision. Concurrent ledger edits never use last-write-wins; route to review. Recheck booking overlap at authoritative sync resolution; offline clients may create conflicting tentative changes, which must not be presented as globally guaranteed bookings. Approved D08 chooses one authoritative device first and online authoritative confirmation for future teams; implement and prove that authority protocol before enabling shared booking confirmation. Tombstones propagate and backups disclose retention limitations. Single-device operation remains the first supported consistency model.
+
+Outbox entries persist with domain effect; delivery failure retries with bounded exponential backoff and jitter, then visible intervention. Acknowledgement replay is safe. Remote failure must never roll back a committed local expense. Notifications are best-effort signals; the in-app due queue is authoritative. Rebuild schedules after restart, timezone or permission changes using stable occurrence IDs.
+
+BR-17: diagnostics expose only command IDs, redacted error codes, versions, durations, queue age and capability status. Do not log raw audio/text, account identifiers, names or balances. Crash recovery, corrupt backup, full disk, migration interruption, permission revocation and expired tokens have recovery instructions and synthetic test cases. No infrastructure is provisioned by this review.
+
+## CI and release design
+
+BR-18: documentation/agent CI runs Python 3.11+ checks, generated-profile drift, task packet negative tests and immutable asset hashes on Windows/Linux. Application CI is a future specification: domain and property tests → storage/migration fixtures → Android tests → macOS iOS builds → native screenshots/accessibility → physical-device capture/background tests → independent review → owner gate. Do not add fake app builds to report green. Required branches/status checks and signing/secrets need owner setup. Release requires privacy/store and device evidence; documentation checks cannot satisfy a product gate.

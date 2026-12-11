@@ -1,0 +1,937 @@
+{
+  "baseline": "d022523cc4fa0218daced514491fc97038623c58",
+  "file_count": 133,
+  "files": [
+    {
+      "path": ".agents/skills/feasibility-gate/SKILL.md",
+      "git_blob_sha": "329a5fac09df0d5ec439feab30258533b519090a",
+      "bytes": 304,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".agents/skills/financial-integrity/SKILL.md",
+      "git_blob_sha": "f125c60716e486f188cbf6eef48ec7817ab64844",
+      "bytes": 300,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".agents/skills/handover/SKILL.md",
+      "git_blob_sha": "9f184928484a1b328c0258ea83ca5c4e1e2e961a",
+      "bytes": 252,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".agents/skills/independent-review/SKILL.md",
+      "git_blob_sha": "3b3d0b525abb03eda9f9a7fa0a706d08ff97652a",
+      "bytes": 247,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".agents/skills/native-ui-fidelity/SKILL.md",
+      "git_blob_sha": "a35e1da199764b0bbe84a58d42cc64afddba8f3e",
+      "bytes": 302,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".agents/skills/security-privacy/SKILL.md",
+      "git_blob_sha": "b6e4605f1b4af915d198eed8fdcb3fa4d1f8325c",
+      "bytes": 267,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/PROTOCOL.md",
+      "git_blob_sha": "39b4fe978df5e41a9ae362e45cb516c41a2a7c10",
+      "bytes": 2473,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/approvals/README.md",
+      "git_blob_sha": "88a95154d154227cedbce0a58d0e9f5373a247bb",
+      "bytes": 217,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/evidence/README.md",
+      "git_blob_sha": "17e2118b17c1eaefc893b1fab0cd6efe882adc70",
+      "bytes": 128,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/handover/TEMPLATE.md",
+      "git_blob_sha": "6aa4485ac78c080c850f67837e10893dc670833f",
+      "bytes": 448,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles.json",
+      "git_blob_sha": "9a97d2dab56ccd6757961c01fc8a7354e65fed3a",
+      "bytes": 2986,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/android-engineer.md",
+      "git_blob_sha": "f3c33dba6c5ec23a41cbbc67b4e013c6e78778e9",
+      "bytes": 350,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/architect.md",
+      "git_blob_sha": "a76dd6e89ea858079104dbf3a8ac7b0a31ba3108",
+      "bytes": 357,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/backend-engineer.md",
+      "git_blob_sha": "1ba8dbd56596477f63c042322c2e9173fc19fb90",
+      "bytes": 373,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/documentation-engineer.md",
+      "git_blob_sha": "f907e18853c80b9c541c5e2ece7642e2a2116b04",
+      "bytes": 347,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/financial-engineer.md",
+      "git_blob_sha": "70ee24cee968719f9a8d5926c33ed5d8346c819e",
+      "bytes": 371,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/intelligence-engineer.md",
+      "git_blob_sha": "f4490485d89be307f826d075b3b17d878587f288",
+      "bytes": 370,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/ios-engineer.md",
+      "git_blob_sha": "c8984aa5aa256a61c276b5358aaf6d587735f2d6",
+      "bytes": 355,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/kmp-engineer.md",
+      "git_blob_sha": "6a274ddf36347a89a6db5c4fb24316a3db46349b",
+      "bytes": 343,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/orchestrator.md",
+      "git_blob_sha": "b1f0f18f89975d41600f22d22f6d8f9a29c6b77b",
+      "bytes": 342,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/planner.md",
+      "git_blob_sha": "5bf3919e53b706fb97c00bb67563781e0b74dc23",
+      "bytes": 375,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/product-owner-proxy.md",
+      "git_blob_sha": "291f171c0ba16cd9c7b136a97feee9ebb96315cc",
+      "bytes": 397,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/qa-engineer.md",
+      "git_blob_sha": "55e5c9d4b946f2955022b8958d63b46b97cef940",
+      "bytes": 376,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/release-reviewer.md",
+      "git_blob_sha": "856bd60d8088eabf951d3d07d015c4f07b510256",
+      "bytes": 371,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/rental-crm-engineer.md",
+      "git_blob_sha": "9f62830011d88b3aaf1e07e2cac7aa4af586b56b",
+      "bytes": 353,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/security-reviewer.md",
+      "git_blob_sha": "131f1b3c257484e806a594126e12ed66af47c677",
+      "bytes": 385,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/roles/ux-reviewer.md",
+      "git_blob_sha": "cf417bd28a95140d217b10dc1cf5595ae03601ce",
+      "bytes": 386,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/state/project.json",
+      "git_blob_sha": "421a7ef4ad99138f3ddc6262635d94ec11405f80",
+      "bytes": 204,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/tasks/G0-001.md",
+      "git_blob_sha": "f30a49d496ee66589dcb4e975b4fc234e1c2eb62",
+      "bytes": 1284,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".ai/tasks/TEMPLATE.md",
+      "git_blob_sha": "bf3423371ce391254f1155c3637aaaa995457e41",
+      "bytes": 278,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/android-engineer.md",
+      "git_blob_sha": "b317c48f6763fd4f7b7e30daa343c66ccdc3c037",
+      "bytes": 630,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/architect.md",
+      "git_blob_sha": "0fd3ad72b279e1fae2f3267611af56c64899d0fa",
+      "bytes": 612,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/backend-engineer.md",
+      "git_blob_sha": "01f3988e5c78def3603f302e1d2dda42755483c3",
+      "bytes": 676,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/documentation-engineer.md",
+      "git_blob_sha": "b20525da2789379d7d89140df70afad52e24220e",
+      "bytes": 630,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/financial-engineer.md",
+      "git_blob_sha": "5174f9b811e2268d35b8b8fced2be3ce0d9e425e",
+      "bytes": 674,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/intelligence-engineer.md",
+      "git_blob_sha": "986b2b38ca45241a85fe3b6009e51c9e2cafb7cb",
+      "bytes": 675,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/ios-engineer.md",
+      "git_blob_sha": "6721920d97201bbe0e1f49aca32719e5d68c3592",
+      "bytes": 636,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/kmp-engineer.md",
+      "git_blob_sha": "11c7d6e3f74abc4cdf55302650e18124c6bafbc3",
+      "bytes": 612,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/orchestrator.md",
+      "git_blob_sha": "1eea88a6bac16a778b135c9a20dc45c161f7d114",
+      "bytes": 609,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/planner.md",
+      "git_blob_sha": "6e005c5154d15a1d7e3a30a0098bebd3dabcdabc",
+      "bytes": 646,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/product-owner-proxy.md",
+      "git_blob_sha": "75586f13ee5290126f9203d3172627b720a17ed5",
+      "bytes": 702,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/qa-engineer.md",
+      "git_blob_sha": "a79dca2fb99a718dd77c79c64cda1a905509e375",
+      "bytes": 652,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/release-reviewer.md",
+      "git_blob_sha": "8c9f2e63e8dc465c66fcae0bfa7cc3de58a61d60",
+      "bytes": 647,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/rental-crm-engineer.md",
+      "git_blob_sha": "dede11c1d9b0e168cfc19f9d048136cb3ee1425f",
+      "bytes": 639,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/security-reviewer.md",
+      "git_blob_sha": "e93b1adf93f257c14d44cd78234737035ae91636",
+      "bytes": 676,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".claude/agents/ux-reviewer.md",
+      "git_blob_sha": "929e3fb53d5e4188d2536f7b5d3b02f0aee65c4e",
+      "bytes": 672,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/android-engineer.toml",
+      "git_blob_sha": "3c825aef6fd670e12c6819996b22e8f501d9a458",
+      "bytes": 662,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/architect.toml",
+      "git_blob_sha": "b2c675a557117c53cea4f3b259e722a5cb988acd",
+      "bytes": 644,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/backend-engineer.toml",
+      "git_blob_sha": "f23cd76ac12546718614e030a0aebf64a3d877e1",
+      "bytes": 708,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/documentation-engineer.toml",
+      "git_blob_sha": "4540dc811086729c5f73d5530f576d60455f8784",
+      "bytes": 662,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/financial-engineer.toml",
+      "git_blob_sha": "e0be983b4abbac3f0b8d398c0c8f536d09ced2f0",
+      "bytes": 706,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/intelligence-engineer.toml",
+      "git_blob_sha": "e8456916ecdfebc5647b5b1b74ed44eea7360902",
+      "bytes": 707,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/ios-engineer.toml",
+      "git_blob_sha": "787e47b6b8e2079d3e376ca056c9e8d320fff720",
+      "bytes": 668,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/kmp-engineer.toml",
+      "git_blob_sha": "c12f6cbb67c10b3b94c787555f7707b15786eaef",
+      "bytes": 644,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/orchestrator.toml",
+      "git_blob_sha": "8cc1a04e473e69a8e1a8b6b5cae7c33980cc572e",
+      "bytes": 641,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/planner.toml",
+      "git_blob_sha": "a51933f45ba9d3b5e82d360485ffa36dcdfa1a4f",
+      "bytes": 678,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/product-owner-proxy.toml",
+      "git_blob_sha": "0238486971fd3f05a09e5ed768112996e813bd2e",
+      "bytes": 734,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/qa-engineer.toml",
+      "git_blob_sha": "4a2b1814cc89fa5b8d5fcbaf7f2cc00636f2e18a",
+      "bytes": 684,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/release-reviewer.toml",
+      "git_blob_sha": "97111f0fed91c7bcc62097d99c2ead491df47c91",
+      "bytes": 679,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/rental-crm-engineer.toml",
+      "git_blob_sha": "87745e5e14f13d13f4bd7973f52e7f4146a38e25",
+      "bytes": 671,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/security-reviewer.toml",
+      "git_blob_sha": "483e5dc73aad3f51e992850a273929ce4b70ce72",
+      "bytes": 708,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/agents/ux-reviewer.toml",
+      "git_blob_sha": "b776bcc7f2a9bbb0ba297331e79908695f53e006",
+      "bytes": 704,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".codex/config.toml",
+      "git_blob_sha": "c46e764b741418243d96027e7513b1827ed7ff92",
+      "bytes": 39,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/android-engineer.agent.md",
+      "git_blob_sha": "b317c48f6763fd4f7b7e30daa343c66ccdc3c037",
+      "bytes": 630,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/architect.agent.md",
+      "git_blob_sha": "0fd3ad72b279e1fae2f3267611af56c64899d0fa",
+      "bytes": 612,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/backend-engineer.agent.md",
+      "git_blob_sha": "01f3988e5c78def3603f302e1d2dda42755483c3",
+      "bytes": 676,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/documentation-engineer.agent.md",
+      "git_blob_sha": "b20525da2789379d7d89140df70afad52e24220e",
+      "bytes": 630,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/financial-engineer.agent.md",
+      "git_blob_sha": "5174f9b811e2268d35b8b8fced2be3ce0d9e425e",
+      "bytes": 674,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/intelligence-engineer.agent.md",
+      "git_blob_sha": "986b2b38ca45241a85fe3b6009e51c9e2cafb7cb",
+      "bytes": 675,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/ios-engineer.agent.md",
+      "git_blob_sha": "6721920d97201bbe0e1f49aca32719e5d68c3592",
+      "bytes": 636,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/kmp-engineer.agent.md",
+      "git_blob_sha": "11c7d6e3f74abc4cdf55302650e18124c6bafbc3",
+      "bytes": 612,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/orchestrator.agent.md",
+      "git_blob_sha": "1eea88a6bac16a778b135c9a20dc45c161f7d114",
+      "bytes": 609,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/planner.agent.md",
+      "git_blob_sha": "6e005c5154d15a1d7e3a30a0098bebd3dabcdabc",
+      "bytes": 646,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/product-owner-proxy.agent.md",
+      "git_blob_sha": "75586f13ee5290126f9203d3172627b720a17ed5",
+      "bytes": 702,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/qa-engineer.agent.md",
+      "git_blob_sha": "a79dca2fb99a718dd77c79c64cda1a905509e375",
+      "bytes": 652,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/release-reviewer.agent.md",
+      "git_blob_sha": "8c9f2e63e8dc465c66fcae0bfa7cc3de58a61d60",
+      "bytes": 647,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/rental-crm-engineer.agent.md",
+      "git_blob_sha": "dede11c1d9b0e168cfc19f9d048136cb3ee1425f",
+      "bytes": 639,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/security-reviewer.agent.md",
+      "git_blob_sha": "e93b1adf93f257c14d44cd78234737035ae91636",
+      "bytes": 676,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/agents/ux-reviewer.agent.md",
+      "git_blob_sha": "929e3fb53d5e4188d2536f7b5d3b02f0aee65c4e",
+      "bytes": 672,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "git_blob_sha": "1fe94ab18fe3924e6680a0bbc9e412bbc0799fa7",
+      "bytes": 150,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": "AGENTS.md",
+      "git_blob_sha": "830a948b2ba1aafe7e1570f2508d825d51165e12",
+      "bytes": 2864,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": "CLAUDE.md",
+      "git_blob_sha": "e1527b21d02eedf93b282b0f402c703ac70b9dd8",
+      "bytes": 268,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": "MANIFEST.json",
+      "git_blob_sha": "b35a10d36e3ad2dc80b2e02cd84772346f753d3f",
+      "bytes": 2152,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "4f4cf4abc705eeee187691313e58440414f3da74",
+      "bytes": 663,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": "START_HERE.md",
+      "git_blob_sha": "6fadb47c6770256f1ef7b2ff14d797c0db585137",
+      "bytes": 558,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": "docs/README.md",
+      "git_blob_sha": "519feee809f69f16f741312cb3ce1f3d145f296a",
+      "bytes": 1416,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": "docs/archive/README.md",
+      "git_blob_sha": "cba3559df42df55b7aa5acca41403ed7154d87cc",
+      "bytes": 392,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/ZeeFlow_Strict_Implementation_Blueprint_v0.2.docx",
+      "git_blob_sha": "fe4bff21ca3a20fdb87b9729ebb48bdb9c64c31a",
+      "bytes": 1916844,
+      "method": "OOXML paragraphs/tables extracted locally; embedded media preserved; no page-layout audit",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/ZeeFlow_Technical_Architecture.docx",
+      "git_blob_sha": "861527f565a84a9847d903b74a4df7c8827c9497",
+      "bytes": 444894,
+      "method": "OOXML paragraphs/tables extracted locally; embedded media preserved; no page-layout audit",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/HISTORICAL_AGENT_INSTRUCTIONS.md",
+      "git_blob_sha": "806b4d541daf8ae1a4e557956ea5dc7bc8c666e2",
+      "bytes": 10556,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/reference.html",
+      "git_blob_sha": "09e96981e4235ad8bb20134b362b35ac3161b339",
+      "bytes": 24603,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screen_overview.png",
+      "git_blob_sha": "50709d87424c8a7de6c11efbb93735c6623e50c0",
+      "bytes": 386137,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S01.png",
+      "git_blob_sha": "731b5f0df5518be38c831490a7a7c6ddf78e0ac6",
+      "bytes": 139432,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S02.png",
+      "git_blob_sha": "42d62cc546baa4182f4b5638b87b924705634ad1",
+      "bytes": 135706,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S03.png",
+      "git_blob_sha": "152dc5644a697b850267b35369365b16fd8e1995",
+      "bytes": 104555,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S04.png",
+      "git_blob_sha": "244ddb32fc402b091117a8f58bb4dc937a2df647",
+      "bytes": 113213,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S05.png",
+      "git_blob_sha": "de42a7e03e57d262d28365b066800a8080a884df",
+      "bytes": 90205,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S06.png",
+      "git_blob_sha": "28d9a1e7cd53a7bad372d348b473d74a4be3a3e3",
+      "bytes": 118695,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S07.png",
+      "git_blob_sha": "13974c6ab1563e47889d2aad88e415b8af60e5cd",
+      "bytes": 113352,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S08.png",
+      "git_blob_sha": "cde515683d327debdf9a38195e45bbbbc49f7c3a",
+      "bytes": 129967,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S09.png",
+      "git_blob_sha": "b50941f14d23c66c41381b280d1d5cd12aa1f49d",
+      "bytes": 99993,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S10.png",
+      "git_blob_sha": "b1d88b882bc7c7b46fec96afbb011c5f7eb6fc29",
+      "bytes": 113040,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S11.png",
+      "git_blob_sha": "555006c176b9d7ebb457c4199ee4d14ade8d310a",
+      "bytes": 118191,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S12.png",
+      "git_blob_sha": "c460892a330b8f6a677bfe0add71b9d3a2de3407",
+      "bytes": 112265,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/screens/S13.png",
+      "git_blob_sha": "9e4db426632570f2ae0130354198d811331a44f3",
+      "bytes": 117138,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/archive/original-design/tokens.json",
+      "git_blob_sha": "695afe0ed554d76d06be4b5bb8ccd387a2bc92a9",
+      "bytes": 951,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/brand/BRAND_CONTRACT.md",
+      "git_blob_sha": "c39cbb8ed39b15324327d41984e5d8d85fcc60c3",
+      "bytes": 477,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/brand/ZeeFlow_Approved_Logo.png",
+      "git_blob_sha": "a7d852438b34c1ac44ad2acdb24a351f074186d4",
+      "bytes": 732698,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/brand/ZeeFlow_Logo_Trimmed.png",
+      "git_blob_sha": "2b1fa20588ec2b7bc4ef9238a1a1e4957cdff67d",
+      "bytes": 399851,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/delivery/GREENFIELD.md",
+      "git_blob_sha": "fbb215d89fa8018daf802d0e79c0d96cb3049262",
+      "bytes": 3715,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": "docs/design/UI_IMPLEMENTATION_CONTRACT.md",
+      "git_blob_sha": "72013c7706f1b8e14639c28256c735f48add86f2",
+      "bytes": 10897,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/ZeeFlow_Logo.png",
+      "git_blob_sha": "2b1fa20588ec2b7bc4ef9238a1a1e4957cdff67d",
+      "bytes": 399851,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/reference.html",
+      "git_blob_sha": "06851da6ef631014dfff5b31207b3f54e2f21b4d",
+      "bytes": 24717,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screen_overview.png",
+      "git_blob_sha": "89adf22ecbdcc72a12d7f55811fa6f8028b046f6",
+      "bytes": 388079,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S01.png",
+      "git_blob_sha": "a38f56bcf8c542646716154ad0194c6c33315d05",
+      "bytes": 166338,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S02.png",
+      "git_blob_sha": "42d62cc546baa4182f4b5638b87b924705634ad1",
+      "bytes": 135706,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S03.png",
+      "git_blob_sha": "152dc5644a697b850267b35369365b16fd8e1995",
+      "bytes": 104555,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S04.png",
+      "git_blob_sha": "244ddb32fc402b091117a8f58bb4dc937a2df647",
+      "bytes": 113213,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S05.png",
+      "git_blob_sha": "de42a7e03e57d262d28365b066800a8080a884df",
+      "bytes": 90205,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S06.png",
+      "git_blob_sha": "28d9a1e7cd53a7bad372d348b473d74a4be3a3e3",
+      "bytes": 118695,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S07.png",
+      "git_blob_sha": "13974c6ab1563e47889d2aad88e415b8af60e5cd",
+      "bytes": 113352,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S08.png",
+      "git_blob_sha": "cde515683d327debdf9a38195e45bbbbc49f7c3a",
+      "bytes": 129967,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S09.png",
+      "git_blob_sha": "b50941f14d23c66c41381b280d1d5cd12aa1f49d",
+      "bytes": 99993,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S10.png",
+      "git_blob_sha": "b1d88b882bc7c7b46fec96afbb011c5f7eb6fc29",
+      "bytes": 113040,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S11.png",
+      "git_blob_sha": "555006c176b9d7ebb457c4199ee4d14ade8d310a",
+      "bytes": 118191,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S12.png",
+      "git_blob_sha": "c460892a330b8f6a677bfe0add71b9d3a2de3407",
+      "bytes": 112265,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/screens/S13.png",
+      "git_blob_sha": "cc865cb1361759f838f19bcd715622e07ab62583",
+      "bytes": 126181,
+      "method": "Inventoried and hashed; active S01-S13 visually reviewed via overview, not native/device fidelity validation",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/design/tokens.json",
+      "git_blob_sha": "695afe0ed554d76d06be4b5bb8ccd387a2bc92a9",
+      "bytes": 951,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/governance/SOURCE_MANIFEST_v1.1.json",
+      "git_blob_sha": "dc514b310bca0b5fe05b20beebe7c3fe6ab027c8",
+      "bytes": 661,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": "docs/product/MASTER_BLUEPRINT_TEXT.md",
+      "git_blob_sha": "767f5f880a47353549fd9b99a21d40c5f34c7fd7",
+      "bytes": 41745,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "docs/product/ZeeFlow_Master_Product_Blueprint_v1.1.docx",
+      "git_blob_sha": "8f78045421c6058be535504d387635b4f2082b31",
+      "bytes": 1925594,
+      "method": "OOXML paragraphs/tables extracted locally; embedded media preserved; no page-layout audit",
+      "disposition": "preserve reference"
+    },
+    {
+      "path": "scripts/agent_sync.py",
+      "git_blob_sha": "eee3983857ba8d195e4bdd51877d19bbc573dea5",
+      "bytes": 1795,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    },
+    {
+      "path": "scripts/package_check.py",
+      "git_blob_sha": "e5f8dfcd0d928fc73536db399d634f1f5a9a839f",
+      "bytes": 1163,
+      "method": "Connector UTF-8 content read; local checkout cross-check",
+      "disposition": "preserve or remediate governance/tooling"
+    }
+  ]
+}

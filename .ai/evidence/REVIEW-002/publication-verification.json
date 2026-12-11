@@ -1,0 +1,293 @@
+{
+  "source_revision": "10a6b33cf9603d00e8b6994beba69e573b627e5b",
+  "verified_issues": 41,
+  "issues": [
+    {
+      "id": "ROOT",
+      "number": 2,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": null
+    },
+    {
+      "id": "F00",
+      "number": 3,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M0 \u2014 Review and UI readiness"
+    },
+    {
+      "id": "F01",
+      "number": 4,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "F02",
+      "number": 5,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "F03",
+      "number": 6,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "F04",
+      "number": 7,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M2 \u2014 Extended UI and visual review"
+    },
+    {
+      "id": "F05",
+      "number": 8,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M2 \u2014 Extended UI and visual review"
+    },
+    {
+      "id": "F06",
+      "number": 9,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M3 \u2014 Future native UI first"
+    },
+    {
+      "id": "F07",
+      "number": 10,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M4 \u2014 Future domain integration"
+    },
+    {
+      "id": "F08",
+      "number": 11,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M5 \u2014 Future optional services"
+    },
+    {
+      "id": "F09",
+      "number": 12,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M6 \u2014 Future release gates"
+    },
+    {
+      "id": "PLAN-001",
+      "number": 13,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M0 \u2014 Review and UI readiness"
+    },
+    {
+      "id": "PLAN-002",
+      "number": 14,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M0 \u2014 Review and UI readiness"
+    },
+    {
+      "id": "PLAN-003",
+      "number": 15,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M0 \u2014 Review and UI readiness"
+    },
+    {
+      "id": "UI-001",
+      "number": 16,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "UI-002",
+      "number": 17,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "UI-003",
+      "number": 18,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "UI-004",
+      "number": 19,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "UI-005",
+      "number": 20,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "UI-006",
+      "number": 21,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "UI-007",
+      "number": 22,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "UI-008",
+      "number": 23,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "UI-009",
+      "number": 24,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M1 \u2014 UI specification first"
+    },
+    {
+      "id": "UI-010",
+      "number": 25,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M2 \u2014 Extended UI and visual review"
+    },
+    {
+      "id": "UI-011",
+      "number": 26,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M2 \u2014 Extended UI and visual review"
+    },
+    {
+      "id": "UI-012",
+      "number": 27,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M2 \u2014 Extended UI and visual review"
+    },
+    {
+      "id": "UI-013",
+      "number": 28,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M2 \u2014 Extended UI and visual review"
+    },
+    {
+      "id": "UI-014",
+      "number": 29,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M2 \u2014 Extended UI and visual review"
+    },
+    {
+      "id": "UI-015",
+      "number": 30,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M2 \u2014 Extended UI and visual review"
+    },
+    {
+      "id": "APP-001",
+      "number": 31,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M3 \u2014 Future native UI first"
+    },
+    {
+      "id": "APP-002",
+      "number": 32,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M3 \u2014 Future native UI first"
+    },
+    {
+      "id": "APP-003",
+      "number": 33,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M3 \u2014 Future native UI first"
+    },
+    {
+      "id": "APP-004",
+      "number": 34,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M3 \u2014 Future native UI first"
+    },
+    {
+      "id": "INT-001",
+      "number": 35,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M4 \u2014 Future domain integration"
+    },
+    {
+      "id": "INT-002",
+      "number": 36,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M4 \u2014 Future domain integration"
+    },
+    {
+      "id": "INT-003",
+      "number": 37,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M4 \u2014 Future domain integration"
+    },
+    {
+      "id": "SVC-001",
+      "number": 38,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M5 \u2014 Future optional services"
+    },
+    {
+      "id": "SVC-002",
+      "number": 39,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M5 \u2014 Future optional services"
+    },
+    {
+      "id": "SVC-003",
+      "number": 40,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M5 \u2014 Future optional services"
+    },
+    {
+      "id": "REL-001",
+      "number": 41,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M6 \u2014 Future release gates"
+    },
+    {
+      "id": "REL-002",
+      "number": 42,
+      "content_matches_pinned_source": true,
+      "assignees": 0,
+      "milestone": "M6 \u2014 Future release gates"
+    }
+  ]
+}

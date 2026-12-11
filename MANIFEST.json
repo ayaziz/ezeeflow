@@ -1,11 +1,11 @@
 {
-  "package_version": "1.2",
+  "package_version": "1.4-policy-approved",
   "product_specification": "1.1",
   "status": "proposed",
   "implementation_authorized": false,
   "canonical_agent_entry": "AGENTS.md",
-  "roles": 16,
-  "provider_profiles": 48,
+  "roles": 20,
+  "provider_profiles": 60,
   "shared_skills": 6,
   "baseline_sha256": {
     "docs/product/ZeeFlow_Master_Product_Blueprint_v1.1.docx": "1eca81961668ddd2431434e869623007b4913be052210ac26a3d7b07c7f175ce",
@@ -26,5 +26,11 @@
     "docs/design/reference.html": "b9791adcc9ecbccb5ac1d1f8baba1bec2d76a10e2d9f6d2f900435dbcb34150c",
     "docs/brand/ZeeFlow_Approved_Logo.png": "555999cf979c703249ba9e03ed8633007f948e9fca0c83c2335cf446f80cdac7",
     "docs/brand/ZeeFlow_Logo_Trimmed.png": "4d24efa9d15d7fa344bb96f734838faed7d54126c2b1de99a10b57a4b194341b"
+  },
+  "decision_policy_status": "owner_approved",
+  "decision_approval_record": ".ai/approvals/D01-D17-2026-12-11.json",
+  "minimum_os": {
+    "ios": "18",
+    "android": "14"
   }
 }

@@ -18,3 +18,11 @@ The master product specification remains v1.1 (proposed); repository packaging i
 The unchanged master DOCX and archived documents may refer to the old package layout. Root-level master DOCX now lives in `docs/product/`; `zeeflow_design_v1/` maps to `docs/design/`; its former `AGENTS.md` is now `UI_IMPLEMENTATION_CONTRACT.md`; `brand/` maps to `docs/brand/`; `archive/` maps to `docs/archive/`. The only current agent entry point is repository-root `AGENTS.md`. Do not recreate old directories or duplicate instructions.
 
 The text companion is a convenience extraction, not a replacement for images, layout or approved source content. S14–S21 are still unapproved visual routes.
+
+## Greenfield review supplement
+
+Read the [proposed specifications](spec/README.md) and [provider-neutral orchestration](agents/ORCHESTRATOR.md). Original documents and visual assets remain preserved; implementation is not authorized.
+
+Review follow-up: [UI-first plan](plan/README.md), [decision recommendations](spec/DECISION_RECOMMENDATIONS.md), [independent findings](audit/PR1_INDEPENDENT_REVIEW.md).
+
+Current owner-approved policies: [D01–D17](spec/APPROVED_DECISIONS.md). [Copilot CLI launch prompt](agents/COPILOT_START_PROMPT.md). Minimum iOS 18 / Android 14; free full-access beta with no initial fixed expiry/payment.
