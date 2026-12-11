@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-001",
+  "kind": "specification",
+  "status": "in_progress",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "base_revision": "7e23e9cb63c158e2a7428de3ea4d16b56bd6a1c1",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/16",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/foundation/VISUAL_POLICY.md", "objective": "Map font file/license provenance, source icon semantics and visual comparison protocol."},
+    {"role": "ios-engineer", "path": "docs/ui-proposals/foundation/IOS_ICONS.md", "objective": "Propose exact native iOS 18 icon mappings, with accessibility and validation limitations."},
+    {"role": "android-engineer", "path": "docs/ui-proposals/foundation/ANDROID_ICONS.md", "objective": "Propose exact native Android 14 icon mappings, with accessibility and validation limitations."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/foundation/VISUAL_POLICY.md",
+    "docs/ui-proposals/foundation/IOS_ICONS.md",
+    "docs/ui-proposals/foundation/ANDROID_ICONS.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-001/review/",
+  "rule_ids": ["BR-19"],
+  "dependencies": [".ai/tasks/PLAN-001.json"],
+  "acceptance": [
+    "Map Manrope/IBM Plex Sans Arabic files/licenses and each native icon",
+    "Propose pixel-delta metric with semantic/accessibility override, exact masks and viewports",
+    "No golden, logo or token edits"
+  ]
+}
