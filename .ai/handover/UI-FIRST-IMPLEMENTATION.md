@@ -21,3 +21,9 @@
 - Local review candidate `a648bde85475545d3d9f6f743e5a5e18a68f2395`; verified review packet `ea1fc74de434944c98c26f315e0008d0f465afb5730f707841af1504534f1e19`.
 - Independent reviewer accepted the specification, no requested changes. Commands/exits and one historical README wording note: `.ai/evidence/PLAN-001/review/QA.md`. Routine closure is delegated by the launch, not personal owner acceptance.
 - Writer released: yes. Next in M0: PLAN-002 (#14), actual named specialist round-trip and fresh-context handover. This is documentation/evidence only; no G0 or visual gate passed.
+
+## PLAN-002 — intake
+
+- Accepted PLAN-001 evidence pushed at `70438523048ac2af65bc5d6adf679058aba7b080`. The sole integration draft is https://github.com/ayaziz/ezeeflow/pull/43, based on `review/greenfield-spec-agent-audit`.
+- Full issue #14 fetched; no prerequisites. Audit found working profile and packet checks and prior specialist/QA execution, but no PLAN-002 same-revision specialist handover round-trip. Reuse existing scripts and profiles; write only task evidence. First specialist records runtime checks and outgoing handover, second resumes solely from disk at the same revision, independent QA then reviews exact result. No app, tool rewrites, or product gates.
+- Same-revision runtime dispatches, in order: `devsecops-engineer` (`930a5e69-e8c4-4df3-b3e4-084c860b428c`) and `documentation-engineer` (`455a4763-00a8-48b6-be6d-41addf30c70c`). Both released their writer claims. Work packet `b2670c6212e17ca09933716f24d17cbe76b6c8b376f1fa8101870feff656098c` and 115 governing input hashes independently reconstructed by each specialist. Results are in `.ai/evidence/PLAN-002/`; next: independent QA at the exact candidate revision.
