@@ -13,7 +13,7 @@ Mode: implement
 Implement spaces, units, leases, reservations, leads, quotations and payment allocation; prevent conflicts.
 
 ## Contract
-Inputs: Availability, obligation, quote and contact rules. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Availability, obligation, quote and contact rules. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Booking/lease/CRM command and exception specifications. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

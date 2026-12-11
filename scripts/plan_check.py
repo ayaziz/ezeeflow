@@ -13,6 +13,15 @@ def check(root=ROOT):
     known_rules = {r['id'] for r in json.loads((root/'.ai/rules.json').read_text(encoding='utf-8'))['rules']}
     features = {f['id']: f for f in plan['features']}
     tasks = {t['id']: t for t in plan['tasks']}
+    if plan.get('approved_decision_source'):
+        approval=json.loads((root/plan['approved_decision_source']).read_text(encoding='utf-8'))
+        ids={d['id'] for d in approval['decisions']}
+        if ids != {f'D{n:02d}' for n in range(1,18)} or any(d['status']!='owner_approved_policy' or not d['approval_source']['user_quote'] for d in approval['decisions']):
+            raise ValueError('Incomplete sourced owner decision record')
+        if approval['scope']['implementation_execution_authorized_by_this_record'] is not False:
+            raise ValueError('Policy approval cannot grant execution')
+        if plan.get('minimum_os') != {'ios':'18','android':'14'} or plan.get('beta_policy')!='free_full_access_no_initial_fixed_expiry_no_payment':
+            raise ValueError('Owner minimum OS or beta amendment is missing')
     if len(features) != len(plan['features']) or len(tasks) != len(plan['tasks']):
         raise ValueError('Duplicate feature/task ID')
     done, active = set(), set()

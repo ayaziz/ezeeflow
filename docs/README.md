@@ -24,3 +24,5 @@ The text companion is a convenience extraction, not a replacement for images, la
 Read the [proposed specifications](spec/README.md) and [provider-neutral orchestration](agents/ORCHESTRATOR.md). Original documents and visual assets remain preserved; implementation is not authorized.
 
 Review follow-up: [UI-first plan](plan/README.md), [decision recommendations](spec/DECISION_RECOMMENDATIONS.md), [independent findings](audit/PR1_INDEPENDENT_REVIEW.md).
+
+Current owner-approved policies: [D01–D17](spec/APPROVED_DECISIONS.md). [Copilot CLI launch prompt](agents/COPILOT_START_PROMPT.md). Minimum iOS 18 / Android 14; free full-access beta with no initial fixed expiry/payment.

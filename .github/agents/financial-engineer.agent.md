@@ -13,7 +13,7 @@ Mode: implement
 Implement deterministic money, ledger invariants, transfers, deposits, refunds and reconciliation. Never let AI post directly.
 
 ## Contract
-Inputs: BR-02 through BR-10 and decision register. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: BR-02 through BR-10 and decision register. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Posting fixtures, reversal/allocation and metric review. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

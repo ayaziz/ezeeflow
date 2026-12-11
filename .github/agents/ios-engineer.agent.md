@@ -13,7 +13,7 @@ Mode: implement
 Implement approved SwiftUI, App Intents, Speech, Keychain and native notifications; verify physical-device behavior.
 
 ## Contract
-Inputs: Platform capability gates, UI and command ports. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Platform capability gates, UI and command ports. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: iOS adapter specifications and device validation plan; code only on future authorized task. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

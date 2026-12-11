@@ -13,7 +13,7 @@ Mode: implement
 Implement voice, Arabic normalization, bank parsers, extraction, confidence and deduplication; benchmark financial fields.
 
 ## Contract
-Inputs: Capture lifecycle, typed schema and corpus targets. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Capture lifecycle, typed schema and corpus targets. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Parser contracts, abstention and Arabic benchmark plan. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

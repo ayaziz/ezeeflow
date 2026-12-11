@@ -12,7 +12,7 @@ Mode: implement
 Implement approved Compose, SMS permission flows, speech, Keystore and notifications; validate Play policy.
 
 ## Contract
-Inputs: Platform capability gates, UI and command ports. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Platform capability gates, UI and command ports. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Android adapter specifications and permission/device plan; code only on future authorized task. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

@@ -1,6 +1,6 @@
 # Domain and command contracts
 
-Status: proposed implementation specification; not application code. Source: master sections 01, 04, 05, 13, 14. Rules BR-01–BR-14 are defined in PRODUCT_FLOWS.md.
+Status: implementation specification under APPROVED_DECISIONS.md; detailed contracts/evidence and execution still require their scoped gates. This is not application code. Source: master sections 01, 04, 05, 13, 14. Rules BR-01–BR-14 are defined in PRODUCT_FLOWS.md.
 
 Rule anchors: BR-02 settlement; BR-03 idempotency; BR-05 money; BR-09 allocation bounds. These contracts implement the proposed behavioral definitions in PRODUCT_FLOWS.md.
 
@@ -47,7 +47,7 @@ No cached balance is authoritative. Rebuild projections from journal; migration 
 
 ## Proposed ledger examples and test vectors
 
-These are internal product fixtures in EGP, not statutory accounting or tax advice. Convention: positive debit, negative credit. The base source is master section 04 and section 14; accrual policy remains D14.
+These are internal product fixtures in EGP, not statutory accounting or tax advice. Convention: positive debit, negative credit. The base source is master section 04 and section 14; D14 policy is approved: earned rent per completed local rental night, independently of cash timing; contractual schedules and implementation evidence remain pending.
 
 | Event | Debits | Credits | Expected effect |
 |---|---|---|---|
@@ -60,3 +60,7 @@ These are internal product fixtures in EGP, not statutory accounting or tax advi
 | Earn rent 10.00 | Unearned rent liability 1000 | Rental revenue 1000 | Bank unchanged |
 
 Booking fixture: 20–25 Dec 2026, five nights × EGP 3500 = EGP 17500. Declared EGP 5000 advance has zero ledger effect until settlement. Existing receipt allocation EGP 5000 leaves obligation EGP 12500, with exactly one receipt. Reject allocation EGP 5000.01 from that receipt. A second allocation replay returns original result. A matching EGP 5000 message alone is insufficient proof of booking identity or settlement.
+
+## Approved beta and entitlement contract
+
+Proposed entitlement grant fields are grant_id, workspace_id, source (beta, complimentary or verified_store), policy_version, capability_set, issued_at, optional_valid_until, revoked_at and notice_state. These are contract fields, not an implemented schema. Under approved D07 the initial beta grant has no fixed expiry and requires no payment/receipt. Capability availability remains a separate device/feature check; unavailable features are not promised by a full-access grant. A null beta expiry is not a lifetime promise. Permanent complimentary grants require an explicit owner choice. Later restrictions require advance notice without automatic charging or data loss; the exact notice interval and offline revocation delivery remain configuration/design work. D15's verified-store expiry/revalidation rules govern paid grants only; an unverified purchase cannot override an independent valid beta grant.

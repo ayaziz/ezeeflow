@@ -4,7 +4,7 @@ No application tests have passed because no application exists. The following sc
 
 | Epic / dependency | Rules and source | Required evidence / exit |
 |---|---|---|
-| E0 Specification readiness | D01–D17; master 18–19 | Owner decisions, approved scope/UI, named devices/toolchain; no blanket ratification |
+| E0 Specification readiness | D01–D17; master 18–19 | D01–D17 policies approved; detailed scope/UI and named device/toolchain evidence remain required; no blanket gate pass |
 | E1 Ledger and storage after E0 | BR-02–05, BR-15; master 04–05 | Integer/overflow, balanced per-currency journals, idempotency, rollback, restore/migrations |
 | E2 Personal manual slice after E1 and X01–X04 | BR-01–06/19; S01/S03/S04 | Opening 100 −12.50 =87.50 offline after restart; explicit unassigned resolution |
 | E3 Capture after E2 and D03/D04 | BR-01/03/04; S02–S04 | Held-out exact amount/currency ≥99%, structured fields ≥95%; coverage/abstention reported; voice p95 post-speech ≤3s on named devices |
@@ -56,3 +56,7 @@ Feature: Single authoritative settlement
 ```
 
 Additional required vectors: partial/over allocation, reversed receipt, two posted duplicates, uncertain phone country/year, negative/overflow amounts, zero metric denominators, leap day/month end/DST, failed migration/full disk, wrong recovery key, scope leakage, expired quote/token/entitlement and revoked consent. Test fixture dates use Africa/Cairo with explicit date/time; do not assume all platform timezone behaviors are identical.
+
+## Current approvals
+
+Read APPROVED_DECISIONS.md. D01–D17 policies are approved, including minimum iOS 18 / Android 14 and the full-access free beta amendment. Feasibility and per-route visual evidence remain separate. The owner requested a Copilot CLI starting prompt; actual execution activation is recorded by that CLI when the owner supplies its explicit launch instruction.

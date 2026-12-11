@@ -13,7 +13,7 @@ Mode: implement
 Implement shared Kotlin domain, persistence, migrations and platform interfaces; avoid platform leakage.
 
 ## Contract
-Inputs: Domain commands, schemas and transaction rules. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Domain commands, schemas and transaction rules. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Shared boundary specification and invariant test plan; future authorized code only. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

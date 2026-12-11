@@ -1,27 +1,25 @@
-# Decisions and implementation blockers
+# Decision register and remaining evidence
 
-All statuses below are open. The audit request authorizes proposed specifications and tooling, not product ratification. Agents may recommend; the owner records approval. No files in `.ai/approvals/` are written by this review.
+D01–D17 policies are owner-approved. Read [the approved wording](APPROVED_DECISIONS.md) and [source evidence](../../.ai/approvals/D01-D17-2026-12-11.json). The owner supplied minimum iOS 18 / Android 14, amended D07 to a full-access free beta, individually approved D01–D11 and approved D12–D17 through the final remaining-recommendations instruction. Approval of direction does not assert that tests, external approvals or individual designs are complete.
 
-| ID | Decision and proposed next evidence | Owner / blocks |
+| ID | Policy status | Remaining evidence / configuration |
 |---|---|---|
-| D01 | Ratify KMP/native boundary; pin Kotlin/Gradle/JDK/SDK/Xcode and minimum OS using real builds | Owner + architect; all application foundation |
-| D02 | Select encrypted storage driver and key recovery; prove transactional migration/fresh-device restore | Owner + data architect/security; persistent real data |
-| D03 | Benchmark 500 Arabic/mixed commands on named devices; language/device coverage and abstentions | Intelligence + native engineers; voice promises |
-| D04 | Prove iOS locked-device message flow and Android permitted distribution pathway | Native engineers + owner; unattended SMS |
-| D05 | Verify official WhatsApp eligibility/coexistence, consent, pricing and operational ownership | Owner + backend; automated ingestion |
-| D06 | Approve fonts/licenses, icon map, missing screens/states and native goldens; choose pixel delta metric or SSIM explicitly | Owner + UX; production visual routes |
-| D07 | Validate tier limits/prices/trial/store SKU and post-expiry behavior with pilot/store evidence | Owner/product; commercial release |
-| D08 | Choose optional sync authority and conflict model; no globally safe offline shared reservations without coordination | Architect + owner; teams/multi-device booking |
-| D09 | Approve budget and external resource provisioning separately | Owner; spend/deployment |
-| D10 | Approve currency registry, FX rounding/clearing and realization/revaluation policy | Owner + financial engineer; cross-currency posting/reporting |
-| D11 | Approve recurrence clamping, DST ambiguity and timezone-edit behavior | Owner/business analyst; recurrence implementation |
-| D12 | Approve hold duration, capacity/turnover policy, cancellation and refund fee rules | Owner/rental; booking edge cases |
-| D13 | Approve occupancy denominator, yield basis and annualization/comparability policy | Owner/financial; metric implementation |
-| D14 | Approve cash versus accrual reporting and earned-rent recognition schedule | Owner/financial; revenue reporting |
-| D15 | Validate signed entitlement verification/offline window/grace, revocation and outage policy | Owner/backend/release; paid capabilities |
-| D16 | Approve retention, deletion, recovery, consent/legal basis and privacy copy | Owner/security; real-data pilot/public launch |
-| D17 | Resolve final master companion's v1.0 authority reference against v1.1; approve textual erratum | Owner/docs; disputed master requirements |
+| D01 | Approved | Exact compatible toolchain/dependency pins and real Android/macOS builds |
+| D02 | Approved | Select and prove the exact driver on both platforms; Migration, wrong-key and fresh-device restore evidence |
+| D03 | Approved | Frozen representative 500-command Arabic/English/mixed corpus on named devices; Report exact extraction accuracy, coverage, abstentions and latency separately; >=99% amount/currency target is not an achieved result |
+| D04 | Approved | Physical-device locked/reboot/missed-event/dedup tests; Distribution-policy and permission eligibility |
+| D05 | Approved | Account-specific eligibility/coexistence, consent, pricing and delivery proof |
+| D06 | Approved | Font files/licenses and native icon mapping; Individual new route/state designs, masks and iOS/Android screenshot baselines remain separately approvable |
+| D07 | Approved | Notice lead time and grant/revocation delivery details; Future paid prices/quotas/discounts/trial/SKUs remain hypotheses and require interview/store validation |
+| D08 | Approved | Prove the later sync/reservation protocol, isolation and conflict resolution |
+| D09 | Approved | Specific spending caps, allocations and approvals for new paid services |
+| D10 | Approved | Verified registry/version, overflow/FX/rounding fixtures; Realized/unrealized FX reporting policy remains a separate decision |
+| D11 | Approved | Cairo DST/leap/month-end/timezone edit and replay fixtures |
+| D12 | Approved | Specific configurable capacity, hold durations and fee/refund settings; Race/cancellation/actual-settlement evidence |
+| D13 | Approved | Approved-policy calculation fixtures and visible numerator/denominator/period/basis/freshness |
+| D14 | Approved | Booking/lease recognition schedules and cancellation/refund adjustment fixtures; Lease contractual terms and actual reporting evidence |
+| D15 | Approved | Later store sandbox restore/refund/revoke/pending/outage tests; Signed expiry/revalidation/revocation details; beta notice/grant configuration |
+| D16 | Approved | Normalized history/provenance retention, deletion exceptions, recovery disclosures and notices; Owner/legal review before real-data pilot/public launch; no compliance certification |
+| D17 | Approved | Implement the authority overlay in future work; do not rewrite source assets |
 
-Proposed choices stay identified as proposals. No storage, cloud identity, pricing, legal jurisdiction, device availability or review approval is inferred from prior chat claims. Archived references remain historical. The review can merge as documentation while application gates remain closed, if the owner chooses.
-
-See [recommended choices and tradeoffs](DECISION_RECOMMENDATIONS.md). These recommendations do not close any decision or grant execution authority.
+Application implementation remains inactive in this repository state until a separately scoped Copilot launch authorization is recorded. D07 beta access is free across all implemented levels; later paid pricing, exact notice lead time and explicit permanent complimentary grants remain separate settings. Legacy [recommendations](DECISION_RECOMMENDATIONS.md) are historical rationale, not the active policy source.

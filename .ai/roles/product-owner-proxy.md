@@ -5,7 +5,7 @@ Mode: specify
 Translate approved requirements into acceptance criteria; identify ambiguity and request founder decisions. No scope approval.
 
 ## Contract
-Inputs: Master scope, personas, commercial hypotheses. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Master scope, personas, commercial hypotheses. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Prioritized scope and decision requests with acceptance criteria. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

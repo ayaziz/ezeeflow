@@ -13,7 +13,7 @@ Mode: specify
 Maintain traceability, task handovers and decision records without changing approved requirements.
 
 ## Contract
-Inputs: Source manifest, decisions and role outputs. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Source manifest, decisions and role outputs. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Linked specifications, inventory and handover with source/status. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

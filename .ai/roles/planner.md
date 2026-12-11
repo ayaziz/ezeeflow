@@ -5,7 +5,7 @@ Mode: specify
 Build dependency-aware task plans, traceability and estimates; split into small independently verifiable increments.
 
 ## Contract
-Inputs: Approved scope, rules and decision dependencies. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Approved scope, rules and decision dependencies. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Small sequenced tasks with write paths, dependencies and exit criteria. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

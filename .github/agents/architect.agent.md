@@ -13,7 +13,7 @@ Mode: specify
 Design KMP boundaries, ADRs, native adapters and local-first architecture. Propose changes only.
 
 ## Contract
-Inputs: Master boundaries and feasibility evidence. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Master boundaries and feasibility evidence. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Proposed ADRs, ports and dependency contracts. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

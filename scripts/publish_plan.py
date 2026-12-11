@@ -27,6 +27,10 @@ def publication_sources(plan, revision):
     names=['docs/plan/BACKLOG.json','docs/plan/README.md','docs/plan/COPILOT_EXECUTION.md',
            'docs/spec/DECISION_RECOMMENDATIONS.md']
     names += [f'docs/plan/tasks/{t["id"]}.md' for t in plan['tasks']]
+    if plan.get('approved_decision_source'):
+        names += [plan['approved_decision_source'], 'docs/spec/APPROVED_DECISIONS.md',
+                  'docs/spec/DECISIONS.md', 'docs/governance/APPROVED_ERRATA.md',
+                  'docs/agents/COPILOT_START_PROMPT.md']
     frozen={}
     for name in names:
         data=subprocess.check_output(['git','show',revision+':'+name],cwd=ROOT)
@@ -43,14 +47,17 @@ def records(plan, revision, urls=None, frozen=None):
     source = f'https://github.com/{REPO}/blob/{revision}/'
     def link(key, label):
         return f'[{label}]({urls[key]})' if key in urls else label
+    policy = ('D01–D17 policies are owner-approved; remaining proof, detailed visual acceptance and execution activation are separate. '
+              if plan.get('approved_decision_source') else 'Recommendations remain open; ')
     common = (f'Plan source: [{revision[:12]}]({source}docs/plan/README.md). '
               f'BACKLOG.json SHA-256: `{digest}`. Source branch: `{plan["source_branch"]}`.\n\n'
               'Planning only: no execution, approval, Copilot assignment, merge or application implementation is granted. '
-              'Recommendations remain open; use the orchestrator workflow and verify the actual runtime supports subagents.\n\n')
+              +policy+'Use the orchestrator workflow and verify the actual runtime supports subagents.\n\n')
     tracker = common+'## Features in UI-first order\n\n'
     for f in plan['features']:
         tracker += f'- [ ] {link(f["id"], f["id"]+" — "+f["title"])} ({f["milestone"]})\n'
-    tracker += f'\n[Decision recommendations]({source}docs/spec/DECISION_RECOMMENDATIONS.md) · [Copilot execution]({source}docs/plan/COPILOT_EXECUTION.md)'
+    decision_doc='APPROVED_DECISIONS.md' if plan.get('approved_decision_source') else 'DECISION_RECOMMENDATIONS.md'
+    tracker += f'\n[Decision policies]({source}docs/spec/{decision_doc}) · [Copilot execution]({source}docs/plan/COPILOT_EXECUTION.md)'
     yield 'ROOT', '[UI-FIRST-01] UI-first delivery plan and Copilot backlog', tracker, ['ui-first','plan']
     for f in plan['features']:
         body = common+f'Parent: {link("ROOT", "UI-FIRST-01 tracking issue")}.\n\n## Tasks\n\n'
@@ -123,10 +130,14 @@ def main():
         remote=api(f'repos/{REPO}/issues/{item["number"]}')
         if remote.get('assignees') or remote.get('title')!=expected[key]['title'] or remote.get('body')!=expected[key]['body']:
             raise ValueError('Unexpected assignment or published content mismatch: '+key)
-    publication={'plan':plan['id'],'source_revision':args.revision,'issues':found,'assigned_to_copilot':False}
+    previous_path=ROOT/'docs/plan/PUBLISHED.json'
+    publication=json.loads(previous_path.read_text(encoding='utf-8')) if previous_path.exists() else {}
+    publication.update(plan=plan['id'],source_revision=args.revision,issues=found,assigned_to_copilot=False)
     (ROOT/'docs/plan/PUBLISHED.json').write_text(json.dumps(publication,indent=2)+'\n',encoding='utf-8',newline='\n')
     lines=['# Published GitHub plan','',f'Tracking issue: {urls["ROOT"]}. All tasks are unassigned; application tasks remain blocked.','',
            f'Published source revision: `{args.revision}`. Issue publication does not authorize execution.','', '| ID | GitHub issue |','|---|---|']
+    if publication.get('project'):
+        lines[2:2]=['GitHub Project: '+publication['project']['url'], '']
     lines += [f'| {k} | [{v["number"]}]({v["url"]}) |' for k,v in found.items()]
     (ROOT/'docs/plan/PUBLISHED.md').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
     print(f'Published and read back {len(found)} unassigned issues',flush=True)

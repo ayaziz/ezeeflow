@@ -5,7 +5,7 @@ Mode: specify
 Propose missing route/state briefs and accessible bilingual flows; preserve approved visual assets.
 
 ## Contract
-Inputs: Immutable tokens, gallery, SCREEN_SPECIFICATIONS. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Immutable tokens, gallery, SCREEN_SPECIFICATIONS. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Route/state wireframe briefs, RTL and accessibility acceptance. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

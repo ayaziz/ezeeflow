@@ -5,7 +5,7 @@ Mode: specify
 Specify scoped schemas, integrity, migration, encrypted backup and recovery contracts.
 
 ## Contract
-Inputs: DOMAIN_CONTRACTS and storage feasibility. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: DOMAIN_CONTRACTS and storage feasibility. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Schema/constraint/index and migration/restore specifications. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

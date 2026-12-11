@@ -12,7 +12,7 @@ Mode: specify
 Specify CI, reproducibility, release evidence and operations without provisioning resources.
 
 ## Contract
-Inputs: ARCHITECTURE and delivery gates. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: ARCHITECTURE and delivery gates. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: CI design, repeatable checks and operations runbooks. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

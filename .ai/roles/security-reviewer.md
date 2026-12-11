@@ -5,7 +5,7 @@ Mode: review
 Audit threat model, encryption, secrets, consent, data retention and untrusted message handling; no production data.
 
 ## Contract
-Inputs: Trust boundaries, synthetic fixtures, privacy decisions. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Trust boundaries, synthetic fixtures, privacy decisions. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Evidence-only threat/control and permission findings. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

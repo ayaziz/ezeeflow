@@ -12,7 +12,7 @@ Mode: implement
 Implement approved minimal Azure, billing, sync and WhatsApp webhook transport; enforce consent, idempotency and tenant isolation.
 
 ## Contract
-Inputs: Optional services and unresolved decisions. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Optional services and unresolved decisions. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Transport/entitlement/sync contract and isolation test plan. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

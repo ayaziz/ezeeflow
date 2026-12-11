@@ -1,5 +1,5 @@
 {
-  "package_version": "1.3-review",
+  "package_version": "1.4-policy-approved",
   "product_specification": "1.1",
   "status": "proposed",
   "implementation_authorized": false,
@@ -26,5 +26,11 @@
     "docs/design/reference.html": "b9791adcc9ecbccb5ac1d1f8baba1bec2d76a10e2d9f6d2f900435dbcb34150c",
     "docs/brand/ZeeFlow_Approved_Logo.png": "555999cf979c703249ba9e03ed8633007f948e9fca0c83c2335cf446f80cdac7",
     "docs/brand/ZeeFlow_Logo_Trimmed.png": "4d24efa9d15d7fa344bb96f734838faed7d54126c2b1de99a10b57a4b194341b"
+  },
+  "decision_policy_status": "owner_approved",
+  "decision_approval_record": ".ai/approvals/D01-D17-2026-12-11.json",
+  "minimum_os": {
+    "ios": "18",
+    "android": "14"
   }
 }

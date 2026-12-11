@@ -2,7 +2,7 @@
 
 This plan puts complete UI design and native presentation delivery before domain integration and optional services. It is a backlog proposal, not approval to build an application. Current authorization covers PR review, documentation/agent-tooling fixes, recommendations and GitHub publication. All application tasks remain blocked and unassigned while `.ai/state/project.json` says implementation_authorized=false. Publishing an issue does not authorize or start it.
 
-The canonical plan is [BACKLOG.json](BACKLOG.json); every task has its own [orchestrator prompt](tasks/PLAN-001.md) and acceptance criteria. [Decision recommendations](../spec/DECISION_RECOMMENDATIONS.md) are recommendations only. [Copilot execution guidance](COPILOT_EXECUTION.md) separates issue upload from supported delegation. [Published GitHub links](PUBLISHED.md) identify the tracking issue, features and tasks after publication.
+The canonical plan is [BACKLOG.json](BACKLOG.json); every task has its own [orchestrator prompt](tasks/PLAN-001.md) and acceptance criteria. [D01–D17 policies](../spec/APPROVED_DECISIONS.md) are owner-approved; remaining proof/configuration is separate from approval. [Copilot execution guidance](COPILOT_EXECUTION.md) separates issue upload from supported delegation. [Published GitHub links](PUBLISHED.md) identify the tracking issue, features and tasks after publication.
 
 ## Delivery order
 
@@ -23,3 +23,7 @@ There are no calendar commitments. Each task has a planning range of one to thre
 ## Routing and completion
 
 The selected session agent is orchestrator. It loads the task, verifies dependencies and authority, passes explicit subtask context to named specialists and asks a different reviewer to inspect the exact result revision. Each issue states paths, dependencies, D decisions, rules, observable acceptance and stop conditions. The parent collects evidence but cannot approve owner decisions or mark gates closed. Specification tasks need their own scoped authorization; implementation tasks additionally need the project gate and approved visuals. Resolve the review branch to an immutable commit before dispatch, record it in a fresh task JSON and generate/verify a schema-2 packet. Historical AUDIT-001 remains pinned to its original revision.
+
+## Approved policy and execution activation
+
+D01–D17 are approved. Minimum OS: iOS 18 / Android 14. Beta: free full access across implemented features, no payment or fixed expiry initially; later notice/restriction rules and independent complimentary grants apply. Task dependencies on D IDs now mean trace the approved policy and outstanding evidence, not re-request the same decision. The owner's request for a Copilot CLI implementation starting prompt is served by [the launch artifact](../agents/COPILOT_START_PROMPT.md). Backlog flags remain planning metadata; the executing CLI must record a genuine explicit launch authorization separately, retain visual/evidence/spend/release gates, and keep an accurate per-task state.

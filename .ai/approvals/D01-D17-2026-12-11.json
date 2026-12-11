@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "recorded_on": "2026-12-11",
+  "approved_by": "repository owner via explicit chat messages",
+  "recorded_by": "assistant transcribing owner instructions, not self-approval",
+  "maintenance_authorization_quote": "approve all remaining recommendation, maintain docs accordingly",
+  "scope": {
+    "policy_approval": true,
+    "implementation_execution_authorized_by_this_record": false,
+    "visual_goldens_approved": false,
+    "paid_spending_approved": false,
+    "release_or_merge_approved": false
+  },
+  "amendments": {
+    "D01": "Minimum iOS 18 and Android 14 explicitly supplied by owner",
+    "D07": {
+      "owner_proposal_quote": "Agreed, but since it will be trial so I recommend users can use all levels untill later locked or they can join as endless free trial or 100% discount untill all locked later",
+      "confirmed_policy": "Free full-access beta, no fixed expiry initially, no payment required; advance notice before restriction, no automatic charging, separate explicit permanent complimentary grants"
+    },
+    "D11": "Preserve intended day after month-end clamping and chosen schedule zone while device travels"
+  },
+  "decisions": [
+    {
+      "id": "D01",
+      "title": "Native architecture and minimum OS",
+      "status": "owner_approved_policy",
+      "policy": "SwiftUI for iOS, Jetpack Compose for Android and KMP shared business logic. Minimum iOS 18 and Android 14. Platform/storage capabilities stay behind interfaces.",
+      "verification_pending": [
+        "Exact compatible toolchain/dependency pins and real Android/macOS builds"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "Yes approved, regarding OS Minimum is **iOS 18**  and **Android 14**"
+      }
+    },
+    {
+      "id": "D02",
+      "title": "Encrypted local storage and recovery",
+      "status": "owner_approved_policy",
+      "policy": "Evaluate Room KMP with a proven encrypted SQLite driver first. Keep storage behind interfaces, device keys in native secure storage, and encrypted backup recovery under a user-held key without mandatory cloud login.",
+      "verification_pending": [
+        "Select and prove the exact driver on both platforms",
+        "Migration, wrong-key and fresh-device restore evidence"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "Approved"
+      }
+    },
+    {
+      "id": "D03",
+      "title": "Voice and intelligence",
+      "status": "owner_approved_policy",
+      "policy": "Use verified on-device speech and deterministic parsing. Initially every financial capture is a draft requiring user confirmation; AI cannot post directly. Keyboard/share/paste remain available; an offline-model download needs validation and opt-in. Never silently fall back to cloud.",
+      "verification_pending": [
+        "Frozen representative 500-command Arabic/English/mixed corpus on named devices",
+        "Report exact extraction accuracy, coverage, abstentions and latency separately; >=99% amount/currency target is not an achieved result"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "Approved!"
+      }
+    },
+    {
+      "id": "D04",
+      "title": "SMS baseline and enhancements",
+      "status": "owner_approved_policy",
+      "policy": "Selected share/paste is the baseline. Evaluate user-configured iOS Shortcuts/App Intents and eligible Android SMS access as optional enhancements. Exclude OTPs/unrelated messages and retain manual fallback.",
+      "verification_pending": [
+        "Physical-device locked/reboot/missed-event/dedup tests",
+        "Distribution-policy and permission eligibility"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "Approved!"
+      }
+    },
+    {
+      "id": "D05",
+      "title": "WhatsApp baseline and transport",
+      "status": "owner_approved_policy",
+      "policy": "Manual selected share/paste produces reviewed inquiries/contacts reused through quote and booking. Official business transport is optional later, subject to eligibility/consent/pricing. No personal chat scraping, history guarantee or autonomous sending. A deposit claim is not settlement proof.",
+      "verification_pending": [
+        "Account-specific eligibility/coexistence, consent, pricing and delivery proof"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "Approved"
+      }
+    },
+    {
+      "id": "D06",
+      "title": "Visual acceptance policy",
+      "status": "owner_approved_policy",
+      "policy": "Preserve S01-S13, tokens and approved branding. Use Manrope and IBM Plex Sans Arabic subject to license/file checks; map native icons explicitly. Approve missing route/state designs and separate platform goldens. Normative visual check: >=98% unmasked pixels within per-channel RGB delta 12; SSIM diagnostic only. Semantic, clipping, wrong-amount and accessibility failures override scores.",
+      "verification_pending": [
+        "Font files/licenses and native icon mapping",
+        "Individual new route/state designs, masks and iOS/Android screenshot baselines remain separately approvable"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "Yes agreed"
+      }
+    },
+    {
+      "id": "D07",
+      "title": "Full-access free beta",
+      "status": "owner_approved_policy",
+      "policy": "Provide a free full-access beta for all implemented tiers/features subject to capabilities, no fixed expiry initially and no payment required. Owner may later introduce paid tiers, extend beta or retain selected users on explicit complimentary grants. Give advance notice before restricting access; never automatically charge. Preserve data and basic manual finance/read/export. Permanent complimentary access is a separate explicit grant, not a lifetime promise from beta.",
+      "verification_pending": [
+        "Notice lead time and grant/revocation delivery details",
+        "Future paid prices/quotas/discounts/trial/SKUs remain hypotheses and require interview/store validation"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "Yes"
+      }
+    },
+    {
+      "id": "D08",
+      "title": "Single-device authority before optional sync",
+      "status": "owner_approved_policy",
+      "policy": "Start with one authoritative device per workspace. Encrypted backup is not sync. Future shared bookings require online authoritative availability/revision checks; offline changes stay tentative. Never silently last-write-wins financial records or reservations.",
+      "verification_pending": [
+        "Prove the later sync/reservation protocol, isolation and conflict resolution"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "Approved"
+      }
+    },
+    {
+      "id": "D09",
+      "title": "Budget control",
+      "status": "owner_approved_policy",
+      "policy": "Use existing devices, subscriptions and allowances. New paid subscriptions/resources/capacity require explicit owner approval. Budget register separates existing costs, incremental spending and founder time; agree cap, alerts and monitoring responsibility before paid activation.",
+      "verification_pending": [
+        "Specific spending caps, allocations and approvals for new paid services"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "Yes"
+      }
+    },
+    {
+      "id": "D10",
+      "title": "Currencies and FX",
+      "status": "owner_approved_policy",
+      "policy": "Deliver EGP and same-currency transfers first, with currency-aware integer minor units from a versioned registry. Never sum raw currencies. Future FX records both amounts, rate/source/time, rounds decimal half-even once at final minor-unit conversion and accounts explicitly for residuals. No silent rate fetching.",
+      "verification_pending": [
+        "Verified registry/version, overflow/FX/rounding fixtures",
+        "Realized/unrealized FX reporting policy remains a separate decision"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "Yes"
+      }
+    },
+    {
+      "id": "D11",
+      "title": "Recurrence and time zones",
+      "status": "owner_approved_policy",
+      "policy": "Retain intended calendar day: clamp invalid month-end dates then return to the intended day next month. Store recurrence, local due time, IANA zone and stable occurrence IDs. DST gaps move to first valid instant; repeated times use earlier occurrence once. Keep chosen schedule zone during device travel. Preview changes and apply only to selected future unsettled occurrences; never rewrite settled history.",
+      "verification_pending": [
+        "Cairo DST/leap/month-end/timezone edit and replay fixtures"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "individual",
+        "user_quote": "agreed,"
+      }
+    },
+    {
+      "id": "D12",
+      "title": "Booking and rental policies",
+      "status": "owner_approved_policy",
+      "policy": "Whole-unit bookings, check-in inclusive/checkout exclusive, adjacent turnover allowed unless explicitly blocked. Quotes do not hold inventory. Later explicit holds need visible approved expiry. Recheck availability at confirmation; declaration is not receipt. Cancellation releases inventory/updates obligations without automatic sending or unverified refund; fees/refund terms must be explicit.",
+      "verification_pending": [
+        "Specific configurable capacity, hold durations and fee/refund settings",
+        "Race/cancellation/actual-settlement evidence"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "remaining_recommendations_approval",
+        "user_quote": "approve all remaining recommendation, maintain docs accordingly"
+      }
+    },
+    {
+      "id": "D13",
+      "title": "Metrics",
+      "status": "owner_approved_policy",
+      "policy": "Display booked eligible nights / available rentable nights and excluded owner-use/maintenance nights. Separate forecast and realized. Prefer trailing-twelve-month NOI / acquisition-and-setup basis; incomplete history/basis yields unavailable, not silent annualization.",
+      "verification_pending": [
+        "Approved-policy calculation fixtures and visible numerator/denominator/period/basis/freshness"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "remaining_recommendations_approval",
+        "user_quote": "approve all remaining recommendation, maintain docs accordingly"
+      }
+    },
+    {
+      "id": "D14",
+      "title": "Cash and earned-revenue reporting",
+      "status": "owner_approved_policy",
+      "policy": "Primary first views are cash movement and outstanding obligations. Advance rent and refundable security deposits are separate liabilities. Recognize earned rent per completed local rental night independent of receipts, with audited corrections. Cash received is not NOI.",
+      "verification_pending": [
+        "Booking/lease recognition schedules and cancellation/refund adjustment fixtures",
+        "Lease contractual terms and actual reporting evidence"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "remaining_recommendations_approval",
+        "user_quote": "approve all remaining recommendation, maintain docs accordingly"
+      }
+    },
+    {
+      "id": "D15",
+      "title": "Beta grants and later paid entitlements",
+      "status": "owner_approved_policy",
+      "policy": "Honor the owner-approved D07 beta/complimentary grant independently of purchases: beta needs no receipt or payment. For later paid access, use verified purchases and signed cached entitlements bounded by verified expiry and an explicitly approved revalidation interval. No blanket 30-plus-7-day extension; extra grace needs verified evidence. Pending/unverified purchases grant no paid capability. Read/export and existing data survive expiry/outage.",
+      "verification_pending": [
+        "Later store sandbox restore/refund/revoke/pending/outage tests",
+        "Signed expiry/revalidation/revocation details; beta notice/grant configuration"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "remaining_recommendations_approval",
+        "user_quote": "approve all remaining recommendation, maintain docs accordingly"
+      }
+    },
+    {
+      "id": "D16",
+      "title": "Privacy and retention defaults",
+      "status": "owner_approved_policy",
+      "policy": "No raw audio after extraction/cancel, raw SMS retention off, no OTP collection or private data in agent prompts/logs. Optional delivered raw transport payload deletes after acknowledgement; undelivered queue capped at seven days with visible failure.",
+      "verification_pending": [
+        "Normalized history/provenance retention, deletion exceptions, recovery disclosures and notices",
+        "Owner/legal review before real-data pilot/public launch; no compliance certification"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "remaining_recommendations_approval",
+        "user_quote": "approve all remaining recommendation, maintain docs accordingly"
+      }
+    },
+    {
+      "id": "D17",
+      "title": "Master authority and errata",
+      "status": "owner_approved_policy",
+      "policy": "Master v1.1 is current; its explicit sections 12-19 overrides prevail, with remaining content applying subject to them. The closing v1.0 reference is an approved editorial erratum documented separately. Preserve original DOCX/text/PNG/HTML/tokens.",
+      "verification_pending": [
+        "Implement the authority overlay in future work; do not rewrite source assets"
+      ],
+      "approval_source": {
+        "channel": "current user/assistant decision exchange",
+        "method": "remaining_recommendations_approval",
+        "user_quote": "approve all remaining recommendation, maintain docs accordingly"
+      }
+    }
+  ]
+}

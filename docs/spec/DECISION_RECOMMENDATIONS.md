@@ -1,3 +1,9 @@
+# Historical recommendation snapshot
+
+Superseded as current policy by [APPROVED_DECISIONS.md](APPROVED_DECISIONS.md). D01–D17 have now been approved, including the owner's iOS 18 / Android 14 and free full-access beta amendments. The original proposal below is retained for rationale; statements below saying unratified/open describe the pre-approval state and must not govern current work.
+
+---
+
 # Recommended decisions D01 through D17
 
 Status: recommendations for owner review, not ratified decisions. Prepared 11 December 2026 from the preserved master and an independent specialist assessment. The review does not authorize application implementation, change the source baseline, approve spend or write human approval records. The [decision register](DECISIONS.md) remains open. UI design proposals can proceed with unresolved choices labeled; native code and affected domain/service behavior require actual approval and evidence.

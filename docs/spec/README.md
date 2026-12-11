@@ -17,3 +17,7 @@ Read the preserved [master](../product/MASTER_BLUEPRINT_TEXT.md), [UI contract](
 The audit authorization is the user's explicit request to audit, remediate, create a review branch and draft PR. It permits documentation and agent tooling changes in this review only. `.ai/state/project.json` remains implementation_authorized=false. No human approval records are fabricated.
 
 The follow-up adds [D01–D17 recommendations](DECISION_RECOMMENDATIONS.md), an [independent review](../audit/PR1_INDEPENDENT_REVIEW.md) and a [UI-first GitHub plan](../plan/README.md). Native UI work is planned before domain integration, with authorization and visual gates retained.
+
+## Current approved policy overlay
+
+Read [APPROVED_DECISIONS.md](APPROVED_DECISIONS.md) before older proposals. D01–D17 are approved, including the minimum OS and full-access beta amendments. [Approved errata](../governance/APPROVED_ERRATA.md) resolves the source-version/visual-metric conflicts without editing original assets. Approval does not claim all detailed designs or feasibility tests passed. The executing Copilot CLI still needs its own genuine launch authorization.

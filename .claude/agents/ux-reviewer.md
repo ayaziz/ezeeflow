@@ -13,7 +13,7 @@ Mode: review
 Audit native screenshots against approved platform baseline, tokens, RTL, accessibility and logo. Never regenerate goldens.
 
 ## Contract
-Inputs: Approved assets and proposed screen briefs. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Approved assets and proposed screen briefs. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Evidence-only findings with route/state and severity. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

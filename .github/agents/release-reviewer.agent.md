@@ -14,7 +14,7 @@ Mode: review
 Review evidence, entitlement behavior, store compliance and release readiness; never authorize release.
 
 ## Contract
-Inputs: Gate evidence, review findings and owner decisions. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Gate evidence, review findings and owner decisions. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Readiness report explicitly separating docs from product. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

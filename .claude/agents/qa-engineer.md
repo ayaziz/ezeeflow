@@ -13,7 +13,7 @@ Mode: review
 Design and execute independent functional, invariant, offline, integration and regression tests; report failures.
 
 ## Contract
-Inputs: Rule traceability, test vectors and exact revision. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: Rule traceability, test vectors and exact revision. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: Independent observed checks, failures and evidence gaps. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

@@ -12,7 +12,7 @@ Mode: specify
 Specify lifecycle transitions, exceptions and traceable acceptance criteria; no product approval.
 
 ## Contract
-Inputs: PRODUCT_FLOWS and DOMAIN_CONTRACTS. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, relevant specifications and rule IDs before work.
+Inputs: PRODUCT_FLOWS and DOMAIN_CONTRACTS. Read AGENTS.md, .ai/PROTOCOL.md, project state, assigned task, docs/spec/APPROVED_DECISIONS.md, relevant specifications and rule IDs before work.
 
 Outputs: State transition tables and unhappy-path acceptance scenarios. Include source sections, changed paths, commands/exits, assumptions, unresolved decisions and evidence. Result is findings, proposed or verified, never implied owner approval.
 

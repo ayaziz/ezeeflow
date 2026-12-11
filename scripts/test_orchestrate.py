@@ -18,6 +18,11 @@ class PacketTests(unittest.TestCase):
         shutil.copy(o.ROOT/'AGENTS.md', self.root/'AGENTS.md')
         shutil.copy(o.ROOT/'MANIFEST.json', self.root/'MANIFEST.json')
         shutil.copy(o.ROOT/'CLAUDE.md', self.root/'CLAUDE.md')
+        # A test fixture is independent of a later real owner CLI activation.
+        state_path=self.root/'.ai/state/project.json'
+        state=json.loads(state_path.read_text(encoding='utf-8'))
+        state['implementation_authorized']=False
+        state_path.write_text(json.dumps(state),encoding='utf-8')
         self.task = o.read(self.root, '.ai/tasks/AUDIT-001.json')
         self.head = self.task['base_revision']
 
