@@ -91,11 +91,14 @@
       "body": {
         "scenarioId": "fx.scenario.opening-expense",
         "reason": "confirmation_result_unknown",
+        "authoritativeConfirmationResult": "unknown",
+        "resolutionRequires": "authoritative_result",
         "draft": { "id": "fx.draft.expense", "accountId": "fx.account.bank", "localDate": "2026-12-10", "amount": { "minorUnits": "1250", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.expense"] },
         "mutation": "none",
+        "mutationScope": "fixture_adapter_only",
         "confirmRequest": "disabled_while_outcome_unknown",
-        "cancelTargetId": "fx.view.home.ready",
-        "retryPolicy": "same_command_id_and_payload_only",
+        "backOrCancel": { "destination": "origin_context", "retainsDraft": true, "cancelsUnderlyingCommand": false },
+        "retryPolicy": "same_workspace_command_id_and_canonical_payload_only",
         "sameAcceptedReplay": { "resultId": "fx.journal.expense", "mutation": "none" }
       },
       "sourceIds": ["fx.source.view-state", "fx.source.expense", "fx.source.replay"],
@@ -170,7 +173,8 @@
       "body": {
         "scenarioId": "fx.scenario.booking-allocation",
         "reason": "no_settled_receipt_for_declaration",
-        "declarationId": "fx.declaration.advance",
+        "declaration": { "id": "fx.declaration.advance", "status": "unverified", "amount": { "minorUnits": "500000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.declaration"] },
+        "obligation": { "id": "fx.obligation.stay", "amount": { "minorUnits": "1750000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.booking-due"] },
         "receipts": [],
         "allocations": [],
         "mutation": "none",
@@ -186,6 +190,7 @@
       "state": "ready",
       "body": {
         "scenarioId": "fx.scenario.booking-allocation",
+        "obligation": { "id": "fx.obligation.stay", "amount": { "minorUnits": "1750000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.booking-due"] },
         "receipts": [{ "id": "fx.receipt.advance", "status": "settled", "kind": "advance_rent", "settledLocalDate": "2026-12-10", "amount": { "minorUnits": "500000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.receipt", "fx.source.clock"] }],
         "allocations": [{ "id": "fx.allocation.advance", "receiptId": "fx.receipt.advance", "obligationId": "fx.obligation.stay", "amount": { "minorUnits": "500000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.booking-allocation"] }],
         "totals": [
@@ -194,7 +199,7 @@
         ],
         "sameAcceptedReplay": { "resultId": "fx.allocation.advance", "mutation": "none" }
       },
-      "sourceIds": ["fx.source.clock", "fx.source.receipt", "fx.source.booking-allocation", "fx.source.replay"],
+      "sourceIds": ["fx.source.clock", "fx.source.receipt", "fx.source.booking-due", "fx.source.booking-allocation", "fx.source.replay"],
       "allowedIntents": ["back"]
     },
     {
@@ -205,7 +210,7 @@
       "body": {
         "scenarioId": "fx.scenario.booking-allocation",
         "reason": "amount_exceeds_settled_receipt",
-        "draft": { "receiptId": "fx.receipt.advance", "obligationId": "fx.obligation.stay", "amount": { "minorUnits": "500001", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.match-rejected"] },
+        "draft": { "id": "fx.draft.match-over-allocation", "candidateReceiptId": "fx.receipt.advance", "candidateObligationId": "fx.obligation.stay", "amount": { "minorUnits": "500001", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.match-rejected"] },
         "mutation": "none"
       },
       "sourceIds": ["fx.source.match-rejected"],
@@ -219,7 +224,7 @@
       "body": {
         "scenarioId": "fx.scenario.booking-allocation",
         "reason": "receipt_already_reversed",
-        "receiptId": "fx.receipt.advance",
+        "candidateReceiptId": "fx.receipt.advance",
         "mutation": "none"
       },
       "sourceIds": ["fx.source.match-rejected"],
@@ -233,7 +238,7 @@
       "body": {
         "scenarioId": "fx.scenario.booking-allocation",
         "reason": "receipt_booking_identity_unverified",
-        "receiptId": "fx.receipt.advance",
+        "candidateReceiptId": "fx.receipt.advance",
         "mutation": "none"
       },
       "sourceIds": ["fx.source.match-rejected"],
@@ -247,7 +252,7 @@
       "body": {
         "scenarioId": "fx.scenario.booking-allocation",
         "reason": "duplicate_payload_mismatch",
-        "receiptId": "fx.receipt.advance",
+        "candidateReceiptId": "fx.receipt.advance",
         "mutation": "none"
       },
       "sourceIds": ["fx.source.replay"],

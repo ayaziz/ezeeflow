@@ -5,7 +5,8 @@
   "status": "in_progress",
   "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
   "branch": "copilot/ui-first-implementation",
-  "base_revision": "d6a4d4ededb23e6252634a4f092f00342f6fca7d",
+  "work_base_revision": "d6a4d4ededb23e6252634a4f092f00342f6fca7d",
+  "base_revision": "dc0003d28c561dbbaa8244f45a145167c07988dd",
   "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
   "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
   "issue": "https://github.com/ayaziz/ezeeflow/issues/15",
@@ -13,6 +14,13 @@
   "provider": "copilot",
   "owner_role": "orchestrator",
   "reviewer_role": "qa-engineer",
+  "review_history": [
+    {
+      "revision": "dc0003d28c561dbbaa8244f45a145167c07988dd",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/PLAN-003/review/QA-INITIAL.md"
+    }
+  ],
   "work_breakdown": [
     {"role": "business-analyst", "path": "docs/ui-proposals/presentation/PORTS.md", "objective": "Trace route groups and common view states to a proposal-only fixture-backed presentation port; no final visual or domain behavior."},
     {"role": "data-architect", "path": "docs/ui-proposals/fixtures/presentation-v1.json", "objective": "Create a versioned, deterministic synthetic dataset with stable IDs, Cairo dates, provenance and separate currency totals."},
