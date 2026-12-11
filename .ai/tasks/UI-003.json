@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-003",
+  "kind": "specification",
+  "status": "in_progress",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "base_revision": "2441330f0d32d26b2ef45683ca4820483da173b6",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/18",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/personal-foundation/WIREFRAMES.md", "objective": "Propose bilingual content and route/state wireframes for X01-X04 within deferred visual boundaries."},
+    {"role": "business-analyst", "path": "docs/ui-proposals/personal-foundation/ACCEPTANCE.md", "objective": "Trace the local first-expense and correction/archive journeys with explicit guards, examples and acceptance."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/personal-foundation/WIREFRAMES.md",
+    "docs/ui-proposals/personal-foundation/ACCEPTANCE.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-003/review/",
+  "rule_ids": ["BR-02", "BR-04", "BR-05", "BR-19"],
+  "dependencies": [".ai/tasks/UI-002.json"],
+  "acceptance": [
+    "Specify first local launch without login through first expense",
+    "Include unassigned account resolution, correction/reversal and archive guards",
+    "Deliver English/Arabic content and wireframe/state briefs for each route"
+  ]
+}

@@ -69,3 +69,9 @@
 
 - Candidate `8c4611d67e1b9114a6c6b4b2037548b60c62e5c3`, re-review packet `8b5c370fec7b82a1c0963dac563c19536de7e1174f8291b773f3b30ca5d9811f`. The route writer corrected all three findings; the component proposal stayed aligned and unchanged. Separate UX re-review recommended acceptance, with reader-vs-shell evidence in `.ai/evidence/UI-002/review/UX.md`.
 - Writer released: yes. Next in M1: UI-003 (#18), proposals for first launch, accounts, activity and manual entry. No pending visual or feasibility gate was passed.
+
+## UI-003 — intake
+
+- Full issue #18 fetched and reconciled with the frozen plan; UI-002 dependency accepted. Starting revision `2441330f0d32d26b2ef45683ca4820483da173b6`.
+- Reuse X01-X04 screen briefs, current route and component state proposal, immutable reference rules and PLAN-003 synthetic finance examples. No existing proposed first-run wireframes or runtime screens. Proposal-only bilingual specimens plus acceptance evidence; preserve local-first, manual review, existing layout/branding and pending visual approval boundaries. No new behavior, live data or runtime acceptance.
+- Both writers released: `ux-designer` (`d038df1b-4ca4-41c4-9e18-69f19ac3a6dc`) and `business-analyst` (`566d2883-bb7c-4d67-9fb4-2f47be32b158`). Verified work packet `172112baecafa1976afb3ba02a887d66be256d5523230f9e8333c55d419b23b2`; four bilingual briefs and eight specification scenarios with static local-link and arithmetic checks. Proposal SHA-256s: wireframes `e347f0f78822419d55ee5dcb51b23ed8ab96970cc78ba712095a12a76835343d`, acceptance `3db48ebd41e1eb569afeb04a62cd82783b5da8505c24f656cfd470d3dc0043af`. Next: independent UX review of exact result.
