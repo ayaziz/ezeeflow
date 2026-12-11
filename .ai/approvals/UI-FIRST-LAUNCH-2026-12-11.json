@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "recorded_on": "2026-12-11",
+  "recorded_by": "orchestrator transcribing the repository owner's explicit CLI instruction",
+  "owner_authorization_quote": "Read `docs/agents/COPILOT_START_PROMPT.md`. I explicitly adopt its complete “Copy-ready owner instruction” as my instruction for this session and authorize implementation under its boundaries.",
+  "adopted_instruction": {
+    "revision": "5bde0a630662a2a114a9588abed92f774e7e8ae8",
+    "path": "docs/agents/COPILOT_START_PROMPT.md",
+    "section": "Copy-ready owner instruction"
+  },
+  "scope": {
+    "plan": "UI-FIRST-01",
+    "execution_branch": "copilot/ui-first-implementation",
+    "implementation_execution_authorized": true,
+    "scoped_task_authorization_and_routine_closure_delegated": true,
+    "requires_acceptance_checks_and_independent_review_for_closure": true,
+    "task_commits_pushes_and_integration_draft_pr_authorized": true,
+    "integration_base": "review/greenfield-spec-agent-audit",
+    "feasibility_or_visual_gates_passed": false,
+    "new_spending_release_merge_deployment_or_customer_sending_authorized": false
+  }
+}

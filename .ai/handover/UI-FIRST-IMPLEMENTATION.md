@@ -1,0 +1,17 @@
+# UI-FIRST-01 implementation journal and handover
+
+## Launch — 2026-12-11
+
+- Provider/role: Copilot CLI, orchestrator. Authority: `.ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json`; original D01–D17 evidence unchanged.
+- Integration branch: `copilot/ui-first-implementation`; clean source `5bde0a630662a2a114a9588abed92f774e7e8ae8` matched PR #1 and fetched source head. Main and PR #1 untouched. Implementation checkout is under `work/ui-first-implementation` relative to the source checkout.
+- Plan pin: `f07a31409d88cb5d40e181d1140b535e4543ee39`, backlog SHA-256 `64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287`. Source-to-tip diff for the backlog and task prompts was empty.
+- Source audit and reuse: no existing app modules or native builds. Reuse the approved policies, historical audit, contracts and immutable references; do not generate or replace them. PLAN-001 traces each approval/erratum to evidence and outstanding checks through the file/decision breakdown in its task record.
+- Intake checks: `git fetch` and PR source inspection exited 0; `python3 scripts/agent_sync.py check` failed under Python 3.10 (no `tomllib`), and `py -3.12 scripts/agent_sync.py check` and `scripts/orchestrate.py validate` exited 0. `package_check.py` found CRLF-converted source assets in the initial checkout; it and `spec_check.py`, `plan_check.py`, and `agent_sync.py check` exited 0 in a separate byte-exact worktree. No immutable source asset was changed in Git.
+- Project #8: initially missing `read:project`, then the account could not resolve the project. The owner granted `atef-aziz-swo` access. Project read and update authorization were verified; the overview was corrected and the tracking, F00 and PLAN-001 items moved to In Progress. PLAN-001 start is recorded at https://github.com/ayaziz/ezeeflow/issues/13#issuecomment-7635838038.
+- G0 feasibility, missing visual approvals, paid activation and release are not passed.
+
+## PLAN-001 — writer handoff
+
+- Source/branch: launch pin above. Issue #13, no prerequisites. Architect, product-owner-proxy and financial-engineer wrote sequentially in separate contexts and released their claims. Only `docs/plan/decisions/ARCHITECTURE.md`, `PRODUCT.md` and `FINANCE.md` are task content.
+- Verified pre-dispatch schema-2 packet digests in writer order: `560632ace9f9d0b7856a655f88a78e0e578a6957063e6634363d85f3ad0971f8`, `aac2eeb1bac902d9b54466d4a1471312b65ae56410089689ebd8eee3d6ec9c4c`, `db45e62a2a3661e82a904a5939e1bd9b915eadedc8fb6f228c239c4edcb510ad`. Each specialist's preflight passed. Old packets rejected the new docs as expected; original input hashes were not edited by the specialists.
+- Remaining proof is tracked in the three artifacts, not represented as a runtime test. Next: commit a local review candidate, regenerate the review packet at that exact result and obtain independent QA. The issue stays open until acceptance.
