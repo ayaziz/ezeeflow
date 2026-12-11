@@ -1,0 +1,8 @@
+# UI-001 initial independent UX review
+
+- Candidate `2c8aec10fcc4437140c02998ad8eca61d5bcc009`, base `7e23e9cb63c158e2a7428de3ea4d16b56bd6a1c1`; review context `c357ba0c-2b7a-47cf-9308-27da28ace235`, distinct from writers. Orchestrator transcribed its findings.
+- Independent read/search reconciled 51 keys including seven deferred/non-glyph keys; verified documented font/license mapping, exact default mask `rects: []`, three logical viewports, bilingual modes, inclusive RGB delta 12 at >=98%, diagnostic SSIM, and semantic/accessibility overrides. No blocking design specification defect.
+- Low: update the handoff to distinguish the delivered sibling mappings from pending variant/RTL validation and owner acceptance.
+- Open visual decisions, not policy changes: reconcile both visible and spoken "Deposit received" occurrences in S10 with D12/D14 and preserve S12 declaration/settlement distinction; reconcile Home-selected reference styling with route selection; validate the S03 iOS single-selection affordance and S13 suggested-query row scope. Carry these decisions into the route briefs and owner visual packet; do not modify or mask source references.
+- The reviewer did not execute commands under the read/search profile; it used the canonical issue prompt and the orchestrator's recorded full issue read. Orchestrator separately confirmed Git HEAD, the metadata-only working diff, all three candidate hashes, the protected-path diff and review packet `0d6232564970a523d3d951a87a9c7f043e7e34bc4fab5cfbcd58fc843ac2addc`; checks exited 0.
+- No font packaging, glyph rendering, native screenshots, measured masks, accessibility/device, owner visual, feasibility or release proof. Acceptance is specification-only; fix the handoff wording and re-review the result.

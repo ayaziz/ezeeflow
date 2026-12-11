@@ -5,7 +5,8 @@
   "status": "in_progress",
   "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
   "branch": "copilot/ui-first-implementation",
-  "base_revision": "7e23e9cb63c158e2a7428de3ea4d16b56bd6a1c1",
+  "work_base_revision": "7e23e9cb63c158e2a7428de3ea4d16b56bd6a1c1",
+  "base_revision": "2c8aec10fcc4437140c02998ad8eca61d5bcc009",
   "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
   "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
   "issue": "https://github.com/ayaziz/ezeeflow/issues/16",
@@ -13,6 +14,13 @@
   "provider": "copilot",
   "owner_role": "orchestrator",
   "reviewer_role": "ux-reviewer",
+  "review_history": [
+    {
+      "revision": "2c8aec10fcc4437140c02998ad8eca61d5bcc009",
+      "result": "conditional_acceptance",
+      "evidence": ".ai/evidence/UI-001/review/UX-INITIAL.md"
+    }
+  ],
   "work_breakdown": [
     {"role": "ux-designer", "path": "docs/ui-proposals/foundation/VISUAL_POLICY.md", "objective": "Map font file/license provenance, source icon semantics and visual comparison protocol."},
     {"role": "ios-engineer", "path": "docs/ui-proposals/foundation/IOS_ICONS.md", "objective": "Propose exact native iOS 18 icon mappings, with accessibility and validation limitations."},
