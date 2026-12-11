@@ -46,3 +46,7 @@ python -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
 AUDIT-001 pins the initial review base. It intentionally becomes stale after new commits; do not rewrite historical evidence merely to make it executable. A new authorized follow-up task must record the current revision, scope, dependencies and reviewer. A fresh packet is mandatory after input or revision changes. A SHA-256 digest detects accidental drift; it is not a signed approval or proof of author identity. The harness does not invoke clients, grant permissions, send messages or merge work.
+
+## Review follow-up
+
+The independent PR review adds strict schema-2 packet reconstruction, full governing-source hashes, protected-directory ancestor/alias checks, type validation, reviewer-mode checks and profile-drift prerequisites. Generated Copilot profiles now opt in to custom instructions when used as CLI subagents. The orchestrator has an explicit delegation tool alias and a sequential specialist contract. See [the independent findings](../audit/PR1_INDEPENDENT_REVIEW.md) and [current Copilot guidance](../plan/COPILOT_EXECUTION.md). Historical client observations above are preserved; these tooling changes do not claim to resolve account credentials or prove new model execution.

@@ -1,6 +1,7 @@
 ---
 name: ux-reviewer
 description: "Audit native screenshots against approved platform baseline, tokens, RTL, accessibility and logo. Never regenerate goldens."
+include-custom-instructions: true
 tools: ["read", "search"]
 ---
 

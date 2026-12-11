@@ -1,6 +1,7 @@
 ---
 name: planner
 description: "Build dependency-aware task plans, traceability and estimates; split into small independently verifiable increments."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/planner.md. Read its current contents before acting.

@@ -1,6 +1,7 @@
 ---
 name: data-architect
 description: "Specify scoped schemas, integrity, migration, encrypted backup and recovery contracts."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/data-architect.md. Read its current contents before acting.

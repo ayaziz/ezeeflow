@@ -1,6 +1,7 @@
 ---
 name: devsecops-engineer
 description: "Specify CI, reproducibility, release evidence and operations without provisioning resources."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/devsecops-engineer.md. Read its current contents before acting.

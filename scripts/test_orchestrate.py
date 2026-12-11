@@ -13,10 +13,11 @@ class PacketTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = pathlib.Path(self.temp.name)
-        for path in ['.ai', '.codex', '.github/agents', '.claude/agents', 'docs/spec', 'docs/product', 'docs/design', 'docs/brand']:
+        for path in ['.ai', '.codex', '.github', '.claude/agents', '.agents', 'scripts', 'docs/spec', 'docs/product', 'docs/design', 'docs/brand']:
             shutil.copytree(o.ROOT/path, self.root/path, dirs_exist_ok=True)
         shutil.copy(o.ROOT/'AGENTS.md', self.root/'AGENTS.md')
         shutil.copy(o.ROOT/'MANIFEST.json', self.root/'MANIFEST.json')
+        shutil.copy(o.ROOT/'CLAUDE.md', self.root/'CLAUDE.md')
         self.task = o.read(self.root, '.ai/tasks/AUDIT-001.json')
         self.head = self.task['base_revision']
 
@@ -112,6 +113,59 @@ class PacketTests(unittest.TestCase):
         (self.root/'.codex/agents/documentation-engineer.toml').unlink()
         with self.assertRaises(ValueError):
             self.run_packet()
+
+    def test_strict_task_and_state_types(self):
+        for field, value in [('acceptance', 'ok'), ('dependencies', {}), ('write_paths', 'docs/spec/'),
+                             ('rule_ids', 'BR-01'), ('schemaVersion', True), ('owner_role', [])]:
+            self.rejected(**{field: value})
+        state_path = self.root/'.ai/state/project.json'
+        original = json.loads(state_path.read_text())
+        for value in ['false', 'true', 0, 1, None, [], {}]:
+            state_path.write_text(json.dumps({**original, 'implementation_authorized': value}))
+            self.rejected(kind='implementation')
+
+    def test_protected_ancestor_case_and_portable_paths(self):
+        for path in ['.ai/state', '.ai/state/', '.ai/State/', '.ai/approvals/', '.ai/',
+                     'docs/', 'docs/Design/', '.ai/state /project.json', 'docs/spec/NUL.txt']:
+            self.rejected(write_paths=[path])
+
+    def test_review_requires_review_mode(self):
+        self.rejected(reviewer_role='ios-engineer')
+
+    def test_profile_drift_is_rejected(self):
+        role = self.root/'.ai/roles/documentation-engineer.md'
+        role.write_text(role.read_text()+'\nChanged canonical instructions\n')
+        with self.assertRaises(ValueError):
+            self.run_packet()
+
+    def test_master_and_visual_asset_changes_invalidate_packet(self):
+        for name in ['docs/product/ZeeFlow_Master_Product_Blueprint_v1.1.docx',
+                     'docs/design/screens/S01.png']:
+            result = self.run_packet()
+            path = self.root/name
+            original = path.read_bytes()
+            path.write_bytes(original+b'changed')
+            with self.assertRaises(ValueError):
+                o.verify(result, root=self.root, head=self.head)
+            with self.assertRaises(ValueError):
+                self.run_packet()
+            path.write_bytes(original)
+
+    def test_recomputed_digest_cannot_replace_semantics(self):
+        import hashlib
+        result = self.run_packet()
+        result['inputs_sha256'] = {}
+        result['write_paths'] = ['.ai/state/project.json']
+        unsigned = {k: v for k, v in result.items() if k != 'packet_sha256'}
+        result['packet_sha256'] = hashlib.sha256(json.dumps(unsigned, sort_keys=True).encode()).hexdigest()
+        with self.assertRaises(ValueError):
+            o.verify(result, root=self.root, head=self.head)
+
+    def test_dependency_cycle_rejected(self):
+        dep = self.root/'.ai/tasks/dep.json'
+        dep.write_text(json.dumps({'status': 'closed', 'human_decision_reference': 'human evidence',
+                                   'dependencies': ['.ai/tasks/dep.json']}))
+        self.rejected(dependencies=['.ai/tasks/dep.json'])
 
 
 if __name__ == '__main__':

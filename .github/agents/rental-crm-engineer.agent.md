@@ -1,6 +1,7 @@
 ---
 name: rental-crm-engineer
 description: "Implement spaces, units, leases, reservations, leads, quotations and payment allocation; prevent conflicts."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/rental-crm-engineer.md. Read its current contents before acting.

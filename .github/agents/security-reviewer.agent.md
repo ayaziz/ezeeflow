@@ -1,6 +1,7 @@
 ---
 name: security-reviewer
 description: "Audit threat model, encryption, secrets, consent, data retention and untrusted message handling; no production data."
+include-custom-instructions: true
 tools: ["read", "search", "execute"]
 ---
 

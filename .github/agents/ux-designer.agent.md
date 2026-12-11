@@ -1,6 +1,7 @@
 ---
 name: ux-designer
 description: "Propose missing route/state briefs and accessible bilingual flows; preserve approved visual assets."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/ux-designer.md. Read its current contents before acting.

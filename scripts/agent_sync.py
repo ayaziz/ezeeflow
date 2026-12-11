@@ -12,7 +12,8 @@ def outputs():
   copilot_tools=('tools: ["read", "search", "execute"]\n' if execute_review else 'tools: ["read", "search"]\n') if review else ''
   claude_tools=('tools: Read, Glob, Grep, Bash\n' if execute_review else 'tools: Read, Glob, Grep\n') if review else ''
   sandbox='sandbox_mode = "read-only"\n' if review else ''
-  yield f'.github/agents/{name}.agent.md',f'---\nname: {name}\ndescription: {json.dumps(desc)}\n'+copilot_tools+'---\n\n'+instruction
+  if name=='orchestrator': copilot_tools='tools: ["read", "search", "edit", "execute", "agent"]\n'
+  yield f'.github/agents/{name}.agent.md',f'---\nname: {name}\ndescription: {json.dumps(desc)}\ninclude-custom-instructions: true\n'+copilot_tools+'---\n\n'+instruction
   yield f'.claude/agents/{name}.md',f'---\nname: {name}\ndescription: {json.dumps(desc)}\n'+claude_tools+'---\n\n'+instruction
   yield f'.codex/agents/{name}.toml',f'name = {json.dumps(name)}\ndescription = {json.dumps(desc)}\n'+sandbox+f'developer_instructions = {json.dumps(instruction)}\n'
   

@@ -23,3 +23,5 @@ All statuses below are open. The audit request authorizes proposed specification
 | D17 | Resolve final master companion's v1.0 authority reference against v1.1; approve textual erratum | Owner/docs; disputed master requirements |
 
 Proposed choices stay identified as proposals. No storage, cloud identity, pricing, legal jurisdiction, device availability or review approval is inferred from prior chat claims. Archived references remain historical. The review can merge as documentation while application gates remain closed, if the owner chooses.
+
+See [recommended choices and tradeoffs](DECISION_RECOMMENDATIONS.md). These recommendations do not close any decision or grant execution authority.

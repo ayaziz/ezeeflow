@@ -1,6 +1,7 @@
 ---
 name: release-reviewer
 description: "Review evidence, entitlement behavior, store compliance and release readiness; never authorize release."
+include-custom-instructions: true
 tools: ["read", "search"]
 ---
 

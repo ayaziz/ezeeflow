@@ -17,3 +17,7 @@ This is the sole AGENTS.md. Read `docs/README.md` for current paths and `docs/br
 ## Documentation audit scope
 
 For AUDIT-001 the explicit user request authorizes proposed specification and agent-tooling remediation, a review branch and draft PR. No application implementation or product ratification follows. Read docs/spec/README.md, docs/agents/ORCHESTRATOR.md and .ai/rules.json. Proposed design briefs may fill gaps without altering approved references; conflicts remain open in docs/spec/DECISIONS.md. Native screenshots and product tests apply to future application work, not as fabricated evidence for documentation. New task packets use scripts/orchestrate.py; role/profile generation remains scripts/agent_sync.py.
+
+## PR 1 review and UI-first plan
+
+The subsequent explicit user request authorizes independent review, docs/agent-tooling fixes, D01–D17 recommendations and publication of a UI-first GitHub feature/task plan. No application implementation is authorized. Read docs/plan/README.md, docs/plan/COPILOT_EXECUTION.md and docs/spec/DECISION_RECOMMENDATIONS.md. Plans, issue assignments and recommendations do not change project authorization or human decisions. Orchestrator sessions must pass full scope/context to named subagents, verify the runtime supports delegation, use one active writer at a time and obtain independent review in a separate context. Never simulate a subagent or independent review when unavailable.

@@ -14,7 +14,7 @@ for path in specs:
     mentioned |= set(re.findall(r'BR-\d{2}', path.read_text(encoding='utf-8')))
 assert mentioned == known, 'Unknown or missing BR rule references'
 checked = 0
-for folder in ['docs/spec', 'docs/audit', 'docs/agents']:
+for folder in ['docs/spec', 'docs/audit', 'docs/agents', 'docs/plan']:
     for path in (ROOT/folder).glob('*.md'):
         for target in re.findall(r'\[[^\]]+\]\(([^)]+)\)', path.read_text(encoding='utf-8')):
             if target.startswith(('https://', 'http://', '#')):

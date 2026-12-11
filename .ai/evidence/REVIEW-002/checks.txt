@@ -1,0 +1,88 @@
+COMMAND: ["C:/Python312/python.exe", "scripts/package_check.py"]
+EXIT: 0
+OK: 20 canonical roles, 60 provider wrappers
+OK: 20 roles, 19 uniquely owned rules; generated profiles match
+OK: 19 traceable rules; 32 local specification/audit/agent links resolve
+OK: 10 features, 30 prompted tasks, acyclic UI-first dependencies; no execution grants
+OK: one AGENTS.md; no nested ZIPs; 13 reference screens; 6 skills; baseline hashes verified
+
+Could not find platform independent libraries <prefix>
+Could not find platform independent libraries <prefix>
+Could not find platform independent libraries <prefix>
+Could not find platform independent libraries <prefix>
+Could not find platform independent libraries <prefix>
+
+COMMAND: ["C:/Python312/python.exe", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py", "-v"]
+EXIT: 0
+
+Could not find platform independent libraries <prefix>
+test_all_provider_packets_and_determinism (test_orchestrate.PacketTests.test_all_provider_packets_and_determinism) ... ok
+test_changed_context_changes_digest (test_orchestrate.PacketTests.test_changed_context_changes_digest) ... ok
+test_dependency_cycle_rejected (test_orchestrate.PacketTests.test_dependency_cycle_rejected) ... ok
+test_dependency_requires_human_closure (test_orchestrate.PacketTests.test_dependency_requires_human_closure) ... ok
+test_duplicate_rule_owner_and_missing_profile (test_orchestrate.PacketTests.test_duplicate_rule_owner_and_missing_profile) ... ok
+test_implementation_closed (test_orchestrate.PacketTests.test_implementation_closed) ... ok
+test_master_and_visual_asset_changes_invalidate_packet (test_orchestrate.PacketTests.test_master_and_visual_asset_changes_invalidate_packet) ... ok
+test_missing_authorization (test_orchestrate.PacketTests.test_missing_authorization) ... ok
+test_profile_drift_is_rejected (test_orchestrate.PacketTests.test_profile_drift_is_rejected) ... ok
+test_protected_ancestor_case_and_portable_paths (test_orchestrate.PacketTests.test_protected_ancestor_case_and_portable_paths) ... ok
+test_recomputed_digest_cannot_replace_semantics (test_orchestrate.PacketTests.test_recomputed_digest_cannot_replace_semantics) ... ok
+test_review_requires_review_mode (test_orchestrate.PacketTests.test_review_requires_review_mode) ... ok
+test_review_scope (test_orchestrate.PacketTests.test_review_scope) ... ok
+test_self_review (test_orchestrate.PacketTests.test_self_review) ... ok
+test_stale_revision (test_orchestrate.PacketTests.test_stale_revision) ... ok
+test_strict_task_and_state_types (test_orchestrate.PacketTests.test_strict_task_and_state_types) ... ok
+test_tampered_and_stale_packet (test_orchestrate.PacketTests.test_tampered_and_stale_packet) ... ok
+test_unknown_rules_and_roles (test_orchestrate.PacketTests.test_unknown_rules_and_roles) ... ok
+test_unready_states (test_orchestrate.PacketTests.test_unready_states) ... ok
+test_unsafe_or_baseline_or_app_paths (test_orchestrate.PacketTests.test_unsafe_or_baseline_or_app_paths) ... ok
+test_plan_dependencies_and_scope (test_plan.PlanTests.test_plan_dependencies_and_scope) ... ok
+test_rendered_tasks_include_full_prompts_and_live_links (test_plan.PlanTests.test_rendered_tasks_include_full_prompts_and_live_links) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 32.623s
+
+OK
+
+COMMAND: ["C:/Python312/python.exe", "scripts/orchestrate.py", "packet", ".ai/tasks/REVIEW-002.json", "--provider", "codex", "--output", "work/review-codex.json"]
+EXIT: 0
+Wrote work/review-codex.json
+
+Could not find platform independent libraries <prefix>
+
+COMMAND: ["C:/Python312/python.exe", "scripts/orchestrate.py", "verify", "work/review-codex.json"]
+EXIT: 0
+OK: packet reconstructed from current task, authority, profiles and source assets
+
+Could not find platform independent libraries <prefix>
+
+COMMAND: ["C:/Python312/python.exe", "scripts/orchestrate.py", "packet", ".ai/tasks/REVIEW-002.json", "--provider", "copilot", "--output", "work/review-copilot.json"]
+EXIT: 0
+Wrote work/review-copilot.json
+
+Could not find platform independent libraries <prefix>
+
+COMMAND: ["C:/Python312/python.exe", "scripts/orchestrate.py", "verify", "work/review-copilot.json"]
+EXIT: 0
+OK: packet reconstructed from current task, authority, profiles and source assets
+
+Could not find platform independent libraries <prefix>
+
+COMMAND: ["C:/Python312/python.exe", "scripts/orchestrate.py", "packet", ".ai/tasks/REVIEW-002.json", "--provider", "claude", "--output", "work/review-claude.json"]
+EXIT: 0
+Wrote work/review-claude.json
+
+Could not find platform independent libraries <prefix>
+
+COMMAND: ["C:/Python312/python.exe", "scripts/orchestrate.py", "verify", "work/review-claude.json"]
+EXIT: 0
+OK: packet reconstructed from current task, authority, profiles and source assets
+
+Could not find platform independent libraries <prefix>
+
+COMMAND: ["git", "diff", "--check"]
+EXIT: 0
+
+
+COMMAND: ["git", "diff", "--exit-code", "d022523cc4fa0218daced514491fc97038623c58", "--", "docs/product", "docs/design", "docs/archive", "docs/brand", ".ai/state", ".ai/approvals"]
+EXIT: 0

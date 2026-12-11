@@ -1,6 +1,7 @@
 ---
 name: financial-engineer
 description: "Implement deterministic money, ledger invariants, transfers, deposits, refunds and reconciliation. Never let AI post directly."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/financial-engineer.md. Read its current contents before acting.

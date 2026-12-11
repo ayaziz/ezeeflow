@@ -1,0 +1,1309 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-FIRST-01",
+  "title": "ZeeFlow UI-first delivery plan",
+  "source_branch": "review/greenfield-spec-agent-audit",
+  "reviewed_base": "bf679c494ea34188be46ab4346da59c42adce058",
+  "status": "proposed_not_execution_authorized",
+  "features": [
+    {
+      "id": "F00",
+      "title": "Readiness and decision recommendations",
+      "milestone": "M0 — Review and UI readiness"
+    },
+    {
+      "id": "F01",
+      "title": "Design system and essential missing routes",
+      "milestone": "M1 — UI specification first"
+    },
+    {
+      "id": "F02",
+      "title": "Personal finance and capture UI",
+      "milestone": "M1 — UI specification first"
+    },
+    {
+      "id": "F03",
+      "title": "Rental portfolio and collection UI",
+      "milestone": "M1 — UI specification first"
+    },
+    {
+      "id": "F04",
+      "title": "CRM and commercial state designs",
+      "milestone": "M2 — Extended UI and visual review"
+    },
+    {
+      "id": "F05",
+      "title": "Bilingual visual review and approval package",
+      "milestone": "M2 — Extended UI and visual review"
+    },
+    {
+      "id": "F06",
+      "title": "Native presentation delivery after authorization",
+      "milestone": "M3 — Future native UI first"
+    },
+    {
+      "id": "F07",
+      "title": "Local domain and capture integration",
+      "milestone": "M4 — Future domain integration"
+    },
+    {
+      "id": "F08",
+      "title": "CRM and optional commercial services",
+      "milestone": "M5 — Future optional services"
+    },
+    {
+      "id": "F09",
+      "title": "Device and launch readiness",
+      "milestone": "M6 — Future release gates"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "PLAN-001",
+      "feature": "F00",
+      "title": "Prepare the D01–D17 owner decision and errata package",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "architect",
+        "product-owner-proxy",
+        "financial-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [],
+      "decision_dependencies": [
+        "D01",
+        "D06",
+        "D17"
+      ],
+      "routes": [],
+      "write_paths": [
+        "docs/plan/decisions/"
+      ],
+      "acceptance": [
+        "Cover all seventeen decisions with preferred choice, alternative, evidence and UI/later impact",
+        "Keep every recommendation unratified; preserve source DOCX and tokens"
+      ],
+      "rule_ids": [
+        "BR-05",
+        "BR-15",
+        "BR-18"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "PLAN-002",
+      "feature": "F00",
+      "title": "Validate orchestrator delegation and fresh-session handover",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "devsecops-engineer",
+        "documentation-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [],
+      "decision_dependencies": [],
+      "routes": [],
+      "write_paths": [
+        "docs/agents/",
+        "scripts/",
+        ".ai/evidence/PLAN-002/"
+      ],
+      "acceptance": [
+        "Check selected runtime can invoke two named specialists in distinct contexts without application writes",
+        "Record missing credentials/delegation as blocked; no fabricated independent review",
+        "Round-trip a task packet and handover at one immutable revision"
+      ],
+      "rule_ids": [
+        "BR-18"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "PLAN-003",
+      "feature": "F00",
+      "title": "Define synthetic UI fixtures and presentation port contracts",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "business-analyst",
+        "data-architect",
+        "financial-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "PLAN-001"
+      ],
+      "decision_dependencies": [
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14"
+      ],
+      "routes": [
+        "S01–S21",
+        "X01–X10"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/fixtures/",
+        "docs/ui-proposals/presentation/"
+      ],
+      "acceptance": [
+        "Stable synthetic IDs, Cairo dates, per-currency totals and source provenance",
+        "Include loading/empty/offline/error/conflict/unavailable states with no product claims",
+        "Opening 100 minus 12.50 equals 87.50; five-night booking totals 17500 and allocated receipt leaves 12500"
+      ],
+      "rule_ids": [
+        "BR-02",
+        "BR-03",
+        "BR-08",
+        "BR-09",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-001",
+      "feature": "F01",
+      "title": "Specify fonts, licenses, native icons and visual comparison policy",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "ios-engineer",
+        "android-engineer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "PLAN-001"
+      ],
+      "decision_dependencies": [
+        "D06",
+        "D17"
+      ],
+      "routes": [
+        "S01–S21",
+        "X01–X10"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/foundation/"
+      ],
+      "acceptance": [
+        "Map Manrope/IBM Plex Sans Arabic files/licenses and each native icon",
+        "Propose pixel-delta metric with semantic/accessibility override, exact masks and viewports",
+        "No golden, logo or token edits"
+      ],
+      "rule_ids": [
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-002",
+      "feature": "F01",
+      "title": "Specify navigation, components and accessible state patterns",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "business-analyst"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-001",
+        "PLAN-003"
+      ],
+      "decision_dependencies": [
+        "D06"
+      ],
+      "routes": [
+        "S01–S21",
+        "X01–X10"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/navigation/",
+        "docs/ui-proposals/components/"
+      ],
+      "acceptance": [
+        "Five preserved global destinations; CRM stays inside Business space",
+        "Document component anatomy, focus, back/cancel, retries, RTL and 200 percent text",
+        "Every navigation destination has a route ID or explicit deferred behavior"
+      ],
+      "rule_ids": [
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-003",
+      "feature": "F01",
+      "title": "Design onboarding, accounts, manual entry and activity",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "business-analyst"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-002"
+      ],
+      "decision_dependencies": [
+        "D06",
+        "D10"
+      ],
+      "routes": [
+        "X01",
+        "X02",
+        "X03",
+        "X04"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/personal-foundation/"
+      ],
+      "acceptance": [
+        "Specify first local launch without login through first expense",
+        "Include unassigned account resolution, correction/reversal and archive guards",
+        "Deliver English/Arabic content and wireframe/state briefs for each route"
+      ],
+      "rule_ids": [
+        "BR-02",
+        "BR-04",
+        "BR-05",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-004",
+      "feature": "F02",
+      "title": "Complete Home and space switching state designs",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "financial-engineer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-003"
+      ],
+      "decision_dependencies": [
+        "D06",
+        "D10"
+      ],
+      "routes": [
+        "S01",
+        "S07"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/home-spaces/"
+      ],
+      "acceptance": [
+        "Preserve existing layouts and central Speak action",
+        "Differentiate real balance, unavailable data and unassigned funds",
+        "No cross-currency raw sum or invented empty balance"
+      ],
+      "rule_ids": [
+        "BR-02",
+        "BR-05",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-005",
+      "feature": "F02",
+      "title": "Design voice, capture review and Smart inbox exceptions",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "intelligence-engineer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-004"
+      ],
+      "decision_dependencies": [
+        "D03",
+        "D04",
+        "D06"
+      ],
+      "routes": [
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/capture/"
+      ],
+      "acceptance": [
+        "Permission denied, unavailable local speech, interruption and manual fallback",
+        "Atomic selected-draft review with stable retry ID and retained input",
+        "Separate uncommitted duplicate merge from posted reversal; source text cannot issue tools"
+      ],
+      "rule_ids": [
+        "BR-01",
+        "BR-03",
+        "BR-04",
+        "BR-15",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-006",
+      "feature": "F02",
+      "title": "Design schedules, Payments and payment detail",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "business-analyst",
+        "financial-engineer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-003"
+      ],
+      "decision_dependencies": [
+        "D06",
+        "D11"
+      ],
+      "routes": [
+        "S05",
+        "S06",
+        "X05"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/payments/"
+      ],
+      "acceptance": [
+        "Schedule creates no expense; mark paid selects existing or creates one settlement",
+        "Show unpaid/partial/paid/overdue and denied notifications",
+        "Preview month-end/DST/timezone changes without rewriting settled occurrences"
+      ],
+      "rule_ids": [
+        "BR-03",
+        "BR-06",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-007",
+      "feature": "F03",
+      "title": "Design portfolio, property and metric drill-down states",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "financial-engineer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-002"
+      ],
+      "decision_dependencies": [
+        "D06",
+        "D13",
+        "D14"
+      ],
+      "routes": [
+        "S08",
+        "S09",
+        "X07",
+        "X08"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/portfolio/"
+      ],
+      "acceptance": [
+        "Retain property layout and six actions with destinations",
+        "Distinguish cash flow, earned NOI, deposits and capex",
+        "Show period/basis/freshness/denominator and unavailable metrics"
+      ],
+      "rule_ids": [
+        "BR-08",
+        "BR-10",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-008",
+      "feature": "F03",
+      "title": "Design booking, reservation, lease and cancellation states",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "rental-crm-engineer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-007"
+      ],
+      "decision_dependencies": [
+        "D06",
+        "D11",
+        "D12"
+      ],
+      "routes": [
+        "S10",
+        "S11",
+        "X06"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/reservations/"
+      ],
+      "acceptance": [
+        "Direct booking does not require a quote; quote-backed path rechecks version",
+        "Half-open dates, overlap conflict and adjacent turnover with text/list alternative",
+        "Deposit declaration is not a receipt; cancellation does not execute refund"
+      ],
+      "rule_ids": [
+        "BR-07",
+        "BR-08",
+        "BR-12",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-009",
+      "feature": "F03",
+      "title": "Design payment matching and deterministic Ask views",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "financial-engineer",
+        "intelligence-engineer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-008",
+        "UI-006"
+      ],
+      "decision_dependencies": [
+        "D06",
+        "D13",
+        "D14"
+      ],
+      "routes": [
+        "S12",
+        "S13"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/matching-ask/"
+      ],
+      "acceptance": [
+        "Ambiguous/partial/excess/reversed receipt and retry states",
+        "Due 100 minus allocated 60 accepts new allocation 40, rejects 40.01",
+        "Queries show scope/period/basis; mutation opens review; no fabricated analysis"
+      ],
+      "rule_ids": [
+        "BR-03",
+        "BR-09",
+        "BR-10",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-010",
+      "feature": "F04",
+      "title": "Design manual CRM, opportunities, quotations and follow-ups",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "business-analyst",
+        "rental-crm-engineer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-008"
+      ],
+      "decision_dependencies": [
+        "D06",
+        "D12"
+      ],
+      "routes": [
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/crm/"
+      ],
+      "acceptance": [
+        "Selected share/paste, ambiguous contact/year and pipeline transition guards",
+        "Quote approval and sharing are distinct; acceptance rechecks availability/expiry",
+        "Conversion creates one booking/obligations and no cash receipt"
+      ],
+      "rule_ids": [
+        "BR-11",
+        "BR-12",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-011",
+      "feature": "F04",
+      "title": "Design optional connector eligibility, consent and failure states",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "backend-engineer",
+        "security-reviewer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-010"
+      ],
+      "decision_dependencies": [
+        "D05",
+        "D06",
+        "D16"
+      ],
+      "routes": [
+        "S19"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/connectors/"
+      ],
+      "acceptance": [
+        "Manual share works without connector; setup explains unavailable/denied/expired states",
+        "Consent/revoke, queued failure, retry and disconnect visibility",
+        "No automated reply or current eligibility claim"
+      ],
+      "rule_ids": [
+        "BR-13",
+        "BR-15",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-012",
+      "feature": "F04",
+      "title": "Design settings, backup/privacy and subscription states",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "product-owner-proxy",
+        "security-reviewer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-002"
+      ],
+      "decision_dependencies": [
+        "D02",
+        "D06",
+        "D07",
+        "D15",
+        "D16"
+      ],
+      "routes": [
+        "S20",
+        "S21",
+        "X09",
+        "X10"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/settings-commercial/"
+      ],
+      "acceptance": [
+        "Synthetic prices explicitly marked; pending/restore/expiry/revoke/offline states",
+        "Read/export survive expiry; wrong-key/corrupt import never overwrites live data",
+        "Consent/revoke/delete/recovery copy has unresolved policy labels"
+      ],
+      "rule_ids": [
+        "BR-14",
+        "BR-15",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-013",
+      "feature": "F05",
+      "title": "Review complete bilingual RTL and accessibility coverage",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "ios-engineer",
+        "android-engineer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-005",
+        "UI-006",
+        "UI-009",
+        "UI-010",
+        "UI-011",
+        "UI-012"
+      ],
+      "decision_dependencies": [
+        "D06"
+      ],
+      "routes": [
+        "S01–S21",
+        "X01–X10"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/review-accessibility/"
+      ],
+      "acceptance": [
+        "Matrix every route/state in English and Arabic; money direction isolated",
+        "Focus, screen reader semantics, 48-unit targets and 200 percent reflow",
+        "Record design-only findings separately from native/device tests"
+      ],
+      "rule_ids": [
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-014",
+      "feature": "F05",
+      "title": "Assemble UI-first storyboards and end-to-end walkthroughs",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "business-analyst"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-013"
+      ],
+      "decision_dependencies": [
+        "D06"
+      ],
+      "routes": [
+        "S01–S21",
+        "X01–X10"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/walkthroughs/"
+      ],
+      "acceptance": [
+        "Linked design storyboards for first expense, rent collection and inquiry-to-booking",
+        "Every branch covers cancel, denied, offline, failure and retry",
+        "No application shell or production code; synthetic examples only"
+      ],
+      "rule_ids": [
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "UI-015",
+      "feature": "F05",
+      "title": "Prepare visual change requests and native presentation handoff",
+      "kind": "specification",
+      "status": "planned",
+      "owner": "orchestrator",
+      "workers": [
+        "ux-designer",
+        "planner",
+        "documentation-engineer"
+      ],
+      "reviewer": "ux-reviewer",
+      "dependencies": [
+        "UI-014"
+      ],
+      "decision_dependencies": [
+        "D01",
+        "D06",
+        "D17"
+      ],
+      "routes": [
+        "S01–S21",
+        "X01–X10"
+      ],
+      "write_paths": [
+        "docs/ui-proposals/approval-package/"
+      ],
+      "acceptance": [
+        "Index proposed route images/briefs and immutable approved source references",
+        "List exact owner decisions, masks/fonts/icons and future per-platform evidence",
+        "No automatic owner signoff; application tasks remain blocked"
+      ],
+      "rule_ids": [
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "APP-001",
+      "feature": "F06",
+      "title": "Build native UI shells and navigation using approved fixtures",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "ios-engineer",
+        "android-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "UI-015",
+        "PLAN-002"
+      ],
+      "decision_dependencies": [
+        "D01",
+        "D06"
+      ],
+      "routes": [
+        "global navigation"
+      ],
+      "write_paths": [
+        "iosApp/",
+        "androidApp/"
+      ],
+      "acceptance": [
+        "Future only: app authorization and approved visuals recorded first",
+        "Render native navigation with deterministic synthetic presentation ports",
+        "No DB, ledger, cloud, billing, real SMS or AI integration"
+      ],
+      "rule_ids": [
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "APP-002",
+      "feature": "F06",
+      "title": "Deliver personal native screens and manual UI paths",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "ios-engineer",
+        "android-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "APP-001"
+      ],
+      "decision_dependencies": [
+        "D01",
+        "D06",
+        "D10",
+        "D11"
+      ],
+      "routes": [
+        "S01–S07",
+        "X01–X05"
+      ],
+      "write_paths": [
+        "iosApp/Presentation/Personal/",
+        "androidApp/Presentation/Personal/"
+      ],
+      "acceptance": [
+        "Future only: match owner-approved per-platform goldens",
+        "Manual first-run to expense review navigates with clearly synthetic fixtures",
+        "Bilingual/RTL/accessibility/state coverage and no fake financial persistence"
+      ],
+      "rule_ids": [
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "APP-003",
+      "feature": "F06",
+      "title": "Deliver rental native screens with synthetic presentation adapters",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "ios-engineer",
+        "android-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "APP-002"
+      ],
+      "decision_dependencies": [
+        "D01",
+        "D06",
+        "D12",
+        "D13",
+        "D14"
+      ],
+      "routes": [
+        "S08–S13",
+        "X06–X08"
+      ],
+      "write_paths": [
+        "iosApp/Presentation/Rental/",
+        "androidApp/Presentation/Rental/"
+      ],
+      "acceptance": [
+        "Future only: native reservation list/calendar, match and metric states",
+        "Fixture calculations trace to approved contracts; no claims of settled money",
+        "Platform screenshots and accessibility evidence"
+      ],
+      "rule_ids": [
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "APP-004",
+      "feature": "F06",
+      "title": "Deliver enabled CRM, privacy and settings native views",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "ios-engineer",
+        "android-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "APP-003",
+        "UI-012"
+      ],
+      "decision_dependencies": [
+        "D01",
+        "D06",
+        "D07",
+        "D15",
+        "D16"
+      ],
+      "routes": [
+        "S14–S21",
+        "X09–X10"
+      ],
+      "write_paths": [
+        "iosApp/Presentation/Business/",
+        "androidApp/Presentation/Business/"
+      ],
+      "acceptance": [
+        "Future only: module gating and all approved state variants",
+        "Connectors/purchases remain honest unavailable states before integration",
+        "No live sending, purchase initiation or unverified entitlement grants"
+      ],
+      "rule_ids": [
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "INT-001",
+      "feature": "F07",
+      "title": "Implement local ledger, encrypted persistence and recovery",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "kmp-engineer",
+        "data-architect",
+        "financial-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "APP-004"
+      ],
+      "decision_dependencies": [
+        "D01",
+        "D02",
+        "D10",
+        "D14",
+        "D16"
+      ],
+      "routes": [],
+      "write_paths": [
+        "shared/Domain/Finance/",
+        "shared/Data/"
+      ],
+      "acceptance": [
+        "Future only: balanced integer postings, 1:N command journals and strict idempotency",
+        "Atomic rollback, migration interruption and fresh-device encrypted restore",
+        "Connect first persisted expense only after separate domain gate"
+      ],
+      "rule_ids": [
+        "BR-02",
+        "BR-03",
+        "BR-04",
+        "BR-05",
+        "BR-15"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "INT-002",
+      "feature": "F07",
+      "title": "Integrate obligations, bookings, leases and payment allocations",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "kmp-engineer",
+        "rental-crm-engineer",
+        "financial-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "INT-001",
+        "APP-003"
+      ],
+      "decision_dependencies": [
+        "D11",
+        "D12",
+        "D13",
+        "D14"
+      ],
+      "routes": [],
+      "write_paths": [
+        "shared/Domain/Rental/",
+        "shared/Application/Rental/"
+      ],
+      "acceptance": [
+        "Future only: half-open overlap guards and recurrence occurrence IDs",
+        "Partial/final/excess allocation, receipt reversal and cancellation fixtures",
+        "Metric tests disclose period/basis and undefined denominators"
+      ],
+      "rule_ids": [
+        "BR-06",
+        "BR-07",
+        "BR-08",
+        "BR-09",
+        "BR-10"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "INT-003",
+      "feature": "F07",
+      "title": "Integrate local capture and optional platform ingestion",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "intelligence-engineer",
+        "ios-engineer",
+        "android-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "INT-001",
+        "APP-002"
+      ],
+      "decision_dependencies": [
+        "D03",
+        "D04",
+        "D16"
+      ],
+      "routes": [],
+      "write_paths": [
+        "shared/Application/Capture/",
+        "iosApp/Adapters/Capture/",
+        "androidApp/Adapters/Capture/"
+      ],
+      "acceptance": [
+        "Future only: local capability detection and deterministic typed review",
+        "Frozen Arabic/mixed corpus with coverage/abstention/latency and named devices",
+        "Manual fallback, no silent cloud and no source-driven execution"
+      ],
+      "rule_ids": [
+        "BR-01",
+        "BR-03",
+        "BR-04",
+        "BR-15"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "SVC-001",
+      "feature": "F08",
+      "title": "Integrate manual CRM and atomic quotation conversion",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "rental-crm-engineer",
+        "kmp-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "INT-002",
+        "APP-004"
+      ],
+      "decision_dependencies": [
+        "D12",
+        "D16"
+      ],
+      "routes": [],
+      "write_paths": [
+        "shared/Domain/CRM/",
+        "shared/Application/CRM/"
+      ],
+      "acceptance": [
+        "Future only: scoped contact identity, immutable quote version and explicit share",
+        "Conversion replay returns same booking; race/expiry leaves no partial writes",
+        "No autonomous messages or receipt from customer declaration"
+      ],
+      "rule_ids": [
+        "BR-11",
+        "BR-12",
+        "BR-13"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "SVC-002",
+      "feature": "F08",
+      "title": "Implement separately approved remote ingestion and reservation authority",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "backend-engineer",
+        "architect"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "SVC-001"
+      ],
+      "decision_dependencies": [
+        "D05",
+        "D08",
+        "D09",
+        "D16"
+      ],
+      "routes": [],
+      "write_paths": [
+        "optionalServices/Transport/",
+        "optionalServices/Sync/"
+      ],
+      "acceptance": [
+        "Future only: explicit paid-resource and transport authorization before provisioning",
+        "Signature/replay/isolation/deletion/dead-letter and conflict authority verified",
+        "Offline changes tentative; core single-device operation independent"
+      ],
+      "rule_ids": [
+        "BR-13",
+        "BR-15",
+        "BR-16",
+        "BR-17"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "SVC-003",
+      "feature": "F08",
+      "title": "Implement verified billing and cached entitlements",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "backend-engineer",
+        "ios-engineer",
+        "android-engineer"
+      ],
+      "reviewer": "qa-engineer",
+      "dependencies": [
+        "APP-004"
+      ],
+      "decision_dependencies": [
+        "D07",
+        "D09",
+        "D15",
+        "D16"
+      ],
+      "routes": [],
+      "write_paths": [
+        "optionalServices/Entitlements/",
+        "iosApp/Adapters/Billing/",
+        "androidApp/Adapters/Billing/"
+      ],
+      "acceptance": [
+        "Future only: store sandbox and verified expiry/revocation/grace semantics",
+        "No pending purchase grants; read/export persist after expiry/outage",
+        "Owner-approved SKUs/limits and restoration tests"
+      ],
+      "rule_ids": [
+        "BR-14",
+        "BR-15",
+        "BR-18"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "REL-001",
+      "feature": "F09",
+      "title": "Verify device behavior, security/privacy and full UI integration",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "qa-engineer",
+        "ux-reviewer",
+        "security-reviewer"
+      ],
+      "reviewer": "release-reviewer",
+      "dependencies": [
+        "INT-002",
+        "INT-003",
+        "SVC-001"
+      ],
+      "decision_dependencies": [
+        "D02",
+        "D03",
+        "D04",
+        "D06",
+        "D16"
+      ],
+      "routes": [
+        "all implemented routes"
+      ],
+      "write_paths": [
+        ".ai/evidence/REL-001/"
+      ],
+      "acceptance": [
+        "Future gate only: actual device/build/locale/permission/background evidence",
+        "Bilingual visual/accessibility and deterministic offline journeys pass",
+        "Record unsupported optional services as excluded, never silently waived"
+      ],
+      "rule_ids": [
+        "BR-15",
+        "BR-17",
+        "BR-18",
+        "BR-19"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    },
+    {
+      "id": "REL-002",
+      "feature": "F09",
+      "title": "Prepare launch readiness and obtain explicit owner release decision",
+      "kind": "implementation",
+      "status": "blocked_implementation",
+      "owner": "orchestrator",
+      "workers": [
+        "documentation-engineer",
+        "devsecops-engineer"
+      ],
+      "reviewer": "release-reviewer",
+      "dependencies": [
+        "REL-001"
+      ],
+      "decision_dependencies": [
+        "D07",
+        "D09",
+        "D15",
+        "D16"
+      ],
+      "routes": [],
+      "write_paths": [
+        "docs/release/",
+        ".ai/evidence/REL-002/"
+      ],
+      "acceptance": [
+        "Future gate only: scope-specific store, privacy, support and recovery evidence",
+        "Optional service commercial claims require their SVC tasks and sandbox evidence",
+        "No automatic deployment, purchase or merge; owner records launch decision"
+      ],
+      "rule_ids": [
+        "BR-14",
+        "BR-17",
+        "BR-18"
+      ],
+      "effort": "1–3 focused work sessions; planning range, not a dated commitment",
+      "execution_authorized": false,
+      "approval_required": "Task scope and dependencies must be authorized; recommendations are not decisions."
+    }
+  ]
+}

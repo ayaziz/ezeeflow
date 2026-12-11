@@ -1,6 +1,7 @@
 ---
 name: product-owner-proxy
 description: "Translate approved requirements into acceptance criteria; identify ambiguity and request founder decisions. No scope approval."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/product-owner-proxy.md. Read its current contents before acting.

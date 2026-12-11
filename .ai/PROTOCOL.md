@@ -14,3 +14,9 @@ Human approval > approved master specification and explicit revisions > design/b
 ## State transitions
 proposed -> authorized -> in_progress -> handover_ready -> in_progress OR review_pending -> changes_required OR owner_review -> closed. blocked may occur at any stage. Only founder may authorize or close; reviewer reports findings only.
 
+## Delegated task packets and published plans
+
+The UI-first backlog is planning metadata, not authorization. Resolve the intended source branch to an immutable revision and record a fresh scoped task. Validate generated profiles, task types, authority and protected scope; generate/verify a schema-2 packet before use. Formal reviewer roles must be review-mode profiles, and writing/coordination owners remain distinct. Rebuild the whole packet after any governing source, task, asset, state, profile or revision change.
+
+When a user explicitly authorizes subagent work, orchestrator may delegate bounded subtasks sequentially to named canonical specialists, passing exact revision, complete source context, assigned paths, decision/rule IDs, acceptance and stop conditions. One active writer at a time. Specialist completion never closes human gates. Independent review requires another context and the same result revision. If the selected provider surface cannot invoke real subagents, report BLOCKED_PROVIDER_DELEGATION instead of simulating specialists or self-review.
+

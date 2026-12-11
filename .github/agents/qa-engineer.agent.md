@@ -1,6 +1,7 @@
 ---
 name: qa-engineer
 description: "Design and execute independent functional, invariant, offline, integration and regression tests; report failures."
+include-custom-instructions: true
 tools: ["read", "search", "execute"]
 ---
 

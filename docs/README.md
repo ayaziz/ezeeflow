@@ -22,3 +22,5 @@ The text companion is a convenience extraction, not a replacement for images, la
 ## Greenfield review supplement
 
 Read the [proposed specifications](spec/README.md) and [provider-neutral orchestration](agents/ORCHESTRATOR.md). Original documents and visual assets remain preserved; implementation is not authorized.
+
+Review follow-up: [UI-first plan](plan/README.md), [decision recommendations](spec/DECISION_RECOMMENDATIONS.md), [independent findings](audit/PR1_INDEPENDENT_REVIEW.md).

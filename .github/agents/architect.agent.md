@@ -1,6 +1,7 @@
 ---
 name: architect
 description: "Design KMP boundaries, ADRs, native adapters and local-first architecture. Propose changes only."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/architect.md. Read its current contents before acting.

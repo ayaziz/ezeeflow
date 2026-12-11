@@ -1,6 +1,7 @@
 ---
 name: ios-engineer
 description: "Implement approved SwiftUI, App Intents, Speech, Keychain and native notifications; verify physical-device behavior."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/ios-engineer.md. Read its current contents before acting.

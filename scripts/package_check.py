@@ -15,6 +15,7 @@ assert len(list((r/'docs/design/screens').glob('S*.png')))==13
 subprocess.run([sys.executable,str(r/'scripts/agent_sync.py'),'check'],check=True)
 subprocess.run([sys.executable,str(r/'scripts/orchestrate.py'),'validate'],check=True)
 subprocess.run([sys.executable,str(r/'scripts/spec_check.py')],check=True)
+subprocess.run([sys.executable,str(r/'scripts/plan_check.py')],check=True)
 assert len(json.loads((r/'.ai/roles.json').read_text(encoding='utf-8')))==m['roles']
 assert m['provider_profiles']==m['roles']*3
 print('OK: one AGENTS.md; no nested ZIPs; 13 reference screens; 6 skills; baseline hashes verified')

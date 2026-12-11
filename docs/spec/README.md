@@ -15,3 +15,5 @@ Read the preserved [master](../product/MASTER_BLUEPRINT_TEXT.md), [UI contract](
 | [Audit](../audit/REPORT.md) | Baseline inventory, findings, remediation and limits |
 
 The audit authorization is the user's explicit request to audit, remediate, create a review branch and draft PR. It permits documentation and agent tooling changes in this review only. `.ai/state/project.json` remains implementation_authorized=false. No human approval records are fabricated.
+
+The follow-up adds [D01–D17 recommendations](DECISION_RECOMMENDATIONS.md), an [independent review](../audit/PR1_INDEPENDENT_REVIEW.md) and a [UI-first GitHub plan](../plan/README.md). Native UI work is planned before domain integration, with authorization and visual gates retained.

@@ -1,6 +1,7 @@
 ---
 name: documentation-engineer
 description: "Maintain traceability, task handovers and decision records without changing approved requirements."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/documentation-engineer.md. Read its current contents before acting.

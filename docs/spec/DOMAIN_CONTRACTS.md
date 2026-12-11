@@ -18,7 +18,7 @@ Result is `{commandId, status, aggregateId, revision, journalIds, allocationIds,
 | CorrectJournal | originalJournalId, reason, replacement | Reversal + replacement + allocation repair; revision check |
 | CreateSchedule | amount or explicitly unknown, currency, recurrence, timezone, lead offsets | Series + first occurrences; no journal |
 | SettleObligation | obligation, existingTransaction OR new settlement | One journal if needed + allocation; exclusive choice |
-| ConfirmBooking | unit, dates, guest reference, quote version, pricing | Availability reservation + booking + obligations; no receipt |
+| ConfirmBooking | unit, dates, guest reference, pricing; optional quote ID/version for quote-backed bookings | Direct S10 voice/manual bookings need no quote. If a quote is linked, validate its ID/version/expiry. Availability reservation + booking + obligations; no receipt |
 | AllocateReceipt | receipt, obligation, money | Allocation only, remaining amounts rechecked in transaction |
 | CancelBooking / RefundReceipt | booking or receipt, reason, confirmed settlement where applicable | Release nights / cancel dues / explicit reversal links; preserve history |
 | ConvertOpportunity | opportunity, quote ID/version, expected unit revision | One booking + obligations + opportunity link; recheck expiry/availability |
@@ -31,7 +31,7 @@ Every table has workspace_id; cross-aggregate foreign keys include workspace_id.
 | Entity | Additional required fields | Constraints / indexes |
 |---|---|---|
 | Space / Account | type, name / space_id, currency, exponent, archived_at | Account currency immutable after posting; workspace + space index |
-| Journal / Posting | command_id, effective_date, reversal_of / journal_id, account_id, signed_minor_units, currency | Unique workspace + command_id for operation record; balanced debit/credit per currency; index account/date |
+| Journal / Posting | command_id, operation_sequence, effective_date, reversal_of / journal_id, account_id, signed_minor_units, currency | Journal identity is unique by workspace + journal_id; one CommandReceipt may link many journals (correction reversal/replacement, batch). Optional unique workspace + command_id + operation_sequence, never command_id alone. Balanced debit/credit per currency; index account/date |
 | CommandReceipt | command_id, canonical_hash, canonical_version, result | Unique workspace + command_id; same transaction as effect |
 | CaptureEvent / Draft | channel, external_id, source_hash, parser_version / event_id, state, typed_payload | Unique workspace/channel/external_id when present; unresolved queue index |
 | Property / Unit | space_id, cost_basis / property_id, local_timezone | Unit scoped to one property; alias uniqueness after normalization |

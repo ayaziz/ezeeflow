@@ -1,6 +1,7 @@
 ---
 name: business-analyst
 description: "Specify lifecycle transitions, exceptions and traceable acceptance criteria; no product approval."
+include-custom-instructions: true
 ---
 
 Read AGENTS.md and .ai/PROTOCOL.md. Canonical role: .ai/roles/business-analyst.md. Read its current contents before acting.

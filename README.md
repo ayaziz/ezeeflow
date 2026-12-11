@@ -13,3 +13,5 @@ python3 scripts/package_check.py
 ## Greenfield review supplement
 
 Read the [proposed specifications](docs/spec/README.md) and [provider-neutral orchestration](docs/agents/ORCHESTRATOR.md). Original documents and visual assets remain preserved; implementation is not authorized.
+
+Review follow-up: [UI-first plan](docs/plan/README.md), [decision recommendations](docs/spec/DECISION_RECOMMENDATIONS.md), [independent findings](docs/audit/PR1_INDEPENDENT_REVIEW.md).
