@@ -14,4 +14,10 @@
 
 - Source/branch: launch pin above. Issue #13, no prerequisites. Architect, product-owner-proxy and financial-engineer wrote sequentially in separate contexts and released their claims. Only `docs/plan/decisions/ARCHITECTURE.md`, `PRODUCT.md` and `FINANCE.md` are task content.
 - Verified pre-dispatch schema-2 packet digests in writer order: `560632ace9f9d0b7856a655f88a78e0e578a6957063e6634363d85f3ad0971f8`, `aac2eeb1bac902d9b54466d4a1471312b65ae56410089689ebd8eee3d6ec9c4c`, `db45e62a2a3661e82a904a5939e1bd9b915eadedc8fb6f228c239c4edcb510ad`. Each specialist's preflight passed. Old packets rejected the new docs as expected; original input hashes were not edited by the specialists.
-- Remaining proof is tracked in the three artifacts, not represented as a runtime test. Next: commit a local review candidate, regenerate the review packet at that exact result and obtain independent QA. The issue stays open until acceptance.
+- Remaining proof is tracked in the three artifacts, not represented as a runtime test.
+
+## PLAN-001 — accepted specification
+
+- Local review candidate `a648bde85475545d3d9f6f743e5a5e18a68f2395`; verified review packet `ea1fc74de434944c98c26f315e0008d0f465afb5730f707841af1504534f1e19`.
+- Independent reviewer accepted the specification, no requested changes. Commands/exits and one historical README wording note: `.ai/evidence/PLAN-001/review/QA.md`. Routine closure is delegated by the launch, not personal owner acceptance.
+- Writer released: yes. Next in M0: PLAN-002 (#14), actual named specialist round-trip and fresh-context handover. This is documentation/evidence only; no G0 or visual gate passed.
