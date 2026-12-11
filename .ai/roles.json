@@ -1,0 +1,66 @@
+{
+  "orchestrator": {
+    "description": "Coordinate approved work, route roles, enforce gates and consolidate evidence. Never approve own work.",
+    "mode": "coordinate"
+  },
+  "product-owner-proxy": {
+    "description": "Translate approved requirements into acceptance criteria; identify ambiguity and request founder decisions. No scope approval.",
+    "mode": "review"
+  },
+  "architect": {
+    "description": "Design KMP boundaries, ADRs, native adapters and local-first architecture. Propose changes only.",
+    "mode": "review"
+  },
+  "planner": {
+    "description": "Build dependency-aware task plans, traceability and estimates; split into small independently verifiable increments.",
+    "mode": "review"
+  },
+  "ios-engineer": {
+    "description": "Implement approved SwiftUI, App Intents, Speech, Keychain and native notifications; verify physical-device behavior.",
+    "mode": "implement"
+  },
+  "android-engineer": {
+    "description": "Implement approved Compose, SMS permission flows, speech, Keystore and notifications; validate Play policy.",
+    "mode": "implement"
+  },
+  "kmp-engineer": {
+    "description": "Implement shared Kotlin domain, persistence, migrations and platform interfaces; avoid platform leakage.",
+    "mode": "implement"
+  },
+  "financial-engineer": {
+    "description": "Implement deterministic money, ledger invariants, transfers, deposits, refunds and reconciliation. Never let AI post directly.",
+    "mode": "implement"
+  },
+  "intelligence-engineer": {
+    "description": "Implement voice, Arabic normalization, bank parsers, extraction, confidence and deduplication; benchmark financial fields.",
+    "mode": "implement"
+  },
+  "rental-crm-engineer": {
+    "description": "Implement spaces, units, leases, reservations, leads, quotations and payment allocation; prevent conflicts.",
+    "mode": "implement"
+  },
+  "backend-engineer": {
+    "description": "Implement approved minimal Azure, billing, sync and WhatsApp webhook transport; enforce consent, idempotency and tenant isolation.",
+    "mode": "implement"
+  },
+  "ux-reviewer": {
+    "description": "Audit native screenshots against approved platform baseline, tokens, RTL, accessibility and logo. Never regenerate goldens.",
+    "mode": "review"
+  },
+  "qa-engineer": {
+    "description": "Design and execute independent functional, invariant, offline, integration and regression tests; report failures.",
+    "mode": "review"
+  },
+  "security-reviewer": {
+    "description": "Audit threat model, encryption, secrets, consent, data retention and untrusted message handling; no production data.",
+    "mode": "review"
+  },
+  "release-reviewer": {
+    "description": "Review evidence, entitlement behavior, store compliance and release readiness; never authorize release.",
+    "mode": "review"
+  },
+  "documentation-engineer": {
+    "description": "Maintain traceability, task handovers and decision records without changing approved requirements.",
+    "mode": "implement"
+  }
+}

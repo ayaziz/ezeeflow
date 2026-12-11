@@ -1,0 +1,11 @@
+# eZeeFlow
+
+eZeeFlow is a proposed local-first personal finance app with native Android and iOS interfaces. The blueprint also describes rental management and optional CRM integrations.
+
+This greenfield repository foundation contains the product blueprint, design references, agent configuration and first delivery tasks. Start with [START_HERE.md](START_HERE.md) and the [greenfield delivery plan](docs/delivery/GREENFIELD.md). Product architecture and implementation gates remain proposed. The approved brand assets are indexed in [docs/README.md](docs/README.md).
+
+Validate the foundation with Python 3.11 or later.
+
+```sh
+python3 scripts/package_check.py
+```

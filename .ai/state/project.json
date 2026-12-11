@@ -1,0 +1,9 @@
+{
+  "product": "ZeeFlow",
+  "specification": "1.1",
+  "gate": "G0",
+  "gate_status": "pending_owner_authorization",
+  "active_task": null,
+  "approval_records": [],
+  "implementation_authorized": false
+}

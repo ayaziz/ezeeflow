@@ -1,0 +1,38 @@
+{
+  "version": "1.1",
+  "status": "proposed",
+  "master_sha256": "1eca81961668ddd2431434e869623007b4913be052210ac26a3d7b07c7f175ce",
+  "preserved_screens": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13"
+  ],
+  "unapproved_route_contracts": [
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21"
+  ],
+  "implementation_authorized": false,
+  "brand": "ZeeFlow",
+  "brand_approved": true,
+  "branding_updated_screens": [
+    "S01",
+    "S13"
+  ],
+  "logo_sha256": "555999cf979c703249ba9e03ed8633007f948e9fca0c83c2335cf446f80cdac7"
+}

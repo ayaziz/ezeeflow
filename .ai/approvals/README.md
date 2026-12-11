@@ -1,0 +1,1 @@
+Founder-only approval records. No approval has been granted. Agents may propose decisions elsewhere; this directory is not writable by agents under the protocol. Enforce with review/branch protection where available.

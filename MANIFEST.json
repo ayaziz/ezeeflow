@@ -1,0 +1,30 @@
+{
+  "package_version": "1.2",
+  "product_specification": "1.1",
+  "status": "proposed",
+  "implementation_authorized": false,
+  "canonical_agent_entry": "AGENTS.md",
+  "roles": 16,
+  "provider_profiles": 48,
+  "shared_skills": 6,
+  "baseline_sha256": {
+    "docs/product/ZeeFlow_Master_Product_Blueprint_v1.1.docx": "1eca81961668ddd2431434e869623007b4913be052210ac26a3d7b07c7f175ce",
+    "docs/design/screens/S01.png": "4b088beb4a1dc9aa757b648eba71084642642d30d87d1f4fdcc364f44d6bc0d9",
+    "docs/design/screens/S02.png": "4c6db7d485e9b114846381e83c19e2931cdce9e574ca602d8a09a6438805b61d",
+    "docs/design/screens/S03.png": "9400f9310f1ddd81d1a2294b4fb60f2a5bbedd3112f5331a1ef83c5a407df843",
+    "docs/design/screens/S04.png": "55462a1139c3d778d655b3c1dedd703d5ed26cfdaa2c463fd52e519337353c88",
+    "docs/design/screens/S05.png": "f019a5d6da2dd780e42a0c61b0023fc455e7338181bc09615e5eacfe94649888",
+    "docs/design/screens/S06.png": "dd5e35d922e6c221e279d0e07d869fdf14523ba22ef98c32c9ec88b46f4928bc",
+    "docs/design/screens/S07.png": "dc2bad512b9b3df977b208eeea0ca13239e965c15a1b5e94a8e4076652ebfd5c",
+    "docs/design/screens/S08.png": "6bd84497e2044c2d08de4e2d5f193a17d444629b8247a1ecd4645e8c811df632",
+    "docs/design/screens/S09.png": "166c4937522dbb2394ddbd594ee25b1880598314a8426a2b22ca5502db06d7ba",
+    "docs/design/screens/S10.png": "70642db397131c69a86e9b69fd61422dd1fb71311c467b9f96333e26b0a8d815",
+    "docs/design/screens/S11.png": "42289eef9edbaddba0ff6a81f817ba344d21595f6800ae374d2a892bb1e630a3",
+    "docs/design/screens/S12.png": "126645c03564c0ef45b6dbf5e57961fcde1954ac9dd3b4671742cfad390c1956",
+    "docs/design/screens/S13.png": "f21da8e634ce8f455b94a2613429197680e236da0846e5792299e4117318fa4b",
+    "docs/design/tokens.json": "c267126ad798a0d42e378015765dba3d7c131c7f6c73d83b102abe8695485b16",
+    "docs/design/reference.html": "b9791adcc9ecbccb5ac1d1f8baba1bec2d76a10e2d9f6d2f900435dbcb34150c",
+    "docs/brand/ZeeFlow_Approved_Logo.png": "555999cf979c703249ba9e03ed8633007f948e9fca0c83c2335cf446f80cdac7",
+    "docs/brand/ZeeFlow_Logo_Trimmed.png": "4d24efa9d15d7fa344bb96f734838faed7d54126c2b1de99a10b57a4b194341b"
+  }
+}
