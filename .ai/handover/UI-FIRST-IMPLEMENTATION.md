@@ -32,3 +32,9 @@
 
 - Independent QA verified candidate `f8e8b90c5f5162696dd0a39ffa5f07d6e31a96e3` and review packet `03f5b8270a39d2189fa2a80d9503a5dc3d21813af7eabe66971e82816edb0866`. No blocking findings or changes required. See `.ai/evidence/PLAN-002/review/QA.md` for checks/exits and limitations. Routine closure is delegated, not personal owner review.
 - Writer released: yes. Next in M0: PLAN-003 (#15); PLAN-001 dependency closed and its evidence reviewed. No app, visual or G0 gate passed.
+
+## PLAN-003 — intake
+
+- Full issue #15 fetched and reconciled with the frozen plan; dependency PLAN-001 closed. Starting revision `d6a4d4ededb23e6252634a4f092f00342f6fca7d`.
+- No existing proposal files under `docs/ui-proposals/`. Reuse the active screen/domain contracts, approved D10-D14 overlay and existing examples; only synthetic fixture and presentation specification files in the scoped breakdown. Map named routes and states to the port, create the deterministic dataset, and verify fixture arithmetic and linkage before independent QA. Production code, real data, visual approvals and G0 evidence are out of scope.
+- Writers completed sequentially and released: `business-analyst` (`2b42ecf7-bdd6-4ac2-9ed5-d9278b88330e`), `data-architect` (`56906b0d-5a21-4316-a394-8a46eb9a8ee3`), `financial-engineer` (`6269dce1-be91-4b52-b7e1-35faa5a16b17`). Verified work packet `ca7452c15cddcb3adfdb3b5afbc456297f9d6304fe0c99287efc587ad80123d4`; proposal inputs outside the packet were handed off by SHA-256 (`PORTS.md`: `81dadbb6cbaa2f58a5807fe5fe7dc155720035f358408ce06839d2f67e6ea568`; `presentation-v1.json`: `589a6d178c8d20e477bcbdb9e7fabc6fe58da157a4fd0dbf65c47a928b6aec24`). Static fixture checks passed; this did not exercise a ledger. Next: independent QA at the exact candidate revision.
