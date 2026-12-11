@@ -1,0 +1,9 @@
+{
+  "initialize_ok": true,
+  "new_session_ok": false,
+  "model_turn_started": false,
+  "error": {
+    "code": -32603,
+    "message": "Request session.model.list failed with message: resolve_capi_credentials_for_snapshot: GitHub credential authority error: GitHub CLI could not provide a token for the selected account"
+  }
+}

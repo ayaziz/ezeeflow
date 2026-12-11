@@ -1,0 +1,46 @@
+{
+  "codex": {
+    "exit": 0,
+    "root_instructions_loaded": true,
+    "canonical_role_names_in_prompt": [
+      "orchestrator"
+    ],
+    "stderr_summary": ""
+  },
+  "copilot": {
+    "exit": 0,
+    "repository_instruction_labels": [
+      ".github/copilot-instructions.md",
+      "AGENTS.md",
+      "CLAUDE.md"
+    ]
+  },
+  "claude": {
+    "sdk_initialization": {
+      "subtype": "success",
+      "project_agents": [
+        "android-engineer",
+        "architect",
+        "backend-engineer",
+        "business-analyst",
+        "data-architect",
+        "devsecops-engineer",
+        "documentation-engineer",
+        "financial-engineer",
+        "intelligence-engineer",
+        "ios-engineer",
+        "kmp-engineer",
+        "orchestrator",
+        "planner",
+        "product-owner-proxy",
+        "qa-engineer",
+        "release-reviewer",
+        "rental-crm-engineer",
+        "security-reviewer",
+        "ux-designer",
+        "ux-reviewer"
+      ]
+    },
+    "model_turn_started": false
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "BR-01",
+      "owner": "intelligence-engineer",
+      "reviewer": "qa-engineer",
+      "spec": "docs/spec/PRODUCT_FLOWS.md"
+    },
+    {
+      "id": "BR-02",
+      "owner": "financial-engineer",
+      "reviewer": "qa-engineer",
+      "spec": "docs/spec/DOMAIN_CONTRACTS.md"
+    },
+    {
+      "id": "BR-03",
+      "owner": "kmp-engineer",
+      "reviewer": "qa-engineer",
+      "spec": "docs/spec/DOMAIN_CONTRACTS.md"
+    },
+    {
+      "id": "BR-04",
+      "owner": "financial-engineer",
+      "reviewer": "qa-engineer",
+      "spec": "docs/spec/PRODUCT_FLOWS.md"
+    },
+    {
+      "id": "BR-05",
+      "owner": "financial-engineer",
+      "reviewer": "qa-engineer",
+      "spec": "docs/spec/DOMAIN_CONTRACTS.md"
+    },
+    {
+      "id": "BR-06",
+      "owner": "business-analyst",
+      "reviewer": "qa-engineer",
+      "spec": "docs/spec/PRODUCT_FLOWS.md"
+    },
+    {
+      "id": "BR-07",
+      "owner": "rental-crm-engineer",
+      "reviewer": "qa-engineer",
+      "spec": "docs/spec/PRODUCT_FLOWS.md"
+    },
+    {
+      "id": "BR-08",
+      "owner": "financial-engineer",
+      "reviewer": "qa-engineer",
+      "spec": "docs/spec/PRODUCT_FLOWS.md"
+    },
+    {
+      "id": "BR-09",
+      "owner": "data-architect",
+      "reviewer": "financial-engineer",
+      "spec": "docs/spec/DOMAIN_CONTRACTS.md"
+    },
+    {
+      "id": "BR-10",
+      "owner": "financial-engineer",
+      "reviewer": "qa-engineer",
+      "spec": "docs/spec/PRODUCT_FLOWS.md"
+    },
+    {
+      "id": "BR-11",
+      "owner": "business-analyst",
+      "reviewer": "security-reviewer",
+      "spec": "docs/spec/PRODUCT_FLOWS.md"
+    },
+    {
+      "id": "BR-12",
+      "owner": "rental-crm-engineer",
+      "reviewer": "qa-engineer",
+      "spec": "docs/spec/PRODUCT_FLOWS.md"
+    },
+    {
+      "id": "BR-13",
+      "owner": "backend-engineer",
+      "reviewer": "security-reviewer",
+      "spec": "docs/spec/PRODUCT_FLOWS.md"
+    },
+    {
+      "id": "BR-14",
+      "owner": "product-owner-proxy",
+      "reviewer": "release-reviewer",
+      "spec": "docs/spec/PRODUCT_FLOWS.md"
+    },
+    {
+      "id": "BR-15",
+      "owner": "security-reviewer",
+      "reviewer": "release-reviewer",
+      "spec": "docs/spec/ARCHITECTURE.md"
+    },
+    {
+      "id": "BR-16",
+      "owner": "architect",
+      "reviewer": "security-reviewer",
+      "spec": "docs/spec/ARCHITECTURE.md"
+    },
+    {
+      "id": "BR-17",
+      "owner": "devsecops-engineer",
+      "reviewer": "security-reviewer",
+      "spec": "docs/spec/ARCHITECTURE.md"
+    },
+    {
+      "id": "BR-18",
+      "owner": "devsecops-engineer",
+      "reviewer": "release-reviewer",
+      "spec": "docs/spec/ARCHITECTURE.md"
+    },
+    {
+      "id": "BR-19",
+      "owner": "ux-designer",
+      "reviewer": "ux-reviewer",
+      "spec": "docs/spec/SCREEN_SPECIFICATIONS.md"
+    }
+  ]
+}

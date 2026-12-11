@@ -5,15 +5,15 @@
   },
   "product-owner-proxy": {
     "description": "Translate approved requirements into acceptance criteria; identify ambiguity and request founder decisions. No scope approval.",
-    "mode": "review"
+    "mode": "specify"
   },
   "architect": {
     "description": "Design KMP boundaries, ADRs, native adapters and local-first architecture. Propose changes only.",
-    "mode": "review"
+    "mode": "specify"
   },
   "planner": {
     "description": "Build dependency-aware task plans, traceability and estimates; split into small independently verifiable increments.",
-    "mode": "review"
+    "mode": "specify"
   },
   "ios-engineer": {
     "description": "Implement approved SwiftUI, App Intents, Speech, Keychain and native notifications; verify physical-device behavior.",
@@ -61,6 +61,22 @@
   },
   "documentation-engineer": {
     "description": "Maintain traceability, task handovers and decision records without changing approved requirements.",
-    "mode": "implement"
+    "mode": "specify"
+  },
+  "business-analyst": {
+    "description": "Specify lifecycle transitions, exceptions and traceable acceptance criteria; no product approval.",
+    "mode": "specify"
+  },
+  "data-architect": {
+    "description": "Specify scoped schemas, integrity, migration, encrypted backup and recovery contracts.",
+    "mode": "specify"
+  },
+  "ux-designer": {
+    "description": "Propose missing route/state briefs and accessible bilingual flows; preserve approved visual assets.",
+    "mode": "specify"
+  },
+  "devsecops-engineer": {
+    "description": "Specify CI, reproducibility, release evidence and operations without provisioning resources.",
+    "mode": "specify"
   }
 }

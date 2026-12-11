@@ -1,11 +1,11 @@
 {
-  "package_version": "1.2",
+  "package_version": "1.3-review",
   "product_specification": "1.1",
   "status": "proposed",
   "implementation_authorized": false,
   "canonical_agent_entry": "AGENTS.md",
-  "roles": 16,
-  "provider_profiles": 48,
+  "roles": 20,
+  "provider_profiles": 60,
   "shared_skills": 6,
   "baseline_sha256": {
     "docs/product/ZeeFlow_Master_Product_Blueprint_v1.1.docx": "1eca81961668ddd2431434e869623007b4913be052210ac26a3d7b07c7f175ce",
