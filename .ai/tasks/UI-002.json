@@ -5,7 +5,8 @@
   "status": "in_progress",
   "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
   "branch": "copilot/ui-first-implementation",
-  "base_revision": "f97b67d4c998418690c17f3a09146092d5843192",
+  "work_base_revision": "f97b67d4c998418690c17f3a09146092d5843192",
+  "base_revision": "e0834333a83a98afcdbd652398619a0739a59775",
   "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
   "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
   "issue": "https://github.com/ayaziz/ezeeflow/issues/17",
@@ -13,6 +14,13 @@
   "provider": "copilot",
   "owner_role": "orchestrator",
   "reviewer_role": "ux-reviewer",
+  "review_history": [
+    {
+      "revision": "e0834333a83a98afcdbd652398619a0739a59775",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-002/review/UX-INITIAL.md"
+    }
+  ],
   "work_breakdown": [
     {"role": "ux-designer", "path": "docs/ui-proposals/navigation/ROUTE_MAP.md", "objective": "Map the five global destinations and referenced route/action entries to existing IDs or explicit deferred behavior."},
     {"role": "business-analyst", "path": "docs/ui-proposals/components/STATE_PATTERNS.md", "objective": "Document component anatomy and observable accessible state, back/cancel and retry behavior without changing scope."}
