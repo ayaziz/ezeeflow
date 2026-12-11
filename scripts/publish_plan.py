@@ -23,9 +23,23 @@ def api(path, payload=None, method=None):
     return json.loads(proc.stdout)
 
 
-def records(plan, revision, urls=None):
+def publication_sources(plan, revision):
+    names=['docs/plan/BACKLOG.json','docs/plan/README.md','docs/plan/COPILOT_EXECUTION.md',
+           'docs/spec/DECISION_RECOMMENDATIONS.md']
+    names += [f'docs/plan/tasks/{t["id"]}.md' for t in plan['tasks']]
+    frozen={}
+    for name in names:
+        data=subprocess.check_output(['git','show',revision+':'+name],cwd=ROOT)
+        if data != (ROOT/name).read_bytes():
+            raise ValueError('Publication source differs from selected commit: '+name)
+        frozen[name]=data.decode('utf-8')
+    return frozen
+
+
+def records(plan, revision, urls=None, frozen=None):
     urls = urls or {}
-    digest = hashlib.sha256((ROOT/'docs/plan/BACKLOG.json').read_bytes()).hexdigest()
+    manifest = frozen['docs/plan/BACKLOG.json'].encode('utf-8') if frozen is not None else (ROOT/'docs/plan/BACKLOG.json').read_bytes()
+    digest = hashlib.sha256(manifest).hexdigest()
     source = f'https://github.com/{REPO}/blob/{revision}/'
     def link(key, label):
         return f'[{label}]({urls[key]})' if key in urls else label
@@ -48,7 +62,8 @@ def records(plan, revision, urls=None):
         body = common+f'Feature: {link(t["feature"], t["feature"])}.\n\n'
         if t['dependencies']:
             body += 'Depends on: '+', '.join(link(d,d) for d in t['dependencies'])+'.\n\n'
-        body += (ROOT/f'docs/plan/tasks/{t["id"]}.md').read_text(encoding='utf-8')
+        name=f'docs/plan/tasks/{t["id"]}.md'
+        body += frozen[name] if frozen is not None else (ROOT/name).read_text(encoding='utf-8')
         labels=['ui-first','agent-task','documentation' if t['kind']=='specification' else 'blocked-implementation']
         yield t['id'], f'[{t["id"]}] {t["title"]}', body, labels
 
@@ -62,11 +77,9 @@ def main():
         raise ValueError('Publication requires a full immutable commit SHA')
     plan=check()
     # Require a real committed source; do not publish URLs to nonexistent files.
-    committed=subprocess.check_output(['git','show',args.revision+':docs/plan/BACKLOG.json'],cwd=ROOT)
-    if committed != (ROOT/'docs/plan/BACKLOG.json').read_bytes():
-        raise ValueError('Plan differs from selected publication commit')
+    frozen=publication_sources(plan,args.revision)
     out=ROOT/'work/github-plan';out.mkdir(parents=True,exist_ok=True)
-    rendered=list(records(plan,args.revision))
+    rendered=list(records(plan,args.revision,frozen=frozen))
     for key,title,body,labels in rendered:
         (out/f'{key}.json').write_text(json.dumps({'title':title,'body':body,'labels':labels},indent=2),encoding='utf-8')
     if args.command=='render':
@@ -99,15 +112,17 @@ def main():
         print(f'{key}: {issue["html_url"]}',flush=True)
         (out/'publication-progress.json').write_text(json.dumps(found,indent=2),encoding='utf-8')
     # Complete dependency/parent links after all real issue numbers exist. Preserve unrelated fields.
-    for key,title,body,labels in records(plan,args.revision,urls):
+    expected={}
+    for key,title,body,labels in records(plan,args.revision,urls,frozen=frozen):
         marker=f'<!-- ezeeflow-plan:{plan["id"]}:{key} -->'
         payload={'title':title,'body':marker+'\n\n'+body}
+        expected[key]=payload.copy()
         if key in item_stage:payload['milestone']=item_stage[key]
         api(f'repos/{REPO}/issues/{found[key]["number"]}',payload,method='PATCH')
     for key,item in found.items():
         remote=api(f'repos/{REPO}/issues/{item["number"]}')
-        if remote.get('assignees') or f'ezeeflow-plan:{plan["id"]}:{key}' not in remote.get('body',''):
-            raise ValueError('Unexpected assignment or missing marker: '+key)
+        if remote.get('assignees') or remote.get('title')!=expected[key]['title'] or remote.get('body')!=expected[key]['body']:
+            raise ValueError('Unexpected assignment or published content mismatch: '+key)
     publication={'plan':plan['id'],'source_revision':args.revision,'issues':found,'assigned_to_copilot':False}
     (ROOT/'docs/plan/PUBLISHED.json').write_text(json.dumps(publication,indent=2)+'\n',encoding='utf-8',newline='\n')
     lines=['# Published GitHub plan','',f'Tracking issue: {urls["ROOT"]}. All tasks are unassigned; application tasks remain blocked.','',

@@ -1,0 +1,219 @@
+{
+  "plan": "UI-FIRST-01",
+  "source_revision": "10a6b33cf9603d00e8b6994beba69e573b627e5b",
+  "issues": {
+    "ROOT": {
+      "number": 2,
+      "id": 6953764496,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/2"
+    },
+    "F00": {
+      "number": 3,
+      "id": 6953764895,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/3"
+    },
+    "F01": {
+      "number": 4,
+      "id": 6953765378,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/4"
+    },
+    "F02": {
+      "number": 5,
+      "id": 6953765810,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/5"
+    },
+    "F03": {
+      "number": 6,
+      "id": 6953766275,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/6"
+    },
+    "F04": {
+      "number": 7,
+      "id": 6953766813,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/7"
+    },
+    "F05": {
+      "number": 8,
+      "id": 6953767367,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/8"
+    },
+    "F06": {
+      "number": 9,
+      "id": 6953767956,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/9"
+    },
+    "F07": {
+      "number": 10,
+      "id": 6953768417,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/10"
+    },
+    "F08": {
+      "number": 11,
+      "id": 6953768929,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/11"
+    },
+    "F09": {
+      "number": 12,
+      "id": 6953769447,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/12"
+    },
+    "PLAN-001": {
+      "number": 13,
+      "id": 6953769962,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/13"
+    },
+    "PLAN-002": {
+      "number": 14,
+      "id": 6953770424,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/14"
+    },
+    "PLAN-003": {
+      "number": 15,
+      "id": 6953771076,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/15"
+    },
+    "UI-001": {
+      "number": 16,
+      "id": 6953771624,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/16"
+    },
+    "UI-002": {
+      "number": 17,
+      "id": 6953772140,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/17"
+    },
+    "UI-003": {
+      "number": 18,
+      "id": 6953772648,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/18"
+    },
+    "UI-004": {
+      "number": 19,
+      "id": 6953773144,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/19"
+    },
+    "UI-005": {
+      "number": 20,
+      "id": 6953773627,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/20"
+    },
+    "UI-006": {
+      "number": 21,
+      "id": 6953774133,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/21"
+    },
+    "UI-007": {
+      "number": 22,
+      "id": 6953774612,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/22"
+    },
+    "UI-008": {
+      "number": 23,
+      "id": 6953775169,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/23"
+    },
+    "UI-009": {
+      "number": 24,
+      "id": 6953775798,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/24"
+    },
+    "UI-010": {
+      "number": 25,
+      "id": 6953776260,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/25"
+    },
+    "UI-011": {
+      "number": 26,
+      "id": 6953776762,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/26"
+    },
+    "UI-012": {
+      "number": 27,
+      "id": 6953777317,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/27"
+    },
+    "UI-013": {
+      "number": 28,
+      "id": 6953777791,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/28"
+    },
+    "UI-014": {
+      "number": 29,
+      "id": 6953778346,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/29"
+    },
+    "UI-015": {
+      "number": 30,
+      "id": 6953778821,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/30"
+    },
+    "APP-001": {
+      "number": 31,
+      "id": 6953779399,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/31"
+    },
+    "APP-002": {
+      "number": 32,
+      "id": 6953779914,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/32"
+    },
+    "APP-003": {
+      "number": 33,
+      "id": 6953780460,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/33"
+    },
+    "APP-004": {
+      "number": 34,
+      "id": 6953781072,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/34"
+    },
+    "INT-001": {
+      "number": 35,
+      "id": 6953781674,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/35"
+    },
+    "INT-002": {
+      "number": 36,
+      "id": 6953782248,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/36"
+    },
+    "INT-003": {
+      "number": 37,
+      "id": 6953782858,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/37"
+    },
+    "SVC-001": {
+      "number": 38,
+      "id": 6953783512,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/38"
+    },
+    "SVC-002": {
+      "number": 39,
+      "id": 6953784183,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/39"
+    },
+    "SVC-003": {
+      "number": 40,
+      "id": 6953784670,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/40"
+    },
+    "REL-001": {
+      "number": 41,
+      "id": 6953785151,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/41"
+    },
+    "REL-002": {
+      "number": 42,
+      "id": 6953785681,
+      "url": "https://github.com/ayaziz/ezeeflow/issues/42"
+    }
+  },
+  "assigned_to_copilot": false,
+  "project": {
+    "id": "PVT_kwHOBUcrEs4BvhEC",
+    "number": 8,
+    "url": "https://github.com/users/ayaziz/projects/8",
+    "items": 41,
+    "fields_verified": true
+  }
+}

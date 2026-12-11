@@ -18,3 +18,9 @@ Reviewed original immutable head: bf679c494ea34188be46ab4346da59c42adce058 again
 Additional execution-readiness fixes: generated Copilot profiles opt in to repository instructions for subagents; explicit orchestrator delegation tool; canonical delegation/context/stop contract and UI-first prompted backlog. The two source conflicts remain recommendations (D06/D17), not silent baseline changes.
 
 Regression checks are in scripts/test_orchestrate.py. Original audit evidence remains unchanged; current results and follow-up independent verification are recorded under .ai/evidence/REVIEW-002/. No application, device, model execution, product ratification or owner signoff is implied by this review. A fresh reviewer pass checks the final proposed revision separately.
+
+## Follow-up independent findings
+
+The reviewer independently rechecked commit 10a6b33cf9603d00e8b6994beba69e573b627e5b from a pristine archive. All ten original findings were resolved; package checks and all twenty-two then-current tests passed. The reviewer also validated every planned task scope and the UI-first dependency order.
+
+R11 (P2, scripts/publish_plan.py): publication compared only committed BACKLOG.json while reading task prompts from the working tree. The tool now compares every publication source against the selected immutable commit, freezes both prompt contents and manifest digest for rendering, and checks exact remote titles/bodies after upload. Two additional regressions cover uncommitted prompt rejection and rendering without any working-tree reads. During initial publication all relevant sources were independently checked clean against the selected source commit; exact remote read-back then confirmed all forty-one issues match their pinned source, with no assignments.
