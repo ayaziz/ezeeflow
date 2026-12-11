@@ -1,6 +1,6 @@
 {
   "plan": "UI-FIRST-01",
-  "source_revision": "10a6b33cf9603d00e8b6994beba69e573b627e5b",
+  "source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
   "issues": {
     "ROOT": {
       "number": 2,
@@ -214,6 +214,8 @@
     "number": 8,
     "url": "https://github.com/users/ayaziz/projects/8",
     "items": 41,
-    "fields_verified": true
+    "fields_verified": true,
+    "policy_description_sync": "blocked_missing_project_scope",
+    "policy_description_sync_note": "GitHub updateProjectV2 rejected this token with INSUFFICIENT_SCOPES; repository docs and all 41 issue bodies were updated and verified."
   }
 }

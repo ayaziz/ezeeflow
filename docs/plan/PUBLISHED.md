@@ -1,10 +1,10 @@
 # Published GitHub plan
 
-GitHub Project: https://github.com/users/ayaziz/projects/8 (41 items; execution gates are tracking metadata).
+GitHub Project: https://github.com/users/ayaziz/projects/8
 
 Tracking issue: https://github.com/ayaziz/ezeeflow/issues/2. All tasks are unassigned; application tasks remain blocked.
 
-Published source revision: `10a6b33cf9603d00e8b6994beba69e573b627e5b`. Issue publication does not authorize execution.
+Published source revision: `f07a31409d88cb5d40e181d1140b535e4543ee39`. Issue publication does not authorize execution.
 
 | ID | GitHub issue |
 |---|---|
@@ -49,3 +49,5 @@ Published source revision: `10a6b33cf9603d00e8b6994beba69e573b627e5b`. Issue pub
 | SVC-003 | [40](https://github.com/ayaziz/ezeeflow/issues/40) |
 | REL-001 | [41](https://github.com/ayaziz/ezeeflow/issues/41) |
 | REL-002 | [42](https://github.com/ayaziz/ezeeflow/issues/42) |
+
+Project description synchronization is blocked because the current token lacks project scope. Repository policies and all issue prompts are current; this does not activate execution or assign a Copilot session.
