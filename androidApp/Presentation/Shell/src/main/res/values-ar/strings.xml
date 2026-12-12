@@ -17,7 +17,15 @@
     <string name="balance_scope">الحساب البنكي التجريبي فقط</string>
     <string name="balance_unavailable">لا يتوفر رصيد للإيجارات في هذه العينة</string>
     <string name="unavailable">غير متاح</string>
-    <string name="attention">يحتاج انتباهك</string>
+    <string name="attention">يتطلب انتباهك</string>
+    <string name="manual_entry">إضافة معاملة</string>
+    <string name="expense_amount">مبلغ المصروف (جنيه مصري)</string>
+    <string name="invalid_expense_amount">أدخل مبلغًا موجبًا بمنزلتين عشريتين على الأكثر.</string>
+    <string name="review_expense">مراجعة المصروف</string>
+    <string name="draft_not_recorded">مسودة فقط. لم يُسجَّل شيء.</string>
+    <string name="edit_amount">تعديل المبلغ</string>
+    <string name="close_draft">تجاهل المسودة</string>
+    <string name="cancel">إلغاء</string>
     <string name="upcoming_payment_sample">مثال على دفعة قادمة</string>
     <string name="recent_activity">النشاط الأخير</string>
     <string name="see_all">عرض الكل</string>

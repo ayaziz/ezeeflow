@@ -18,7 +18,15 @@
     <string name="balance_scope">Sample bank account only</string>
     <string name="balance_unavailable">No Rental balance in this fixture</string>
     <string name="unavailable">Unavailable</string>
-    <string name="attention">Your attention</string>
+    <string name="attention">Needs attention</string>
+    <string name="manual_entry">Add transaction</string>
+    <string name="expense_amount">Expense amount (EGP)</string>
+    <string name="invalid_expense_amount">Enter a positive amount with up to two decimal places.</string>
+    <string name="review_expense">Review expense</string>
+    <string name="draft_not_recorded">Draft only. Nothing has been recorded.</string>
+    <string name="edit_amount">Edit amount</string>
+    <string name="close_draft">Discard draft</string>
+    <string name="cancel">Cancel</string>
     <string name="upcoming_payment_sample">Upcoming payment sample</string>
     <string name="recent_activity">Recent activity</string>
     <string name="see_all">See all</string>

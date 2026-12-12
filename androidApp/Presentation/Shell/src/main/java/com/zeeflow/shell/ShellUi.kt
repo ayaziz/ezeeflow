@@ -29,6 +29,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -77,6 +78,10 @@ internal fun FinanceShell(port: ShellReadPort, logo: ImageBitmap, arabic: Boolea
     var state by rememberSaveable(stateSaver = shellSaver) { mutableStateOf(ShellState()) }
     var returnToSwitch by remember { mutableStateOf(false) }
     val switchFocus = remember { FocusRequester() }
+    val manualFocus = remember { FocusRequester() }
+    var manualOpen by rememberSaveable { mutableStateOf(false) }
+    val manualDrafts = rememberSaveableStateHolder()
+    var returnToManual by remember { mutableStateOf(false) }
     val scroll = rememberSaveableStateHolder()
     val title = stringResource(if (state.spacesOpen) R.string.your_spaces else state.destination.label)
     val scope = stringResource(state.space.label)
@@ -93,6 +98,12 @@ internal fun FinanceShell(port: ShellReadPort, logo: ImageBitmap, arabic: Boolea
         if (!state.spacesOpen && returnToSwitch) {
             switchFocus.requestFocus()
             returnToSwitch = false
+        }
+    }
+    LaunchedEffect(manualOpen, returnToManual) {
+        if (!manualOpen && returnToManual) {
+            manualFocus.requestFocus()
+            returnToManual = false
         }
     }
 
@@ -130,7 +141,11 @@ internal fun FinanceShell(port: ShellReadPort, logo: ImageBitmap, arabic: Boolea
                         }
                         Disclosure()
                         when (state.destination) {
-                            Destination.Home -> HomeContent(port, state.space, locale) { state = state.open(it) }
+                            Destination.Home -> HomeContent(
+                                port, state.space, locale, manualFocus,
+                                onManual = { manualOpen = true },
+                                open = { state = state.open(it) },
+                            )
                             Destination.Activity -> ActivityContent(port, state.space, locale)
                             Destination.Payments -> PaymentsContent(port, state.space, locale)
                             Destination.Insights -> InsightsContent(port, state.space, locale)
@@ -140,6 +155,24 @@ internal fun FinanceShell(port: ShellReadPort, logo: ImageBitmap, arabic: Boolea
             }
         }
         ShellNavigation(state.destination) { state = state.open(it) }
+    }
+    if (manualOpen) {
+        val draftKey = state.space.name
+        fun closeManual() {
+            returnToManual = true
+            manualOpen = false
+        }
+        manualDrafts.SaveableStateProvider(draftKey) {
+            ManualEntrySheet(
+                scope = scope,
+                locale = locale,
+                onClose = ::closeManual,
+                onDiscard = {
+                    manualDrafts.removeState(draftKey)
+                    closeManual()
+                },
+            )
+        }
     }
 }
 
@@ -287,13 +320,35 @@ private fun Disclosure() {
 }
 
 @Composable
-private fun HomeContent(port: ShellReadPort, space: Space, locale: Locale, open: (Destination) -> Unit) {
+private fun HomeContent(
+    port: ShellReadPort,
+    space: Space,
+    locale: Locale,
+    manualFocus: FocusRequester,
+    onManual: () -> Unit,
+    open: (Destination) -> Unit,
+) {
     val home = port.home(space)
     Hero(
         stringResource(R.string.balance),
         home.accountBalance?.display(locale) ?: stringResource(R.string.unavailable),
         stringResource(if (home.accountBalance == null) R.string.balance_unavailable else R.string.balance_scope),
+        compact = true,
     )
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Button(
+            onClick = onManual,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).focusRequester(manualFocus),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            Glyph(R.drawable.ic_add, Modifier.size(20.dp), ShellColors.Surface)
+            Text(
+                stringResource(R.string.manual_entry), Modifier.padding(start = 8.dp),
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+    }
     val nextSample = port.payments(space).scheduled.firstOrNull()
     if (nextSample != null) {
         Section(stringResource(R.string.attention))
@@ -361,7 +416,15 @@ private fun ActivityRows(rows: List<ActivityRow>, locale: Locale) {
                 title = stringResource(if (row.kind == EntryKind.Opening) R.string.opening else R.string.expense),
                 subtitle = localDate(row.date, locale),
                 amount = row.delta.display(locale),
-                leading = { IconTile(R.drawable.ic_activity) },
+                leading = {
+                    IconTile(
+                        when (row.kind) {
+                            EntryKind.Opening -> R.drawable.ic_opening_balance
+                            EntryKind.Expense -> R.drawable.ic_expense
+                        },
+                    )
+                },
+                alignAmountToEnd = true,
             )
         }
     }
@@ -458,14 +521,19 @@ private fun InsightsContent(port: ShellReadPort, space: Space, locale: Locale) {
 }
 
 @Composable
-private fun Hero(title: String, value: String, detail: String) {
+private fun Hero(title: String, value: String, detail: String, compact: Boolean = false) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(ShellColors.Forest).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(ShellColors.Forest)
+            .padding(horizontal = 16.dp, vertical = if (compact) 8.dp else 16.dp),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 8.dp),
     ) {
         Text(title, style = MaterialTheme.typography.bodyMedium, color = ShellColors.Mint)
         Text(value, style = MaterialTheme.typography.displaySmall, color = ShellColors.Surface)
-        Text(detail, style = MaterialTheme.typography.bodyMedium, color = ShellColors.Mint)
+        Text(
+            detail,
+            style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium,
+            color = ShellColors.Mint,
+        )
     }
 }
 
@@ -498,6 +566,7 @@ private fun ReadRow(
     subtitle: String,
     amount: String? = null,
     leading: (@Composable () -> Unit)? = null,
+    alignAmountToEnd: Boolean = false,
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(12.dp)) {
         val stacked = maxWidth < 300.dp || LocalDensity.current.fontScale >= 1.3f
@@ -506,16 +575,27 @@ private fun ReadRow(
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleSmall, color = ShellColors.Forest)
                 Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = ShellColors.Muted)
-                if (amount != null && stacked) AmountLabel(amount, Modifier.padding(top = 4.dp))
+                if (amount != null && stacked) {
+                    AmountLabel(
+                        amount,
+                        Modifier.padding(top = 4.dp).then(
+                            if (alignAmountToEnd) Modifier.fillMaxWidth() else Modifier,
+                        ),
+                        alignToEnd = alignAmountToEnd,
+                    )
+                }
             }
-            if (amount != null && !stacked) AmountLabel(amount)
+            if (amount != null && !stacked) AmountLabel(amount, alignToEnd = alignAmountToEnd)
         }
     }
 }
 
 @Composable
-private fun AmountLabel(amount: String, modifier: Modifier = Modifier) {
-    Text(amount, modifier, style = MaterialTheme.typography.titleSmall, color = ShellColors.Forest)
+private fun AmountLabel(amount: String, modifier: Modifier = Modifier, alignToEnd: Boolean = false) {
+    Text(
+        amount, modifier, style = MaterialTheme.typography.titleSmall, color = ShellColors.Forest,
+        textAlign = if (alignToEnd) TextAlign.End else TextAlign.Start,
+    )
 }
 
 @Composable
@@ -534,7 +614,7 @@ private fun Glyph(id: Int, modifier: Modifier, color: androidx.compose.ui.graphi
 }
 
 @Composable
-private fun Money.display(locale: Locale, wholeIfExact: Boolean = false): String {
+internal fun Money.display(locale: Locale, wholeIfExact: Boolean = false): String {
     val numeric = "\u2066${number(locale, wholeIfExact)}\u2069"
     return stringResource(R.string.egp, numeric)
 }

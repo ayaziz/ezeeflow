@@ -4,9 +4,11 @@ import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
+import java.awt.image.BufferedImage
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
+import javax.imageio.ImageIO
 
 plugins {
     id("com.android.application") version "8.11.1"
@@ -72,8 +74,28 @@ abstract class ShellResources : DefaultTask() {
         Files.createDirectories(raw)
         copy(logo, raw.resolve("zeeflow_approved_logo.png"),
             "555999cf979c703249ba9e03ed8633007f948e9fca0c83c2335cf446f80cdac7")
+        removeWhiteMatte(raw.resolve("zeeflow_approved_logo.png").toFile())
         copy(fixture, raw.resolve("presentation_v1.json"),
             "a4a072464bc6ce30495e13bd4f34bc843448c15ce0e033d6f547d0bdb43ddb28")
+    }
+
+    // Leave the approved raster intact; remove only its white matte in the packaged copy.
+    private fun removeWhiteMatte(file: java.io.File) {
+        val source = ImageIO.read(file)
+        val image = BufferedImage(source.width, source.height, BufferedImage.TYPE_INT_ARGB)
+        for (y in 0 until source.height) for (x in 0 until source.width) {
+            val pixel = source.getRGB(x, y)
+            val r = (pixel ushr 16) and 255
+            val g = (pixel ushr 8) and 255
+            val b = pixel and 255
+            val matte = ((minOf(r, g, b) - 160) * 255 / 88).coerceIn(0, 255)
+            val opacity = 255 - matte
+            if (opacity == 0) continue
+            fun channel(value: Int) = ((value - matte) * 255 / opacity).coerceIn(0, 255)
+            val alpha = (pixel ushr 24) * opacity / 255
+            image.setRGB(x, y, (alpha shl 24) or (channel(r) shl 16) or (channel(g) shl 8) or channel(b))
+        }
+        check(ImageIO.write(image, "png", file)) { "Could not write the transparent logo" }
     }
 
     private fun copy(input: RegularFileProperty, target: java.nio.file.Path, expected: String) {
