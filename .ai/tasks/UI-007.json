@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-007",
+  "kind": "specification",
+  "status": "in_progress",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "base_revision": "edcdf51afe99c14dbec35ac4afdc57f3adc1066a",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/22",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/portfolio/STATE_BRIEFS.md", "objective": "Preserve S08/S09, map six actions and deferred destinations, and propose bilingual accessible X07/X08 states."},
+    {"role": "financial-engineer", "path": "docs/ui-proposals/portfolio/FINANCIAL_EXPECTATIONS.md", "objective": "Specify deterministic scoped reporting and classification vectors with availability, period, basis, freshness and denominators under D13/D14."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/portfolio/STATE_BRIEFS.md",
+    "docs/ui-proposals/portfolio/FINANCIAL_EXPECTATIONS.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-007/review/",
+  "rule_ids": ["BR-08", "BR-10", "BR-19"],
+  "dependencies": [".ai/tasks/UI-002.json"],
+  "acceptance": [
+    "Retain property layout and six actions with destinations",
+    "Distinguish cash flow, earned NOI, deposits and capex",
+    "Show period/basis/freshness/denominator and unavailable metrics"
+  ]
+}
