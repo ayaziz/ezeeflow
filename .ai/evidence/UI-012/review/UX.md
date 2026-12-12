@@ -1,0 +1,12 @@
+# UI-012 independent UX re-review — specification accepted
+
+**Witness:** `ux-reviewer` `931467af-da0c-4fa7-9833-98151124418b`, separate read-only context. **Revision:** `7b85513c3ed5dd121f8b102b1b6f670070b8b0d5` from `f3b6b0a4f80c94ac4a926e143a555d9cafa97679`. **Packet:** `61956c31202fffa973b787cc3f38eab046d099d8a717a40ea0fce6e257dac458`. The orchestrator transcribed the witness's recommendation. Both findings are resolved; all three unchanged acceptance criteria are met at specification scope.
+
+| Initial finding | Resolution |
+| --- | --- |
+| Medium — beta notice versus effective restriction | `STATE_BRIEFS.md:27–30,41–49` and `ACCEPTANCE.md` G6 distinguish advance notice without access change from an evidenced, later owner-authorized restriction. The effective state identifies affected beta scope/capability, preserves independent valid grants and retains authorized read/export, data and basic manual finance. Includes cases with no independent grant, complimentary access and later verified paid access. No invented timing, payment, checkout or auto-charge. |
+| Medium — app consent versus OS permission | `STATE_BRIEFS.md:68,75–88` and `ACCEPTANCE.md` R6/P1–P7 name both authorities in visible/spoken EN/AR. Local-only pre-confirmation disclosure names scope/source and intake, in-flight and unpublished work that stops on Confirm. Cancel changes nothing. Confirm stops local work even with OS permission still granted, without implying remote stop or deletion. Restore neither regrants consent nor changes OS permission or restarts the source. |
+
+The witness confirmed initial full-access free beta, separate complimentary/paid grants and research-only pricing, authorized retained read/export and basic manual finance, wrong-key/corrupt restore without live writes, blocked older restore without protection of current history/privacy, unresolved consent/revoke/delete/recovery terms, generic locked notices, and distinct deletion evidence. The earlier privacy re-review is evidence only for its own revision; UX found no regression.
+
+**Evidence limits:** Witness used file reads, searches and walkthrough only; no independent shell, Git, hashes, remote, runtime or device checks. Orchestrator separately verified the exact HEAD, proposal hashes, profile sync, packet reconstruction, Git whitespace/scope/protected paths, and package and plan checks (exit 0). Beta timing/grant settings, paid terms/activation/store proof, D02 and restore proof, owner/legal privacy decisions, individual visuals, native D06 evidence and G0 remain pending.
