@@ -106,3 +106,10 @@
 
 - Candidate `0427bc81bc6d33206f1dd532dcd16cf0cd02f498`, re-review packet `185a3015dc4fc4043697f907475a0d9ea42de125090822c160870a5f32092096`. Independent UX verified all three fixes; see `.ai/evidence/UI-005/review/UX.md`. Routine closure is delegated; no visual or feasibility gate passed.
 - Writer released: yes. Next UI-006 (#21), schedules, Payments and payment detail.
+
+## UI-006 — intake
+
+- Full issue #21 fetched; published prerequisite UI-003 is closed. Starting revision `519c498833250d34e89a399fec83a943a77ab079`. No existing `payments/` proposal.
+- Reuse original S05/S06, X05 route contract, D11 and BR-03/06/19, UI-002's native settings and X10 distinction, prior retry/focus patterns and synthetic fixtures. The proposed visual and semantic slices cover denied notification recovery, reviewed existing-versus-new settlement and future-only recurrence; no native work or approval.
+- All three writers released in sequence: `ux-designer` (`bc33bb86-3203-4e5e-bf94-dfc4ff8d3607`), `business-analyst` (`edc24aba-4e03-4cb3-a7f0-597ce4d93804`) and `financial-engineer` (`03c8ab7b-c791-4c17-bd23-f41ba0a93903`). Work packet `8042112d7a42fdac3c3f4b30800e4a5198f2024086ada8b426e48a9cbd6c4add` verified. SHA-256: briefs `22a7ea9a3ea7803168a0969b172ba179b3663802eb30a357a4bafd6d78b0b9a0`, acceptance `eba75e8aec0baa9e15891c0bf8bb93138609c1d5313af4da2944868d18c4e009`, financial vectors `bf68b4b84cf3adde5dce70084607ae3dd89b51e722d419c4f4e907e08dc2a8c4`. GitHub issue lookup, Python 3.12 profile/packet verification and static Markdown, integer and calendar checks exited 0. Python 3.10 profile check lacked `tomllib`; rerun succeeded with 3.12.
+- Unknown-amount eligibility and edits involving partially covered or not-yet-materialized occurrences remain open; no D11 policy reopened. X05, preview/calendar, recovery presentation and deferred states still need native visual approval/evidence. Next: independent UX review of the exact integrated candidate.
