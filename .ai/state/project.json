@@ -3,7 +3,7 @@
   "specification": "1.1",
   "gate": "G0",
   "gate_status": "execution_activated_feasibility_pending",
-  "active_task": "UI-015",
+  "active_task": null,
   "delivery_scope": ".ai/state/delivery-scope.json",
   "approval_records": [
     ".ai/approvals/D01-D17-2026-12-11.json",
