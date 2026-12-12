@@ -5,7 +5,8 @@
   "status": "in_progress",
   "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
   "branch": "copilot/ui-first-implementation",
-  "base_revision": "bca8ab0b174b78ed19b74efc232bf95706422fc1",
+  "work_base_revision": "bca8ab0b174b78ed19b74efc232bf95706422fc1",
+  "base_revision": "ca525680939317af2c4d7680247ea932b8a6e844",
   "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
   "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
   "issue": "https://github.com/ayaziz/ezeeflow/issues/25",
@@ -24,6 +25,13 @@
     "docs/ui-proposals/crm/CONVERSION_EXPECTATIONS.md"
   ],
   "review_evidence_path": ".ai/evidence/UI-010/review/",
+  "review_history": [
+    {
+      "revision": "ca525680939317af2c4d7680247ea932b8a6e844",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-010/review/UX-INITIAL.md"
+    }
+  ],
   "rule_ids": ["BR-11", "BR-12", "BR-19"],
   "dependencies": [".ai/tasks/UI-008.json"],
   "acceptance": [
