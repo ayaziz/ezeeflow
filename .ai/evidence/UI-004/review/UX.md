@@ -1,0 +1,6 @@
+# UI-004 independent UX re-review
+
+- Exact candidate `5d385408eb07db003678625b8cddcee855c649df`, after `46a90b1aa387f1c809a5d629167db60359cb61cb`. Review context `5f8289ac-37b9-4dd1-8605-e20f62098d13`; orchestrator transcribed its findings.
+- Independently read/search-verified both fixes. Back restores invoker focus; reopening a pending or unknown review focuses the restored status summary before actions, without offering fresh Confirm. The bilingual scenario verifies both paths. Incomplete authorized S07 scope produces unavailable with no amount, no inaccessible card or data disclosure, and no change to consolidation policy.
+- Acceptance unchanged: preserved S01/S07 layouts and central Speak, scoped real/unavailable/unassigned distinctions, no raw currency sum or invented empty balance. Orchestrator checked HEAD, task-only diff, protected scope, whitespace, hashes and packet reconstruction (`5431eb6014cfeb48bb4dde5601f690efbd4e7c50e140b36274f7eb16927de395`), all exit 0. Reviewer did not run shell commands.
+- Verdict: specification acceptance recommended; no blocking findings. Placement, launchers, lost-origin fallback, visual decisions, native/device/accessibility proof and feasibility remain open.

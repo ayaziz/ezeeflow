@@ -89,3 +89,8 @@
 - Reuse protected S01/S07 references, route and state patterns, D06/D10 and PLAN-003 synthetic examples. Draft a layout-preserving state brief, then verify and specify scoped balance/unavailable/unassigned distinctions. UI-003 account-entry and continuation decisions stay pending. No changes to brand/reference, app code, product policy or owner-only gates.
 - Sequential writers released: `ux-designer` (`dcb3b979-1f82-4257-af92-028ab657e38e`) and `financial-engineer` (`c7b0dc8a-baee-466f-8329-cc0a8863e1b0`). Work packet `fa357af2bae1a9062e7b9ec6d121bfdb7bdd0971a6217a7a923ecaf5df6fdafc` verified. State briefs SHA-256 `bf3f1a5095fe34fa50aab5af7c7e7f49b2aba74f06eba717f7e25232999eb758`, expectations `646d813e0a0f424accbc2faca12e54797fb754f59d3e72437a6e6862a17e1173`. Static scope and EGP fixture checks passed; no runtime exercised. Next: independent UX review of exact result.
 - Independent review of `46a90b1aa387f1c809a5d629167db60359cb61cb` found the criteria satisfied at spec level but requested explicit resumed-status focus under BR-19 and a negative inaccessible-space aggregate scenario. See `.ai/evidence/UI-004/review/UX-INITIAL.md`. The scoped state-brief writer corrects both; finance unchanged unless a conflict is found.
+
+## UI-004 — accepted specification
+
+- Candidate `5d385408eb07db003678625b8cddcee855c649df`, re-review packet `5431eb6014cfeb48bb4dde5601f690efbd4e7c50e140b36274f7eb16927de395`. Both findings resolved; independent UX recommended acceptance, recorded in `.ai/evidence/UI-004/review/UX.md`. No owner visual, G0 or release gate passed.
+- Writer released: yes. Next UI-005 (#20), Voice/review/Smart Inbox exceptions.
