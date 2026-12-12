@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-005",
+  "kind": "specification",
+  "status": "in_progress",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "base_revision": "5f061d7a52f48f70fad242885623547fcdc26caf",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/20",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/capture/STATE_BRIEFS.md", "objective": "Propose preserved S02-S04 exception states and bilingual, accessible recovery."},
+    {"role": "intelligence-engineer", "path": "docs/ui-proposals/capture/CAPTURE_EXPECTATIONS.md", "objective": "Specify local-only, untrusted input, atomic retry and duplicate-handling acceptance."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/capture/STATE_BRIEFS.md",
+    "docs/ui-proposals/capture/CAPTURE_EXPECTATIONS.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-005/review/",
+  "rule_ids": ["BR-01", "BR-03", "BR-04", "BR-15", "BR-19"],
+  "dependencies": [".ai/tasks/UI-004.json"],
+  "acceptance": [
+    "Permission denied, unavailable local speech, interruption and manual fallback",
+    "Atomic selected-draft review with stable retry ID and retained input",
+    "Separate uncommitted duplicate merge from posted reversal; source text cannot issue tools"
+  ]
+}

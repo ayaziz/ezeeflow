@@ -94,3 +94,9 @@
 
 - Candidate `5d385408eb07db003678625b8cddcee855c649df`, re-review packet `5431eb6014cfeb48bb4dde5601f690efbd4e7c50e140b36274f7eb16927de395`. Both findings resolved; independent UX recommended acceptance, recorded in `.ai/evidence/UI-004/review/UX.md`. No owner visual, G0 or release gate passed.
 - Writer released: yes. Next UI-005 (#20), Voice/review/Smart Inbox exceptions.
+
+## UI-005 — intake
+
+- Full issue #20 fetched and reconciled with the frozen plan, UI-004 dependency accepted. Starting revision `5f061d7a52f48f70fad242885623547fcdc26caf`. No existing `capture/` proposals.
+- Reuse S02-S04 references, D03/D04/D06 and D16, prior route/state/continuation proposals and PLAN-003 synthetic examples. Scope is exception-state design and acceptance only; no capture implementation, new visual references, physical-device proof, data access, policy change or external services.
+- Both writer claims released: `ux-designer` (`aad3e40d-6a1b-4e49-a7b0-0f653f21ff12`) and `intelligence-engineer` (`7789009e-1c56-48d3-8887-a7210cf092db`). Verified work packet `a076401c5c2156cc609707db2e57cbdf3a7c6f1fb19b55a8978deeba8f8a2880`; briefs SHA-256 `b754514663025244e739072fb613e5dc088e8e878ebb43c0831f60c22b1e77ef`, expectations `188df4267dd11e5f737a46d29c6b191cc312cc5d34e77e97c8b4200c016d771e`. Eleven proposed scenarios with static source/fixture checks; no device or runtime exercised. Next: independent UX review of exact result.
