@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-011",
+  "kind": "specification",
+  "status": "in_progress",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "27029f9145ef227a4b7f1d47df2c2475ed1bc80e",
+  "base_revision": "27029f9145ef227a4b7f1d47df2c2475ed1bc80e",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/26",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/connectors/STATE_BRIEFS.md", "objective": "Propose bilingual accessible S19 states and distinguish manual local intake, eligibility, consent, and optional remote status without visual or sending approval."},
+    {"role": "backend-engineer", "path": "docs/ui-proposals/connectors/TRANSPORT_EXPECTATIONS.md", "objective": "Specify observable synthetic acceptance for optional ingestion, bounded failures, single-scope deduplication, revoke/disconnect and deletion; no provisioning or implementation."},
+    {"role": "security-reviewer", "path": ".ai/evidence/UI-011/security/BOUNDARY_REVIEW.md", "objective": "Review proposed consent, scoping, untrusted content and privacy controls; write evidence only. Do not replace formal independent UX review."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/connectors/STATE_BRIEFS.md",
+    "docs/ui-proposals/connectors/TRANSPORT_EXPECTATIONS.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-011/review/",
+  "rule_ids": ["BR-13", "BR-15", "BR-19"],
+  "dependencies": [".ai/tasks/UI-010.json"],
+  "acceptance": [
+    "Manual share works without connector; setup explains unavailable/denied/expired states",
+    "Consent/revoke, queued failure, retry and disconnect visibility",
+    "No automated reply or current eligibility claim"
+  ]
+}
