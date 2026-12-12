@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "id": "UI-011",
   "kind": "specification",
-  "status": "in_progress",
+  "status": "closed",
   "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
   "branch": "copilot/ui-first-implementation",
   "work_base_revision": "27029f9145ef227a4b7f1d47df2c2475ed1bc80e",
-  "base_revision": "45e282f2b75b1d8cb757de58e18dddd0f4b72ac1",
+  "base_revision": "0f87ae5c76a156c2618deda8dedd0d647102c5c1",
   "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
   "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
   "issue": "https://github.com/ayaziz/ezeeflow/issues/26",
@@ -24,6 +24,8 @@
     "docs/ui-proposals/connectors/TRANSPORT_EXPECTATIONS.md"
   ],
   "review_evidence_path": ".ai/evidence/UI-011/review/",
+  "review_evidence": ".ai/evidence/UI-011/review/UX.md",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
   "review_history": [
     {
       "revision": "99b982087af9810a01aee48ad0cb7f7458ec8648",
