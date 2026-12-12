@@ -18,6 +18,8 @@ References compared: [S10 PNG](../../design/screens/S10.png) and [HTML](../../de
 
 ## S10 — Booking draft
 
+**Current delivery:** Only direct booking is in scope. The quote-backed branch below is a historical contract for the [separate CRM iteration](../../plan/CURRENT_DELIVERY.md), not a fixture, entry or dependency for the current booking flow.
+
 **Entry and continuation.** S09 Bookings → property-scoped S11 → Speak a new booking → S02 → typed S10; global Speak uses the actual authorized space and returns to its real origin. Voice extraction only supplies a draft. Denied or unavailable speech offers the supported keyboard/manual input path with the same scoped review; it does not open a new approved entry or silently use cloud speech. Keep any separate manual-entry visual deferred (UI-002/X04). Do not label manual input as voice. No quote ID, quote status or Business access is required to confirm direct voice or manual drafts.
 
 **Conditional quote-backed review.** Only through the authorized, enabled Business opportunity/quotation flow when that flow and its visuals are separately approved (Master §§13/15, BR-12). Carry the linked immutable version and originating context into review, not a new S10 launcher, S11 route, rental-side quote picker or bypass. A quote is not an inventory hold. Review the same exact authorized workspace/space/property/unit, guest/contact, local dates including year, currency and price; for a linked quote also review version, expiry and exact terms (rates, explicit charges/discounts and deposit classification). Do not infer a year or silently substitute another quote, unit, scope, price or dates.

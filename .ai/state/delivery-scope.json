@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-FIRST-01-NON-CRM",
+  "plan": "docs/plan/CURRENT_DELIVERY.md",
+  "deferred_tasks": ["UI-010", "UI-011", "SVC-001"],
+  "deferred_paths": [
+    "docs/ui-proposals/crm/",
+    "docs/ui-proposals/connectors/",
+    "iosApp/Presentation/Business/",
+    "androidApp/Presentation/Business/",
+    "shared/Domain/CRM/",
+    "shared/Application/CRM/",
+    "optionalServices/Transport/"
+  ],
+  "overrides": {
+    "UI-013": {
+      "dependencies": ["UI-005", "UI-006", "UI-009", "UI-012"],
+      "routes": ["S01–S13", "S20–S21", "X01–X10"]
+    },
+    "UI-014": {
+      "dependencies": ["UI-013"],
+      "routes": ["S01–S13", "S20–S21", "X01–X10"]
+    },
+    "UI-015": {
+      "dependencies": ["UI-014"],
+      "routes": ["S01–S13", "S20–S21", "X01–X10"]
+    },
+    "APP-004": {
+      "dependencies": ["APP-003", "UI-012"],
+      "routes": ["S20–S21", "X09–X10"],
+      "write_paths": ["iosApp/Presentation/Settings/", "androidApp/Presentation/Settings/"]
+    },
+    "SVC-002": {
+      "dependencies": ["INT-002"],
+      "routes": [],
+      "write_paths": ["optionalServices/Sync/"]
+    },
+    "REL-001": {
+      "dependencies": ["INT-002", "INT-003"],
+      "routes": ["Current non-CRM implemented routes"]
+    }
+  }
+}

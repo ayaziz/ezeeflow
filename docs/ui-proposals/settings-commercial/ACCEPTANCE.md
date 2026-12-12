@@ -14,7 +14,7 @@ The [task criteria](../../plan/tasks/UI-012.md), in order:
 | --- | --- | --- |
 | 1–2 / S20–S21 | [D07/D15 approved overlay](../../spec/APPROVED_DECISIONS.md), [approved errata](../../governance/APPROVED_ERRATA.md), [BR-14](../../spec/PRODUCT_FLOWS.md#crm-and-entitlements); master v1.1 [§14 scope](../../product/MASTER_BLUEPRINT_TEXT.md#14--domain-integrity--privacy), [§15 routes](../../product/MASTER_BLUEPRINT_TEXT.md#15--ui-extension--anti-drift-controls), [§16 entitlements](../../product/MASTER_BLUEPRINT_TEXT.md#16--commercial-model--entitlements), [§17 research scenarios](../../product/MASTER_BLUEPRINT_TEXT.md#17--founder-economics--scenarios). Earlier trial, paid restrictions and cache/grace assumptions are not beta rules. | G1–G6; brief A/B |
 | 2–3 / S21–X09 | D02/D16, master §§14–15 (including append-only postings), [BR-15 privacy](../../spec/ARCHITECTURE.md#security-and-privacy-requirements), [recovery contract](../../spec/ARCHITECTURE.md#recovery-synchronization-and-operations), [X09/X10 design briefs](../../spec/SCREEN_SPECIFICATIONS.md#missing-design-briefs); UI-002 X09 and BR-19 govern review/confirm. | R1–R6; brief C/D/E |
-| 3 / X10 | D16, master §§14–15, BR-15, [UI-011 stop and delivery/deletion distinctions](../connectors/STATE_BRIEFS.md#queue-and-local-review) and [privacy guidance](../connectors/STATE_BRIEFS.md#accessible-interaction-and-privacy). Reuse distinctions only, not new connector controls. | P1–P7, R6; brief D/E |
+| 3 / X10 | D16, master §§14–15 and [BR-15 privacy](../../spec/ARCHITECTURE.md#security-and-privacy-requirements). The [current delivery scope](../../plan/CURRENT_DELIVERY.md) excludes optional connector cases. | P1, P4–P7, R6; brief D/E |
 | 1–3 / all four | D06 and errata, [BR-19](../../spec/SCREEN_SPECIFICATIONS.md#state-and-interaction-rules), [UI contract](../../design/UI_IMPLEMENTATION_CONTRACT.md), [tokens](../../design/tokens.json), [brand](../../brand/BRAND_CONTRACT.md). | A1; brief E |
 
 ## S20/S21 — Grant source and retained access
@@ -44,6 +44,8 @@ Use `R-01` as the live baseline and a synthetic backup with distinguishable `R-0
 | R6 — App consent and OS permission after data restore | In authorized A, use an otherwise-eligible local backup under a future approved protocol. The backed-up source formerly had ZeeFlow app consent; current app consent is revoked and OS permission is still granted. | Compare the visible and spoken EN/AR disclosures at [X09 review](STATE_BRIEFS.md#x09--importrestore) and [X10 recovery](STATE_BRIEFS.md#x10--privacy-and-permissions). Name app consent and OS permission separately: data restore neither restores app consent nor changes OS permission. After verified restore, app consent stays revoked, OS permission stays granted and the source does not restart or publish results. R5's protected history and current privacy checks still apply. Recovery protocol, exact disclosure and actual capability remain pending. |
 
 ## X10 — Scoped choices and honest outcomes
+
+P2 and P3 preserve historical expectations for the separate connector iteration; do not include them in current acceptance or device runs.
 
 | Case | Given / when | Observable pass |
 | --- | --- | --- |

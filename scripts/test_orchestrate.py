@@ -18,10 +18,11 @@ class PacketTests(unittest.TestCase):
         shutil.copy(o.ROOT/'AGENTS.md', self.root/'AGENTS.md')
         shutil.copy(o.ROOT/'MANIFEST.json', self.root/'MANIFEST.json')
         shutil.copy(o.ROOT/'CLAUDE.md', self.root/'CLAUDE.md')
-        # A test fixture is independent of a later real owner CLI activation.
+        # Each test controls its own activation and delivery scope.
         state_path=self.root/'.ai/state/project.json'
         state=json.loads(state_path.read_text(encoding='utf-8'))
         state['implementation_authorized']=False
+        state.pop('delivery_scope', None)
         state_path.write_text(json.dumps(state),encoding='utf-8')
         self.task = o.read(self.root, '.ai/tasks/AUDIT-001.json')
         self.head = self.task['base_revision']
@@ -171,6 +172,47 @@ class PacketTests(unittest.TestCase):
         dep.write_text(json.dumps({'status': 'closed', 'human_decision_reference': 'human evidence',
                                    'dependencies': ['.ai/tasks/dep.json']}))
         self.rejected(dependencies=['.ai/tasks/dep.json'])
+
+    def set_delivery_scope(self):
+        state_path = self.root/'.ai/state/project.json'
+        state = json.loads(state_path.read_text(encoding='utf-8'))
+        state['delivery_scope'] = '.ai/state/test-scope.json'
+        state_path.write_text(json.dumps(state), encoding='utf-8')
+        (self.root/'docs/current.md').write_text('Current scope', encoding='utf-8')
+        (self.root/state['delivery_scope']).write_text(json.dumps({
+            'schemaVersion': 1,
+            'id': 'CURRENT',
+            'plan': 'docs/current.md',
+            'deferred_tasks': ['PARKED-001'],
+            'deferred_paths': ['docs/parked/'],
+            'overrides': {'AUDIT-001': {'dependencies': [], 'routes': ['S01']}}
+        }), encoding='utf-8')
+
+    def test_parked_task_and_dependency_cannot_be_dispatched(self):
+        self.set_delivery_scope()
+        task = {**self.task, 'id': 'PARKED-001', 'review_evidence_path': '.ai/evidence/PARKED-001/'}
+        with self.assertRaisesRegex(ValueError, 'Task or dependency is parked'):
+            self.run_packet(task)
+        (self.root/'.ai/tasks/PARKED-001.json').write_text(json.dumps({
+            'status': 'closed', 'human_decision_reference': 'historical acceptance'
+        }), encoding='utf-8')
+        task = {**self.task, 'dependencies': ['.ai/tasks/PARKED-001.json']}
+        with self.assertRaisesRegex(ValueError, 'Task or dependency is parked'):
+            self.run_packet(task)
+
+    def test_current_scope_requires_scoped_routes_and_excludes_parked_writes(self):
+        self.set_delivery_scope()
+        task = {**self.task, 'dependencies': [], 'delivery_scope': 'CURRENT', 'routes': ['S01']}
+        packet = self.run_packet(task)
+        self.assertIn('current delivery plan', packet['instruction'])
+        with self.assertRaisesRegex(ValueError, 'Task must use the current delivery scope'):
+            self.run_packet({**task, 'routes': ['S01', 'S14']})
+        with self.assertRaisesRegex(ValueError, 'Write path is parked'):
+            self.run_packet({**task, 'write_paths': ['docs/PARKED/spec.md']})
+        self.run_packet(task)
+        (self.root/'docs/current.md').write_text('Changed delivery scope', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Packet no longer matches'):
+            o.verify(packet, root=self.root, head=self.head)
 
 
 if __name__ == '__main__':

@@ -2,6 +2,8 @@
 
 **Proposal only.** [Issue #17](https://github.com/ayaziz/ezeeflow/issues/17) · [Task scope](../../../.ai/tasks/UI-002.json) · Base `f97b67d4c998418690c17f3a09146092d5843192`. No routes implemented, no new visual approvals. Reuse the [UI contract](../../design/UI_IMPLEMENTATION_CONTRACT.md#visual-and-interaction-invariants), [gallery](../../design/reference.html), [tokens](../../design/tokens.json), [UI-001 visual policy](../foundation/VISUAL_POLICY.md), and [PLAN-003 presentation ports](../presentation/PORTS.md#route-and-group-keys). Fixture groups, IDs and snapshots are not live destinations, links or feature flags.
 
+**Current delivery:** S14–S19 and their Business entry are [parked](../../plan/CURRENT_DELIVERY.md). Their entries below describe historical contracts, not available destinations. Preserve the approved S07 reference without wiring CRM or adding a placeholder.
+
 ## Global navigation and context
 
 Preserve the five slots in reference order: **Home** → S01; **Activity** → X03 ledger/detail and S04 Smart Inbox within Activity; **Speak** → S02, the centered global action, not a selected tab; **Payments** → S06; **Insights** → X08. There is no sixth tab. The unavailable Activity ledger and Insights surfaces do not get replaced by unrelated routes; the split/default entry within Activity remains deferred until the ledger design is approved. S04 retains its sourced Home attention entry.

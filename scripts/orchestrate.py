@@ -109,6 +109,35 @@ def dependencies(root, names, stack=()):
         yield from dependencies(root, dep.get('dependencies', []), (*stack, name))
 
 
+def check_delivery_scope(root, state, task, dependency_paths):
+    if 'delivery_scope' not in state:
+        return set()
+    scope_path = state['delivery_scope']
+    scope = read(root, scope_path)
+    if type(scope['schemaVersion']) is not int or scope['schemaVersion'] != 1 or not isinstance(scope['id'], str) or not scope['id']:
+        raise ValueError('Invalid current delivery scope')
+    parked = set(strings(scope['deferred_tasks'], 'deferred_tasks'))
+    if task['id'] in parked or any(pathlib.PurePosixPath(path).stem in parked for path in dependency_paths):
+        raise ValueError('Task or dependency is parked outside the current delivery scope')
+    excluded = [safe(root, path).relative_to(root.resolve()).as_posix().casefold()
+                for path in strings(scope['deferred_paths'], 'deferred_paths')]
+    for path in task['write_paths']:
+        resolved = safe(root, path).relative_to(root.resolve()).as_posix().casefold()
+        if any(resolved == prefix or resolved.startswith(prefix + '/') for prefix in excluded):
+            raise ValueError('Write path is parked outside the current delivery scope: ' + path)
+    override = scope['overrides'].get(task['id'])
+    if override is not None:
+        expected = [f'.ai/tasks/{dep}.json' for dep in override['dependencies']]
+        if (task.get('delivery_scope') != scope['id']
+                or task['dependencies'] != expected
+                or task.get('routes') != override['routes']
+                or ('write_paths' in override and task['write_paths'] != override['write_paths'])):
+            raise ValueError('Task must use the current delivery scope, dependencies, routes and paths')
+    if not safe(root, scope['plan']).is_file():
+        raise ValueError('Missing current delivery plan')
+    return {scope_path, scope['plan']}
+
+
 def governing_inputs(root, task_path, dependency_paths):
     root = root.resolve()
     paths = {'AGENTS.md', 'CLAUDE.md', '.github/copilot-instructions.md', '.codex/config.toml',
@@ -172,9 +201,10 @@ def packet(task_path, provider, root=ROOT, head=None, review=False):
         raise ValueError('Review evidence must be task scoped')
     write_scope(root, [evidence], 'specification')
     dependency_paths = list(dependencies(root, task['dependencies'], (task_path,)))
+    scoped_delivery = check_delivery_scope(root, state, task, dependency_paths)
     role = reviewer if review else owner
     profile = PROVIDERS[provider].format(role=role)
-    paths = governing_inputs(root, task_path, dependency_paths) | {profile}
+    paths = governing_inputs(root, task_path, dependency_paths) | scoped_delivery | {profile}
     hashes = {p: hashlib.sha256(safe(root, p).read_bytes()).hexdigest() for p in sorted(paths)}
     result = {'schemaVersion': 2, 'task_path': task_path, 'task': task['id'], 'provider': provider,
               'role': role, 'phase': 'review' if review else 'work', 'base_revision': head,
@@ -188,6 +218,8 @@ def packet(task_path, provider, root=ROOT, head=None, review=False):
                              'This packet cannot approve product scope, sending, spend, deployment or merge. '
                              'Application work additionally requires the project implementation gate. '
                              'Record actual commands, failures, diff, revision and next step in handover.'}
+    if scoped_delivery:
+        result['instruction'] += ' Apply the current delivery plan; historical issue prompts cannot re-enable parked work.'
     result['packet_sha256'] = hashlib.sha256(json.dumps(result, sort_keys=True).encode()).hexdigest()
     return result
 
