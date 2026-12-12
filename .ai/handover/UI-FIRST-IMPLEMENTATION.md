@@ -101,3 +101,8 @@
 - Reuse S02-S04 references, D03/D04/D06 and D16, prior route/state/continuation proposals and PLAN-003 synthetic examples. Scope is exception-state design and acceptance only; no capture implementation, new visual references, physical-device proof, data access, policy change or external services.
 - Both writer claims released: `ux-designer` (`aad3e40d-6a1b-4e49-a7b0-0f653f21ff12`) and `intelligence-engineer` (`7789009e-1c56-48d3-8887-a7210cf092db`). Verified work packet `a076401c5c2156cc609707db2e57cbdf3a7c6f1fb19b55a8978deeba8f8a2880`; briefs SHA-256 `b754514663025244e739072fb613e5dc088e8e878ebb43c0831f60c22b1e77ef`, expectations `188df4267dd11e5f737a46d29c6b191cc312cc5d34e77e97c8b4200c016d771e`. Eleven proposed scenarios with static source/fixture checks; no device or runtime exercised. Next: independent UX review of exact result.
 - Initial independent UX review of `fe19957673f19bdfa32cf2196dc025d7dff7a6f6` requires clarifying S03 date/classification review, distinguishing mixed posted/draft pairs from two posted duplicates in S04, and explicitly disposing of raw audio after no usable speech or terminal extraction failure in S02. See `.ai/evidence/UI-005/review/UX-INITIAL.md`. Original scoped writers fix sequentially before exact-revision re-review.
+
+## UI-005 — accepted specification
+
+- Candidate `0427bc81bc6d33206f1dd532dcd16cf0cd02f498`, re-review packet `185a3015dc4fc4043697f907475a0d9ea42de125090822c160870a5f32092096`. Independent UX verified all three fixes; see `.ai/evidence/UI-005/review/UX.md`. Routine closure is delegated; no visual or feasibility gate passed.
+- Writer released: yes. Next UI-006 (#21), schedules, Payments and payment detail.
