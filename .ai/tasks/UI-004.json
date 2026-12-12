@@ -5,7 +5,8 @@
   "status": "in_progress",
   "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
   "branch": "copilot/ui-first-implementation",
-  "base_revision": "09089bf1a2c122a3ddd28faee70e05863751a819",
+  "work_base_revision": "09089bf1a2c122a3ddd28faee70e05863751a819",
+  "base_revision": "46a90b1aa387f1c809a5d629167db60359cb61cb",
   "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
   "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
   "issue": "https://github.com/ayaziz/ezeeflow/issues/19",
@@ -13,6 +14,13 @@
   "provider": "copilot",
   "owner_role": "orchestrator",
   "reviewer_role": "ux-reviewer",
+  "review_history": [
+    {
+      "revision": "46a90b1aa387f1c809a5d629167db60359cb61cb",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-004/review/UX-INITIAL.md"
+    }
+  ],
   "work_breakdown": [
     {"role": "ux-designer", "path": "docs/ui-proposals/home-spaces/STATE_BRIEFS.md", "objective": "Propose S01/S07 states anchored to the protected layout, scope and central Speak action."},
     {"role": "financial-engineer", "path": "docs/ui-proposals/home-spaces/BALANCE_EXPECTATIONS.md", "objective": "Verify and document scoped balance, unavailable and unassigned expectations without implementation or FX expansion."}
