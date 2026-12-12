@@ -119,11 +119,11 @@ def check_delivery_scope(root, state, task, dependency_paths):
     parked = set(strings(scope['deferred_tasks'], 'deferred_tasks'))
     if task['id'] in parked or any(pathlib.PurePosixPath(path).stem in parked for path in dependency_paths):
         raise ValueError('Task or dependency is parked outside the current delivery scope')
-    excluded = [safe(root, path).relative_to(root.resolve()).as_posix().casefold()
+    excluded = [safe(root, path).relative_to(root.resolve()).as_posix()
                 for path in strings(scope['deferred_paths'], 'deferred_paths')]
     for path in task['write_paths']:
-        resolved = safe(root, path).relative_to(root.resolve()).as_posix().casefold()
-        if any(resolved == prefix or resolved.startswith(prefix + '/') for prefix in excluded):
+        resolved = safe(root, path).relative_to(root.resolve()).as_posix()
+        if any(overlaps(candidate, prefix) for candidate in (path, resolved) for prefix in excluded):
             raise ValueError('Write path is parked outside the current delivery scope: ' + path)
     override = scope['overrides'].get(task['id'])
     if override is not None:
@@ -131,8 +131,8 @@ def check_delivery_scope(root, state, task, dependency_paths):
         if (task.get('delivery_scope') != scope['id']
                 or task['dependencies'] != expected
                 or task.get('routes') != override['routes']
-                or ('write_paths' in override and task['write_paths'] != override['write_paths'])):
-            raise ValueError('Task must use the current delivery scope, dependencies, routes and paths')
+                or any(key in override and task[key] != override[key] for key in ('write_paths', 'acceptance'))):
+            raise ValueError('Task must use the current delivery scope, dependencies, routes, paths and acceptance')
     if not safe(root, scope['plan']).is_file():
         raise ValueError('Missing current delivery plan')
     return {scope_path, scope['plan']}

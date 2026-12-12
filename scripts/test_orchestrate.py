@@ -184,8 +184,9 @@ class PacketTests(unittest.TestCase):
             'id': 'CURRENT',
             'plan': 'docs/current.md',
             'deferred_tasks': ['PARKED-001'],
-            'deferred_paths': ['docs/parked/'],
-            'overrides': {'AUDIT-001': {'dependencies': [], 'routes': ['S01']}}
+            'deferred_paths': ['docs/parked/', 'iosApp/Presentation/Business/'],
+            'overrides': {'AUDIT-001': {'dependencies': [], 'routes': ['S01'],
+                                        'acceptance': ['Direct booking only']}}
         }), encoding='utf-8')
 
     def test_parked_task_and_dependency_cannot_be_dispatched(self):
@@ -202,17 +203,31 @@ class PacketTests(unittest.TestCase):
 
     def test_current_scope_requires_scoped_routes_and_excludes_parked_writes(self):
         self.set_delivery_scope()
-        task = {**self.task, 'dependencies': [], 'delivery_scope': 'CURRENT', 'routes': ['S01']}
+        task = {**self.task, 'dependencies': [], 'delivery_scope': 'CURRENT',
+                'routes': ['S01'], 'acceptance': ['Direct booking only']}
         packet = self.run_packet(task)
         self.assertIn('current delivery plan', packet['instruction'])
         with self.assertRaisesRegex(ValueError, 'Task must use the current delivery scope'):
             self.run_packet({**task, 'routes': ['S01', 'S14']})
+        with self.assertRaisesRegex(ValueError, 'Task must use the current delivery scope'):
+            self.run_packet({**task, 'acceptance': ['Inquiry-to-booking story']})
         with self.assertRaisesRegex(ValueError, 'Write path is parked'):
             self.run_packet({**task, 'write_paths': ['docs/PARKED/spec.md']})
         self.run_packet(task)
         (self.root/'docs/current.md').write_text('Changed delivery scope', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Packet no longer matches'):
             o.verify(packet, root=self.root, head=self.head)
+
+    def test_ancestor_scope_cannot_include_parked_work(self):
+        self.set_delivery_scope()
+        state_path = self.root/'.ai/state/project.json'
+        state = json.loads(state_path.read_text(encoding='utf-8'))
+        state_path.write_text(json.dumps({**state, 'implementation_authorized': True}), encoding='utf-8')
+        task = {**self.task, 'id': 'APP-001', 'kind': 'implementation', 'owner_role': 'orchestrator',
+                'review_evidence_path': '.ai/evidence/APP-001/'}
+        with self.assertRaisesRegex(ValueError, 'Write path is parked'):
+            self.run_packet({**task, 'write_paths': ['iosApp/', 'androidApp/']})
+        self.assertEqual(self.run_packet({**task, 'write_paths': ['iosApp/Presentation/Shell/']})['task'], 'APP-001')
 
 
 if __name__ == '__main__':

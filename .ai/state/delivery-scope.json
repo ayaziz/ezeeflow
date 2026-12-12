@@ -19,25 +19,50 @@
     },
     "UI-014": {
       "dependencies": ["UI-013"],
-      "routes": ["S01–S13", "S20–S21", "X01–X10"]
+      "routes": ["S01–S13", "S20–S21", "X01–X10"],
+      "acceptance": [
+        "Linked design storyboards for first expense, rent collection and direct rental booking without a quote",
+        "Every branch covers cancel, denied, offline, failure and retry",
+        "No application shell or production code; synthetic examples only"
+      ]
     },
     "UI-015": {
       "dependencies": ["UI-014"],
       "routes": ["S01–S13", "S20–S21", "X01–X10"]
     },
+    "APP-001": {
+      "dependencies": ["UI-015", "PLAN-002"],
+      "routes": ["Current non-CRM global navigation"],
+      "write_paths": ["iosApp/Presentation/Shell/", "androidApp/Presentation/Shell/"]
+    },
     "APP-004": {
       "dependencies": ["APP-003", "UI-012"],
       "routes": ["S20–S21", "X09–X10"],
-      "write_paths": ["iosApp/Presentation/Settings/", "androidApp/Presentation/Settings/"]
+      "write_paths": ["iosApp/Presentation/Settings/", "androidApp/Presentation/Settings/"],
+      "acceptance": [
+        "Future only: approved beta gives access across implemented modules; capability availability remains honest",
+        "Only settings, privacy, recovery and entitlement presentation; paid access is not activated",
+        "No checkout, purchase initiation or unverified entitlement grants"
+      ]
     },
     "SVC-002": {
       "dependencies": ["INT-002"],
       "routes": [],
-      "write_paths": ["optionalServices/Sync/"]
+      "write_paths": ["optionalServices/Sync/"],
+      "acceptance": [
+        "Future only: explicit D08/D16 evidence and owner activation before any remote reservation sync",
+        "Verify scope isolation, conflict authority and recovery against synthetic cases",
+        "Offline changes remain tentative; core single-device operation is independent"
+      ]
     },
     "REL-001": {
       "dependencies": ["INT-002", "INT-003"],
-      "routes": ["Current non-CRM implemented routes"]
+      "routes": ["Current non-CRM implemented routes"],
+      "acceptance": [
+        "Future gate only: actual device, build, locale, permission and background evidence for the selected non-CRM scope",
+        "Bilingual visual/accessibility and deterministic offline journeys pass",
+        "Record deferred CRM and unsupported optional services as excluded, never silently waived"
+      ]
     }
   }
 }
