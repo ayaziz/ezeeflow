@@ -105,11 +105,14 @@ def dependencies(root, names, stack=()):
         dep = read(root, name)
         if not isinstance(dep, dict) or dep.get('status') != 'closed' or not isinstance(dep.get('human_decision_reference'), str) or not dep['human_decision_reference'].strip():
             raise ValueError('Unresolved dependency: ' + name)
-        yield name
+        dep_id = dep.get('id')
+        if not isinstance(dep_id, str) or not re.fullmatch(r'[A-Z][A-Z0-9-]+', dep_id):
+            raise ValueError('Missing or invalid dependency ID: ' + name)
+        yield name, dep_id
         yield from dependencies(root, dep.get('dependencies', []), (*stack, name))
 
 
-def check_delivery_scope(root, state, task, dependency_paths):
+def check_delivery_scope(root, state, task, dependency_ids):
     if 'delivery_scope' not in state:
         return set()
     scope_path = state['delivery_scope']
@@ -117,7 +120,7 @@ def check_delivery_scope(root, state, task, dependency_paths):
     if type(scope['schemaVersion']) is not int or scope['schemaVersion'] != 1 or not isinstance(scope['id'], str) or not scope['id']:
         raise ValueError('Invalid current delivery scope')
     parked = set(strings(scope['deferred_tasks'], 'deferred_tasks'))
-    if task['id'] in parked or any(pathlib.PurePosixPath(path).stem in parked for path in dependency_paths):
+    if task['id'] in parked or not parked.isdisjoint(dependency_ids):
         raise ValueError('Task or dependency is parked outside the current delivery scope')
     excluded = [safe(root, path).relative_to(root.resolve()).as_posix()
                 for path in strings(scope['deferred_paths'], 'deferred_paths')]
@@ -200,11 +203,11 @@ def packet(task_path, provider, root=ROOT, head=None, review=False):
     if not evidence.startswith(f'.ai/evidence/{task["id"]}/'):
         raise ValueError('Review evidence must be task scoped')
     write_scope(root, [evidence], 'specification')
-    dependency_paths = list(dependencies(root, task['dependencies'], (task_path,)))
-    scoped_delivery = check_delivery_scope(root, state, task, dependency_paths)
+    dependency_records = dict(dependencies(root, task['dependencies'], (task_path,)))
+    scoped_delivery = check_delivery_scope(root, state, task, dependency_records.values())
     role = reviewer if review else owner
     profile = PROVIDERS[provider].format(role=role)
-    paths = governing_inputs(root, task_path, dependency_paths) | scoped_delivery | {profile}
+    paths = governing_inputs(root, task_path, dependency_records) | scoped_delivery | {profile}
     hashes = {p: hashlib.sha256(safe(root, p).read_bytes()).hexdigest() for p in sorted(paths)}
     result = {'schemaVersion': 2, 'task_path': task_path, 'task': task['id'], 'provider': provider,
               'role': role, 'phase': 'review' if review else 'work', 'base_revision': head,

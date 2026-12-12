@@ -93,7 +93,7 @@ class PacketTests(unittest.TestCase):
         for content in [{'status': 'proposed'}, {'status': 'closed'}]:
             dep.write_text(json.dumps(content), encoding='utf-8')
             self.rejected(dependencies=['.ai/tasks/dep.json'])
-        dep.write_text(json.dumps({'status': 'closed', 'human_decision_reference': 'human recorded evidence'}))
+        dep.write_text(json.dumps({'id': 'DEP', 'status': 'closed', 'human_decision_reference': 'human recorded evidence'}))
         task = copy.deepcopy(self.task)
         task['dependencies'] = ['.ai/tasks/dep.json']
         self.assertEqual(self.run_packet(task)['task'], 'AUDIT-001')
@@ -190,16 +190,24 @@ class PacketTests(unittest.TestCase):
         }), encoding='utf-8')
 
     def test_parked_task_and_dependency_cannot_be_dispatched(self):
+        closed = {'status': 'closed', 'human_decision_reference': 'historical acceptance'}
+        canonical, lower = '.ai/tasks/PARKED-001.json', '.ai/tasks/parked-001.json'
+        for path in (canonical, lower):
+            (self.root/path).write_text(json.dumps({**closed, 'id': 'PARKED-001'}), encoding='utf-8')
+        transit = '.ai/tasks/RETAINED-001.json'
+        (self.root/transit).write_text(json.dumps({**closed, 'id': 'RETAINED-001',
+                                                 'dependencies': [lower]}), encoding='utf-8')
+        tasks = [{**self.task, 'dependencies': [path]} for path in (canonical, lower, transit)]
+        saved = [self.run_packet(task) for task in tasks]
         self.set_delivery_scope()
-        task = {**self.task, 'id': 'PARKED-001', 'review_evidence_path': '.ai/evidence/PARKED-001/'}
         with self.assertRaisesRegex(ValueError, 'Task or dependency is parked'):
-            self.run_packet(task)
-        (self.root/'.ai/tasks/PARKED-001.json').write_text(json.dumps({
-            'status': 'closed', 'human_decision_reference': 'historical acceptance'
-        }), encoding='utf-8')
-        task = {**self.task, 'dependencies': ['.ai/tasks/PARKED-001.json']}
-        with self.assertRaisesRegex(ValueError, 'Task or dependency is parked'):
-            self.run_packet(task)
+            self.run_packet({**self.task, 'id': 'PARKED-001', 'review_evidence_path': '.ai/evidence/PARKED-001/'})
+        for task, packet in zip(tasks, saved):
+            with self.subTest(dependencies=task['dependencies']):
+                with self.assertRaisesRegex(ValueError, 'Task or dependency is parked'):
+                    self.run_packet(task)
+                with self.assertRaisesRegex(ValueError, 'Task or dependency is parked'):
+                    o.verify(packet, root=self.root, head=self.head)
 
     def test_current_scope_requires_scoped_routes_and_excludes_parked_writes(self):
         self.set_delivery_scope()
