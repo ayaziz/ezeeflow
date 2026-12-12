@@ -82,3 +82,9 @@
 
 - Final candidate `85b8e0dfbc98efc52ef3d16f976fdb240789f243`, verified packet `f9a5524dcfcf12fd623d01591a1c4bf95839046e7474d251b652622a06b436a4`. Independent UX confirmed the archive clarification without changing acceptance. See `.ai/evidence/UI-003/review/UX.md`. Routine closure is delegated; no visual or feasibility gate passed.
 - Writer released: yes. F01 scope complete. Next: UI-004 (#19) Home and Spaces state design, then personal and rental proposals in plan order.
+
+## UI-004 — intake
+
+- Full issue #19 fetched and reconciled with the frozen plan, UI-003 dependency accepted. Starting revision `09089bf1a2c122a3ddd28faee70e05863751a819`. No existing `home-spaces/` proposal.
+- Reuse protected S01/S07 references, route and state patterns, D06/D10 and PLAN-003 synthetic examples. Draft a layout-preserving state brief, then verify and specify scoped balance/unavailable/unassigned distinctions. UI-003 account-entry and continuation decisions stay pending. No changes to brand/reference, app code, product policy or owner-only gates.
+- Sequential writers released: `ux-designer` (`dcb3b979-1f82-4257-af92-028ab657e38e`) and `financial-engineer` (`c7b0dc8a-baee-466f-8329-cc0a8863e1b0`). Work packet `fa357af2bae1a9062e7b9ec6d121bfdb7bdd0971a6217a7a923ecaf5df6fdafc` verified. State briefs SHA-256 `bf3f1a5095fe34fa50aab5af7c7e7f49b2aba74f06eba717f7e25232999eb758`, expectations `646d813e0a0f424accbc2faca12e54797fb754f59d3e72437a6e6862a17e1173`. Static scope and EGP fixture checks passed; no runtime exercised. Next: independent UX review of exact result.
