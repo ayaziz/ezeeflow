@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-008",
+  "kind": "specification",
+  "status": "in_progress",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "base_revision": "6629d19ae23fb8c8222f955623257f3d1d4b3795",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/23",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/reservations/STATE_BRIEFS.md", "objective": "Preserve S10/S11, propose accessible booking, calendar/list and cancellation states and pending X06 lease details."},
+    {"role": "rental-crm-engineer", "path": "docs/ui-proposals/reservations/ACCEPTANCE.md", "objective": "Specify observable direct and quote-linked confirmation, availability, deposit, cancellation and lease cases using scoped deterministic synthetic examples."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/reservations/STATE_BRIEFS.md",
+    "docs/ui-proposals/reservations/ACCEPTANCE.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-008/review/",
+  "rule_ids": ["BR-07", "BR-08", "BR-12", "BR-19"],
+  "dependencies": [".ai/tasks/UI-007.json"],
+  "acceptance": [
+    "Direct booking does not require a quote; quote-backed path rechecks version",
+    "Half-open dates, overlap conflict and adjacent turnover with text/list alternative",
+    "Deposit declaration is not a receipt; cancellation does not execute refund"
+  ]
+}
