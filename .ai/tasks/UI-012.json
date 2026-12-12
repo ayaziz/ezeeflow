@@ -6,7 +6,7 @@
   "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
   "branch": "copilot/ui-first-implementation",
   "work_base_revision": "f3b6b0a4f80c94ac4a926e143a555d9cafa97679",
-  "base_revision": "23b16a4be1bc2f180d3962da227cc3cac410690d",
+  "base_revision": "a4353f47b4acff3b1b1c61550ce709c12c62eafc",
   "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
   "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
   "issue": "https://github.com/ayaziz/ezeeflow/issues/27",
@@ -29,6 +29,11 @@
       "revision": "23b16a4be1bc2f180d3962da227cc3cac410690d",
       "result": "changes_required",
       "evidence": ".ai/evidence/UI-012/security/BOUNDARY_REVIEW.md"
+    },
+    {
+      "revision": "a4353f47b4acff3b1b1c61550ce709c12c62eafc",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-012/review/UX-INITIAL.md"
     }
   ],
   "rule_ids": ["BR-14", "BR-15", "BR-19"],

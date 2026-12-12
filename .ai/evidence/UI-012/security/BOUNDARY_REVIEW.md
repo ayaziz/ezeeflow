@@ -13,3 +13,15 @@
 The witness confirmed independent free beta, complimentary and paid sources; authorized read/export and basic manual finance; encrypted local backup and no write on failure, Cancel, conflict or uncertain outcome; opt-in separate from OS permission and no consent restoration; scoped deletion proof and mandatory history protections for deletion. No commercial, legal, retention or runtime approval. Driver/format, fresh-device restore, conflict/transaction evidence, grants/configuration, terms, owner/legal copy and per-platform visual evidence remain open. G0 remains pending.
 
 **Checks and limits:** Witness independently verified profile sync and packet before and after, article/backlog hashes, prerequisite/source ancestry, frozen prompt/backlog, frozen proposals, dependency/protected scope and whitespace (exit 0). A broader product-source comparison included the authorized launch record (exit 1); it was unchanged from the work base (exit 0). Witness verified the local frozen issue mirror, not the live issue. No remotes, writes, runtime/device tests or real data.
+
+## Re-review — findings resolved
+
+**Witness:** same independent privacy context. **Revision:** `a4353f47b4acff3b1b1c61550ce709c12c62eafc`. **Packet:** `89f9eaee9c492a046761597fd111091ba6e5c5d55c5b6e664cdea3a129c70ec5`. All three initial findings are resolved at specification scope.
+
+| Initial finding | Resolution |
+| --- | --- |
+| High — protected history on restore | X09 and R5 recheck mandatory live ledger/audit history and current restrictions at review and commit. Even a valid authorized older backup cannot proceed when preservation is unproven or proof lapses. No mutation, alternate restore, success or regrant of revoked consent. |
+| Medium — immediate revoke | X10 and P2/P5 apply immediately to all affected consented sources, including local-only processing and unpublished results while OS permission remains. Cancel changes nothing. Independent sources, scoped reads, manual workflows and reviewed records remain; remote outcome and pending queue disposition are separate. |
+| Medium — locked notices | X10 and P6 distinguish locked-surface privacy from scope authorization. Hypothetical notices and announcements are generic in both locales, without amounts, names, identifiers or raw content. No exact copy or settings approved. |
+
+The witness confirmed unchanged free beta and independent grants/read/export, local encrypted backup under a user-held key, staged validation and authoritative atomic restore conditions. Profile/packet before and after, article/backlog hashes, ancestry, protected/published comparisons, unchanged S20/S21 and whitespace checks exited 0. No witness writes, remotes, services, runtime or device checks. G0 remains pending. Formal independent UX review must still examine this candidate.
