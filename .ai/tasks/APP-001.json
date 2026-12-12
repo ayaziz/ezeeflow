@@ -6,6 +6,11 @@
   "issue": "https://github.com/ayaziz/ezeeflow/issues/31",
   "authorization_reference": "Founder direction in Copilot CLI, 2026-12-12: \"I authorize bounded native implementation under #31. Treat these design decisions as implementation authorization, not final visual acceptance.\"",
   "scope_note": "The founder approved the non-CRM shell direction and V02 Payments selection. Unavailable platform acceptance is deferred, not passed. No other application task, global feasibility pass or release is authorized.",
+  "platform_scope": {
+    "android": "active; continue verification and visual acceptance",
+    "ios": "parked; do not dispatch until the founder resumes iOS after resolving toolchain access",
+    "owner_direction": "Copilot CLI, 2026-12-12: \"Park IoS Development for now untill get fixed, resume android\""
+  },
   "branch": "copilot/ui-first-implementation",
   "work_base_revision": "d49109340f26477fef2022bd71b5c943951f1756",
   "base_revision": "650a9bbb7e047097fc9efe323993454b9c3f8200",
@@ -18,7 +23,7 @@
   "owner_role": "orchestrator",
   "reviewer_role": "qa-engineer",
   "active_writer": null,
-  "handover": ".ai/handover/UI-FIRST-IMPLEMENTATION.md#app-001--android-candidate",
+  "handover": ".ai/handover/UI-FIRST-IMPLEMENTATION.md#app-001--android-only-checkpoint",
   "android_evidence": ".ai/evidence/APP-001/android/",
   "android_review": ".ai/handover/UI-FIRST-IMPLEMENTATION.md#app-001--android-candidate",
   "write_paths": ["iosApp/Presentation/Shell/", "androidApp/Presentation/Shell/"],
