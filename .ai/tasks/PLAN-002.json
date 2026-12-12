@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "PLAN-002",
+  "kind": "specification",
+  "status": "closed",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "70438523048ac2af65bc5d6adf679058aba7b080",
+  "base_revision": "f8e8b90c5f5162696dd0a39ffa5f07d6e31a96e3",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/14",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "qa-engineer",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
+  "review_evidence": ".ai/evidence/PLAN-002/review/QA.md",
+  "work_breakdown": [
+    {"role": "devsecops-engineer", "path": ".ai/evidence/PLAN-002/RUNTIME_HANDOFF.md", "objective": "Verify source, profile and packet; record actual runtime checks and handover for the second specialist."},
+    {"role": "documentation-engineer", "path": ".ai/evidence/PLAN-002/FRESH_CONTEXT_RESUME.md", "objective": "Resume the first specialist's handover from disk in a separate context at the same revision and verify the packet independently."}
+  ],
+  "write_paths": [
+    ".ai/evidence/PLAN-002/RUNTIME_HANDOFF.md",
+    ".ai/evidence/PLAN-002/FRESH_CONTEXT_RESUME.md"
+  ],
+  "review_evidence_path": ".ai/evidence/PLAN-002/review/",
+  "rule_ids": ["BR-18"],
+  "dependencies": [],
+  "acceptance": [
+    "Check selected runtime can invoke two named specialists in distinct contexts without application writes",
+    "Record missing credentials/delegation as blocked; no fabricated independent review",
+    "Round-trip a task packet and handover at one immutable revision"
+  ]
+}

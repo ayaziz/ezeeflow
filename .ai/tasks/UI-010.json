@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-010",
+  "kind": "specification",
+  "status": "closed",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "bca8ab0b174b78ed19b74efc232bf95706422fc1",
+  "base_revision": "8e45dc95d48cefa62c13d82ff9ad9f00e2ac0d03",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/25",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/crm/STATE_BRIEFS.md", "objective": "Propose bilingual accessible S14-S18 states and route boundaries with no production visual or messaging approval."},
+    {"role": "business-analyst", "path": "docs/ui-proposals/crm/ACCEPTANCE.md", "objective": "Specify observable selected capture, scoped identity and pipeline, review/share and follow-up acceptance and failures."},
+    {"role": "rental-crm-engineer", "path": "docs/ui-proposals/crm/CONVERSION_EXPECTATIONS.md", "objective": "Specify deterministic versioned quotation, availability, and atomic conversion examples with no receipt or send."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/crm/STATE_BRIEFS.md",
+    "docs/ui-proposals/crm/ACCEPTANCE.md",
+    "docs/ui-proposals/crm/CONVERSION_EXPECTATIONS.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-010/review/",
+  "review_evidence": ".ai/evidence/UI-010/review/UX.md",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
+  "review_history": [
+    {
+      "revision": "ca525680939317af2c4d7680247ea932b8a6e844",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-010/review/UX-INITIAL.md"
+    }
+  ],
+  "rule_ids": ["BR-11", "BR-12", "BR-19"],
+  "dependencies": [".ai/tasks/UI-008.json"],
+  "acceptance": [
+    "Selected share/paste, ambiguous contact/year and pipeline transition guards",
+    "Quote approval and sharing are distinct; acceptance rechecks availability/expiry",
+    "Conversion creates one booking/obligations and no cash receipt"
+  ]
+}

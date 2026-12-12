@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-013",
+  "kind": "specification",
+  "status": "closed",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "6fd80b44daf83d2b90e6613a1d78b9930bb743e4",
+  "base_revision": "c8be24fb244df4f7bb59f7e8fc6e278ea9a554e8",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/28",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "delivery_scope": "UI-FIRST-01-NON-CRM",
+  "routes": ["S01–S13", "S20–S21", "X01–X10"],
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/review-accessibility/MATRIX.md", "objective": "Trace every current route and critical state to bilingual RTL, semantic and focus expectations and identify design gaps."},
+    {"role": "ios-engineer", "path": "docs/ui-proposals/review-accessibility/IOS.md", "objective": "Propose SwiftUI and iOS 18 verification for VoiceOver, focus, scaling, RTL and current flows; distinguish device proof."},
+    {"role": "android-engineer", "path": "docs/ui-proposals/review-accessibility/ANDROID.md", "objective": "Propose Compose and Android 14 verification for TalkBack, focus, scaling, RTL and current flows; distinguish device proof."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/review-accessibility/MATRIX.md",
+    "docs/ui-proposals/review-accessibility/IOS.md",
+    "docs/ui-proposals/review-accessibility/ANDROID.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-013/review/",
+  "review_evidence": ".ai/evidence/UI-013/review/UX.md",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
+  "review_history": [
+    {
+      "revision": "28a770eee2dbe1f6b4fea6ee95f1e1cd63c280fe",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-013/review/UX-INITIAL.md"
+    }
+  ],
+  "rule_ids": ["BR-19"],
+  "dependencies": [".ai/tasks/UI-005.json", ".ai/tasks/UI-006.json", ".ai/tasks/UI-009.json", ".ai/tasks/UI-012.json"],
+  "acceptance": [
+    "Matrix every route/state in English and Arabic; money direction isolated",
+    "Focus, screen reader semantics, 48-unit targets and 200 percent reflow",
+    "Record design-only findings separately from native/device tests"
+  ]
+}

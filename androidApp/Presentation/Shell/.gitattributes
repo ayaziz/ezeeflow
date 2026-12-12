@@ -1,0 +1,4 @@
+src/main/assets/fonts/* -text
+src/main/assets/fonts/*-OFL.txt -whitespace
+src/main/assets/licenses/material-symbols-apache-2.0.txt -text
+gradlew.bat text eol=crlf

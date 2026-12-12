@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "PLAN-001",
+  "kind": "specification",
+  "status": "closed",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "5bde0a630662a2a114a9588abed92f774e7e8ae8",
+  "base_revision": "a648bde85475545d3d9f6f743e5a5e18a68f2395",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/13",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "qa-engineer",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
+  "review_evidence": ".ai/evidence/PLAN-001/review/QA.md",
+  "work_breakdown": [
+    {"role": "architect", "path": "docs/plan/decisions/ARCHITECTURE.md", "decision_ids": ["D01", "D02", "D03", "D04", "D05", "D08", "D09", "D17"]},
+    {"role": "product-owner-proxy", "path": "docs/plan/decisions/PRODUCT.md", "decision_ids": ["D06", "D07", "D15", "D16"]},
+    {"role": "financial-engineer", "path": "docs/plan/decisions/FINANCE.md", "decision_ids": ["D10", "D11", "D12", "D13", "D14"]}
+  ],
+  "write_paths": [
+    "docs/plan/decisions/ARCHITECTURE.md",
+    "docs/plan/decisions/PRODUCT.md",
+    "docs/plan/decisions/FINANCE.md"
+  ],
+  "review_evidence_path": ".ai/evidence/PLAN-001/review/",
+  "rule_ids": ["BR-05", "BR-15", "BR-18"],
+  "dependencies": [],
+  "acceptance": [
+    "Trace all seventeen approved policies to actual owner messages and amendments",
+    "Retain iOS 18 / Android 14 and free full-access beta; distinguish completed policy decisions from remaining proof",
+    "Preserve original DOCX/PNG/HTML/tokens; never claim policy approval is execution or visual acceptance"
+  ]
+}

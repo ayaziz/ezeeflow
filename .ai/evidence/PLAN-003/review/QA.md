@@ -1,0 +1,8 @@
+# PLAN-003 independent re-review
+
+- Candidate `32b66f937a271e05dddf7c1366dc26c337b77e24`, following `dc0003d28c561dbbaa8244f45a145167c07988dd`. QA context `691558f2-9036-4e26-ac8e-d1ead0676f99` was separate from all writers. Orchestrator transcribed its findings.
+- Verified review packet `7475c5e5ec9f2b11accf3590e32321e6a36e0037f0573a3c16f3e3e2b84a3954` with 116 inputs; issue #15, committed bytes and both revised artifact hashes matched.
+- Both findings resolved: 11 local row links resolve in their own snapshot, opaque keys cannot import another variant, and a rejected candidate retains its ID without acquiring a receipt or allocation. The inert adapter reports no fixture mutation while authoritative confirmation stays unknown; draft, scope, command ID and payload survive for replay.
+- No regression: 17 snapshots, seven states and 14 source records preserved. EGP 100.00 minus 12.50 yields 87.50; five Cairo nights total 17,500, one settled allocation of 5,000 leaves 12,500, and 5,000.01 exceeds the receipt. Declaration alone leaves the full amount due. No cross-scope or cross-currency sum or earned-rent claim.
+- Observed exits: full issue read, Git revision/scope/whitespace checks, Python 3.12 profile sync and packet verification before/after, registry/plan/spec validation all 0. Independent inline assertions initially exited 1 due to a reviewer-script naming mistake; corrected rerun exited 0.
+- Verdict: specification acceptance recommended, no blocking findings. Product runtime, native rendering, visual approval, accessibility and device behavior were not verified or passed.

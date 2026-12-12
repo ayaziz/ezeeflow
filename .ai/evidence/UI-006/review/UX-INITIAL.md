@@ -1,0 +1,11 @@
+# UI-006 independent UX review — changes required
+
+**Witness:** `ux-reviewer` `aaf9bbc9-fb98-4e7b-bb93-e7a2eb8151c4`, separate context. **Revision:** `a8cd52108893d6e6d16090e6a96421fbaae2320e` from `519c498833250d34e89a399fec83a943a77ab079`. **Review packet:** `61ac9dbcd71f680fca4ef562b087a6f8f9f868630ff1697d1aa051de39e90a76`. The orchestrator transcribed the read-only witness's findings.
+
+**Medium (BR-03/BR-19, S05/X05):** `STATE_BRIEFS.md` → Continuation, focus and bilingual access, and `ACCEPTANCE.md` → NAV-01/02 and CMD-01 preserve same-command replay and re-entry focus but do not exercise Back while the outcome is unknown. Match the accepted UI-002/UI-003 pattern: Back leaves the view, not the command; announce the scoped status without stealing focus, block fresh submission, and focus the refreshed summary on re-entry through the existing path. Distinguish Back from pre-submit Cancel. Do not imply rollback or resubmit; no new route or approved placement is required.
+
+The witness matched HEAD, branch ref and reflog; inspected the three Payments proposals and original S05/S06 references. Otherwise, the unchanged criteria were supported: no journal on schedule; existing EGP `1250` allocation leaves `1750` outstanding and bank `8750`; one new settlement and allocation clears `1750` and leaves bank `7000`. The strict due boundary, paid/partial/unpaid/overdue, unknown/unavailable/zero, permission-only recovery, common/leap February, Cairo DST gap/overlap, device travel and the T-04-only timezone edit were consistent on static inspection.
+
+**Pending:** S06 highlighted Home in the frozen reference; S05 fixture wording does not prove delivery. Preserve those assets and carry selection and wording to visual review. X05, preview/calendar, Reminder editor, recovery placement/copy, explicit-unknown eligibility, partial/unmaterialized edits and stable occurrence keys when dates move remain open. D06 and D11 were not reopened.
+
+**Evidence limits:** Witness used read/search and static comparison only. The orchestrator ran Python 3.12 profile sync, packet verification and scope, whitespace and protected-path checks (exit 0); the witness did not rerun them or recompute hashes. No runtime, screenshots, accessibility testing or device evidence. Fix the scoped finding and re-review the exact new revision before routine closure.

@@ -1,5 +1,7 @@
 # UI-first feature and task plan
 
+**Current execution:** follow [Current delivery scope](CURRENT_DELIVERY.md). The owner parked CRM and its connector for a separate iteration after feasibility assessment. The published backlog below is the historical baseline; it does not reactivate parked work.
+
 This plan puts complete UI design and native presentation delivery before domain integration and optional services. It is a backlog proposal, not approval to build an application. Current authorization covers PR review, documentation/agent-tooling fixes, recommendations and GitHub publication. All application tasks remain blocked and unassigned while `.ai/state/project.json` says implementation_authorized=false. Publishing an issue does not authorize or start it.
 
 The canonical plan is [BACKLOG.json](BACKLOG.json); every task has its own [orchestrator prompt](tasks/PLAN-001.md) and acceptance criteria. [D01–D17 policies](../spec/APPROVED_DECISIONS.md) are owner-approved; remaining proof/configuration is separate from approval. [Copilot execution guidance](COPILOT_EXECUTION.md) separates issue upload from supported delegation. [Published GitHub links](PUBLISHED.md) identify the tracking issue, features and tasks after publication.

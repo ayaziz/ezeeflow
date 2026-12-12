@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">ZeeFlow</string>
+    <string name="home">Home</string>
+    <string name="activity">Activity</string>
+    <string name="payments">Payments</string>
+    <string name="insights">Insights</string>
+    <string name="personal">Personal</string>
+    <string name="rental">Rental</string>
+    <string name="daily_finances">Daily finances</string>
+    <string name="rental_portfolio">Rental portfolio</string>
+    <string name="your_spaces">Your spaces</string>
+    <string name="switch_space">Switch space: %1$s</string>
+    <string name="back">Back</string>
+    <string name="fixture_disclosure">Synthetic demo · Not real data</string>
+    <string name="fixture_date">Fixture date: %1$s</string>
+    <string name="balance">Available balance</string>
+    <string name="balance_scope">Sample bank account only</string>
+    <string name="balance_unavailable">No Rental balance in this fixture</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="attention">Needs attention</string>
+    <string name="manual_entry">Add transaction</string>
+    <string name="expense_amount">Expense amount (EGP)</string>
+    <string name="invalid_expense_amount">Enter a positive amount with up to two decimal places.</string>
+    <string name="review_expense">Review expense</string>
+    <string name="draft_not_recorded">Draft only. Nothing has been recorded.</string>
+    <string name="edit_amount">Edit amount</string>
+    <string name="close_draft">Discard draft</string>
+    <string name="cancel">Cancel</string>
+    <string name="upcoming_payment_sample">Upcoming payment sample</string>
+    <string name="recent_activity">Recent activity</string>
+    <string name="see_all">See all</string>
+    <string name="activity_unavailable">No activity snapshot for Rental in this fixture.</string>
+    <string name="opening">Opening balance</string>
+    <string name="expense">Expense</string>
+    <string name="next_30">Upcoming obligations · Next 30 days</string>
+    <string name="payment_sample_basis">Personal schedule sample only · Coverage not verified</string>
+    <string name="payment_unavailable">No dated payment schedule in this fixture</string>
+    <string name="internet">Home internet</string>
+    <string name="school">School fees</string>
+    <string name="car">Car installment</string>
+    <string name="payment_status">Payment status</string>
+    <string name="prior_internet">Internet · November</string>
+    <string name="status_unavailable">Settlement status unverified</string>
+    <string name="due_date">Due %1$s</string>
+    <string name="booking_obligation">Booking obligation</string>
+    <string name="booking_due_unavailable">Due date and settlement not established in this snapshot</string>
+    <string name="personal_insight_title">Sample account snapshot</string>
+    <string name="personal_insight_unavailable">Spending and cash-flow trends are unavailable in this fixture.</string>
+    <string name="rental_insight_title">Rental metrics</string>
+    <string name="occupancy">Occupancy</string>
+    <string name="occupancy_gap">Unavailable · Eligible rentable nights are not provided.</string>
+    <string name="yield">Net yield</string>
+    <string name="yield_gap">Unavailable · NOI history or investment basis is not provided.</string>
+    <string name="egp">EGP %1$s</string>
+    <string name="route_and_space">%1$s · %2$s</string>
+</resources>

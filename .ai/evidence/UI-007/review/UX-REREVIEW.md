@@ -1,0 +1,9 @@
+# UI-007 independent UX re-review — changes required
+
+**Witness:** `ux-reviewer` `f28429f4-08c1-44a1-83f1-d8b44cb6e17f`, separate context. **Revision:** `6e1bf8eb72d0dd30ab1b0de029dddaa469bfc2da`. **Review packet:** `034794bf5c172163e4498f2392dcd1d12a9c6f99313aa7f17e3486e55f8c2a42`. The orchestrator transcribed the read-only witness's findings.
+
+**Medium, partially resolved:** The English and Arabic specimens provide visible and spoken context with X08 disabled or withhold percentages, and distinguish realized, forecast and TTM periods. The occupancy examples are property P only: S08 needs portfolio occupancy and S09 has no occupancy KPI slot. Use an explicitly complete standalone S08 portfolio snapshot, not a partial aggregate; one property suffices when the snapshot states that it is the entire portfolio and is separate from the P+Q finance case. Align the stated reading order with the examples (freshness placement). Keep X08 disabled and add no controls or slots.
+
+**Resolved:** The unearned advance reduces `500000 → 150000 → 0` without changing cash, allocation, `1250000` outstanding or refundable security; the second recognition draws only `150000`. The separately cancelled unpaid stay releases both booking keys but only one night becomes rentable because the independent maintenance block remains. `700000 → 0` open rent is cancelled, not paid. Replay has no additional effect and asserts no cash, settlement or earned rent.
+
+The original layout and six action dispositions are retained and the finance vectors still reconcile. Reviews are by read/search/manual arithmetic only; the witness did not rerun the orchestrator's successful checks, access remotes, or write files. No app, native screenshot, visual diff, accessibility or device evidence. Change only the scoped brief, then re-review the exact revision.

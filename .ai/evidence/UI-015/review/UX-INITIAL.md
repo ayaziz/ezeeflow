@@ -1,0 +1,13 @@
+# UI-015 independent UX review — changes required
+
+**Witness:** `ux-reviewer` `3f81a1d3-d47f-4e10-9d55-58d9dc2ea330`. **Candidate:** `77967dcdb3bbd2f37d0c0b52b7b8b1534bd59277` from `bec5e2cb52aefaec077cee630f57d23425097e91`. **Review packet:** `5e2a60e1c2dad4a59f0ee5e944d506313fd98e96a1d92accf5f0059f58dd3723` (131 inputs). Orchestrator transcribed the separate witness's outcome; no owner acceptance.
+
+| Severity | Route | Required correction |
+| --- | --- | --- |
+| Medium | S11 / V04 | `approval-package/VISUAL_DECISIONS.md:16` and `approval-package/README.md:26` incorrectly describe an HTML-only overflow marker. The witness saw it to the right of Reservations in both the PNG and HTML. Correct both statements, flag the mistaken premise inherited from UI-008 and UI-013 without editing those accepted inputs, and ask which non-actionable native treatment the owner approves or defers, not what menu to add. Approve same-route accessible list, equivalent data and scoped return independently. Preserve both assets. |
+| Low | S04 | In `VISUAL_DECISIONS.md` §2 explicitly name the visible/spoken disposition of frozen “Auto-recorded”/“Automatically recorded” and “Merge transactions” wording. UI-005 allows a merge only for two uncommitted drafts; a posted correction is not a merge. |
+| Low | S09 | In `VISUAL_DECISIONS.md` §2 explicitly keep the six existing slots in order and ask for an accessible unavailable treatment for unresolved slots, not a dead button or a redirect. The header marker appears in both assets; flag the inherited HTML-only premise in the portfolio brief without editing it. Do not infer a menu. |
+
+Coverage verified: 13 frozen references paired to gallery IDs and accepted briefs, plus 12 route-only entries. No invented visuals or parked CRM scope. V01 settlement semantics verified; cite UI-014 BOOK-03 alongside BOOK-02/BOOK-F for the transition to EGP 12,500 only after a separate verified, eligible EGP 5,000 receipt is allocated once. Other priority owner questions and proposed platform evidence are sound, including true Payments selection, S03 iOS selector, S13 read-only scope and X02 context. Future APP dependencies, narrowed paths, and G0/visual gates stay intact without bootstrap permission. No D01–D17 reapproval, paid activation or release.
+
+**Evidence limits:** Independent file reads, search, source walkthrough and direct gallery/selected frozen PNG inspection; no shell, Git, remote commands, edits or real runtime/device tests. Orchestrator separately confirmed HEAD, complete #30 and notice, UI-014 closure, released hashes, coverage, scope/whitespace, baseline and exact packet (exit 0). Correct the package, not accepted inputs; exact revision re-review precedes closure and owner review.

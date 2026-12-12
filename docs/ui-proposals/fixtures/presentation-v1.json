@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "mode": "synthetic_fixture",
+  "asOf": {
+    "localDateTime": "2026-12-10T09:41:00+02:00",
+    "timeZone": "Africa/Cairo"
+  },
+  "currencyRegistryVersion": "fx.egp.v1",
+  "sources": [
+    { "id": "fx.source.clock", "kind": "synthetic_input", "ref": "docs/design/UI_IMPLEMENTATION_CONTRACT.md#visual-acceptance" },
+    { "id": "fx.source.opening", "kind": "synthetic_input", "ref": "docs/spec/DOMAIN_CONTRACTS.md#proposed-ledger-examples-and-test-vectors (Opening 100.00)" },
+    { "id": "fx.source.expense", "kind": "synthetic_input", "ref": "docs/spec/DOMAIN_CONTRACTS.md#proposed-ledger-examples-and-test-vectors (Expense 12.50)" },
+    { "id": "fx.source.opening-expense", "kind": "synthetic_projection", "ref": "docs/spec/DOMAIN_CONTRACTS.md#proposed-ledger-examples-and-test-vectors", "inputIds": ["fx.source.opening", "fx.source.expense", "fx.source.clock"] },
+    { "id": "fx.source.stay", "kind": "synthetic_input", "ref": "docs/spec/DOMAIN_CONTRACTS.md#proposed-ledger-examples-and-test-vectors (Booking fixture: stay and nightly rate)" },
+    { "id": "fx.source.declaration", "kind": "synthetic_input", "ref": "docs/spec/DOMAIN_CONTRACTS.md#proposed-ledger-examples-and-test-vectors (Booking fixture: declared advance)" },
+    { "id": "fx.source.receipt", "kind": "synthetic_input", "ref": "docs/spec/DOMAIN_CONTRACTS.md#proposed-ledger-examples-and-test-vectors (Booking fixture: existing settled receipt)" },
+    { "id": "fx.source.booking-due", "kind": "synthetic_projection", "ref": "docs/spec/PRODUCT_FLOWS.md#rentals (BR-07, BR-08)", "inputIds": ["fx.source.stay", "fx.source.clock"] },
+    { "id": "fx.source.booking-allocation", "kind": "synthetic_projection", "ref": "docs/spec/DOMAIN_CONTRACTS.md#proposed-ledger-examples-and-test-vectors (Booking fixture)", "inputIds": ["fx.source.booking-due", "fx.source.receipt"] },
+    { "id": "fx.source.booking-overlap", "kind": "synthetic_input", "ref": "docs/spec/PRODUCT_FLOWS.md#rentals (BR-07: overlapping whole-unit stay)" },
+    { "id": "fx.source.match-rejected", "kind": "synthetic_projection", "ref": "docs/spec/PRODUCT_FLOWS.md#rentals (BR-08, BR-09); docs/spec/SCREEN_SPECIFICATIONS.md#state-and-interaction-rules (S12)", "inputIds": ["fx.source.booking-due", "fx.source.receipt"] },
+    { "id": "fx.source.view-state", "kind": "synthetic_input", "ref": "docs/spec/SCREEN_SPECIFICATIONS.md#state-and-interaction-rules (BR-19)" },
+    { "id": "fx.source.replay", "kind": "synthetic_input", "ref": "docs/spec/PRODUCT_FLOWS.md#capture-and-finance (BR-03)" },
+    { "id": "fx.source.metric-unavailable", "kind": "synthetic_input", "ref": "docs/spec/APPROVED_DECISIONS.md#d13--metrics" }
+  ],
+  "views": [
+    {
+      "id": "fx.view.home.ready",
+      "route": "S01",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.personal", "subjectId": "fx.account.bank" },
+      "state": "ready",
+      "body": {
+        "scenarioId": "fx.scenario.opening-expense",
+        "totals": [{ "kind": "account_balance", "money": { "minorUnits": "8750", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.opening-expense"] }]
+      },
+      "sourceIds": ["fx.source.opening-expense"],
+      "allowedIntents": ["refresh"]
+    },
+    {
+      "id": "fx.view.activity.ready",
+      "route": "X03",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.personal", "subjectId": "fx.account.bank" },
+      "state": "ready",
+      "body": {
+        "scenarioId": "fx.scenario.opening-expense",
+        "rows": [
+          { "id": "fx.journal.opening", "kind": "opening", "accountId": "fx.account.bank", "localDate": "2026-12-10", "accountDelta": { "minorUnits": "10000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.opening"] },
+          { "id": "fx.journal.expense", "kind": "expense", "accountId": "fx.account.bank", "localDate": "2026-12-10", "accountDelta": { "minorUnits": "-1250", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.expense"] }
+        ],
+        "totals": [{ "kind": "account_balance", "money": { "minorUnits": "8750", "currency": "EGP", "exponent": 2 }, "inputIds": ["fx.journal.opening", "fx.journal.expense"], "sourceIds": ["fx.source.opening-expense"] }]
+      },
+      "sourceIds": ["fx.source.opening", "fx.source.expense", "fx.source.opening-expense"],
+      "allowedIntents": ["back"]
+    },
+    {
+      "id": "fx.view.home.loading",
+      "route": "S01",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.personal", "subjectId": "fx.account.bank" },
+      "state": "loading",
+      "sourceIds": ["fx.source.view-state"],
+      "allowedIntents": []
+    },
+    {
+      "id": "fx.view.home.empty",
+      "route": "S01",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.personal" },
+      "state": "empty",
+      "body": { "reason": "no_accounts", "rows": [] },
+      "sourceIds": ["fx.source.view-state"],
+      "allowedIntents": ["refresh"]
+    },
+    {
+      "id": "fx.view.home.offline",
+      "route": "S01",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.personal", "subjectId": "fx.account.bank" },
+      "state": "offline",
+      "body": {
+        "scenarioId": "fx.scenario.opening-expense",
+        "reason": "no_connectivity",
+        "dataOrigin": "local",
+        "localDataAsOf": "2026-12-10T09:41:00+02:00",
+        "totals": [{ "kind": "account_balance", "money": { "minorUnits": "8750", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.opening-expense"] }]
+      },
+      "sourceIds": ["fx.source.view-state", "fx.source.clock", "fx.source.opening-expense"],
+      "allowedIntents": ["refresh"]
+    },
+    {
+      "id": "fx.view.capture.timeout",
+      "route": "S03",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.personal", "subjectId": "fx.account.bank" },
+      "state": "error",
+      "body": {
+        "scenarioId": "fx.scenario.opening-expense",
+        "reason": "confirmation_result_unknown",
+        "authoritativeConfirmationResult": "unknown",
+        "resolutionRequires": "authoritative_result",
+        "draft": { "id": "fx.draft.expense", "accountId": "fx.account.bank", "localDate": "2026-12-10", "amount": { "minorUnits": "1250", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.expense"] },
+        "mutation": "none",
+        "mutationScope": "fixture_adapter_only",
+        "confirmRequest": "disabled_while_outcome_unknown",
+        "backOrCancel": { "destination": "origin_context", "retainsDraft": true, "cancelsUnderlyingCommand": false },
+        "retryPolicy": "same_workspace_command_id_and_canonical_payload_only",
+        "sameAcceptedReplay": { "resultId": "fx.journal.expense", "mutation": "none" }
+      },
+      "sourceIds": ["fx.source.view-state", "fx.source.expense", "fx.source.replay"],
+      "allowedIntents": ["back", "cancel"]
+    },
+    {
+      "id": "fx.view.booking.draft",
+      "route": "S10",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental", "subjectId": "fx.booking.five-nights" },
+      "state": "ready",
+      "body": {
+        "scenarioId": "fx.scenario.booking-allocation",
+        "draft": { "id": "fx.booking.five-nights", "unitId": "fx.unit.one", "checkIn": "2026-12-20", "checkOutExclusive": "2026-12-25", "nightCount": 5, "nightlyRate": { "minorUnits": "350000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.stay", "fx.source.booking-due"] },
+        "declaration": { "id": "fx.declaration.advance", "bookingId": "fx.booking.five-nights", "status": "unverified", "amount": { "minorUnits": "500000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.declaration"] },
+        "inventoryHeld": false,
+        "mutation": "none",
+        "totals": [{ "kind": "quoted_stay", "money": { "minorUnits": "1750000", "currency": "EGP", "exponent": 2 }, "inputIds": ["fx.booking.five-nights"], "sourceIds": ["fx.source.booking-due"] }]
+      },
+      "sourceIds": ["fx.source.stay", "fx.source.declaration", "fx.source.booking-due"],
+      "allowedIntents": ["back", "cancel", "edit_draft", "review"]
+    },
+    {
+      "id": "fx.view.booking.overlap",
+      "route": "S10",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental", "subjectId": "fx.booking.five-nights" },
+      "state": "conflict",
+      "body": {
+        "scenarioId": "fx.scenario.booking-allocation",
+        "reason": "overlap",
+        "draftSnapshotId": "fx.view.booking.draft",
+        "unavailableStay": { "id": "fx.block.overlap", "unitId": "fx.unit.one", "checkIn": "2026-12-22", "checkOutExclusive": "2026-12-24", "sourceIds": ["fx.source.booking-overlap"] },
+        "mutation": "none"
+      },
+      "sourceIds": ["fx.source.booking-overlap", "fx.source.view-state"],
+      "allowedIntents": ["refresh", "review", "edit_draft", "cancel"]
+    },
+    {
+      "id": "fx.view.booking.stale-revision",
+      "route": "S10",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental", "subjectId": "fx.booking.five-nights" },
+      "state": "conflict",
+      "body": {
+        "scenarioId": "fx.scenario.booking-allocation",
+        "reason": "revision_mismatch",
+        "draftSnapshotId": "fx.view.booking.draft",
+        "expectedRevision": 1,
+        "currentRevision": 2,
+        "mutation": "none"
+      },
+      "sourceIds": ["fx.source.replay", "fx.source.view-state"],
+      "allowedIntents": ["refresh", "review", "cancel"]
+    },
+    {
+      "id": "fx.view.reservations.confirmed",
+      "route": "S11",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental", "subjectId": "fx.booking.five-nights" },
+      "state": "ready",
+      "body": {
+        "scenarioId": "fx.scenario.booking-allocation",
+        "rows": [{ "id": "fx.booking.five-nights", "unitId": "fx.unit.one", "status": "confirmed", "checkIn": "2026-12-20", "checkOutExclusive": "2026-12-25", "sourceIds": ["fx.source.stay", "fx.source.booking-due"] }],
+        "obligation": { "id": "fx.obligation.stay", "bookingId": "fx.booking.five-nights", "amount": { "minorUnits": "1750000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.booking-due"] },
+        "receiptCreatedByConfirmation": false
+      },
+      "sourceIds": ["fx.source.stay", "fx.source.booking-due"],
+      "allowedIntents": ["back", "refresh"]
+    },
+    {
+      "id": "fx.view.match.declared-only",
+      "route": "S12",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental", "subjectId": "fx.obligation.stay" },
+      "state": "error",
+      "body": {
+        "scenarioId": "fx.scenario.booking-allocation",
+        "reason": "no_settled_receipt_for_declaration",
+        "declaration": { "id": "fx.declaration.advance", "status": "unverified", "amount": { "minorUnits": "500000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.declaration"] },
+        "obligation": { "id": "fx.obligation.stay", "amount": { "minorUnits": "1750000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.booking-due"] },
+        "receipts": [],
+        "allocations": [],
+        "mutation": "none",
+        "totals": [{ "kind": "outstanding", "money": { "minorUnits": "1750000", "currency": "EGP", "exponent": 2 }, "inputIds": ["fx.obligation.stay"], "sourceIds": ["fx.source.booking-due"] }]
+      },
+      "sourceIds": ["fx.source.declaration", "fx.source.booking-due"],
+      "allowedIntents": ["back", "cancel"]
+    },
+    {
+      "id": "fx.view.match.allocated",
+      "route": "S12",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental", "subjectId": "fx.obligation.stay" },
+      "state": "ready",
+      "body": {
+        "scenarioId": "fx.scenario.booking-allocation",
+        "obligation": { "id": "fx.obligation.stay", "amount": { "minorUnits": "1750000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.booking-due"] },
+        "receipts": [{ "id": "fx.receipt.advance", "status": "settled", "kind": "advance_rent", "settledLocalDate": "2026-12-10", "amount": { "minorUnits": "500000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.receipt", "fx.source.clock"] }],
+        "allocations": [{ "id": "fx.allocation.advance", "receiptId": "fx.receipt.advance", "obligationId": "fx.obligation.stay", "amount": { "minorUnits": "500000", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.booking-allocation"] }],
+        "totals": [
+          { "kind": "cash_received", "money": { "minorUnits": "500000", "currency": "EGP", "exponent": 2 }, "inputIds": ["fx.receipt.advance"], "sourceIds": ["fx.source.receipt"] },
+          { "kind": "outstanding", "money": { "minorUnits": "1250000", "currency": "EGP", "exponent": 2 }, "inputIds": ["fx.obligation.stay", "fx.allocation.advance"], "sourceIds": ["fx.source.booking-allocation"] }
+        ],
+        "sameAcceptedReplay": { "resultId": "fx.allocation.advance", "mutation": "none" }
+      },
+      "sourceIds": ["fx.source.clock", "fx.source.receipt", "fx.source.booking-due", "fx.source.booking-allocation", "fx.source.replay"],
+      "allowedIntents": ["back"]
+    },
+    {
+      "id": "fx.view.match.over-allocation",
+      "route": "S12",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental", "subjectId": "fx.obligation.stay" },
+      "state": "error",
+      "body": {
+        "scenarioId": "fx.scenario.booking-allocation",
+        "reason": "amount_exceeds_settled_receipt",
+        "draft": { "id": "fx.draft.match-over-allocation", "candidateReceiptId": "fx.receipt.advance", "candidateObligationId": "fx.obligation.stay", "amount": { "minorUnits": "500001", "currency": "EGP", "exponent": 2 }, "sourceIds": ["fx.source.match-rejected"] },
+        "mutation": "none"
+      },
+      "sourceIds": ["fx.source.match-rejected"],
+      "allowedIntents": ["edit_draft", "back", "cancel"]
+    },
+    {
+      "id": "fx.view.match.reversed-receipt",
+      "route": "S12",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental", "subjectId": "fx.obligation.stay" },
+      "state": "error",
+      "body": {
+        "scenarioId": "fx.scenario.booking-allocation",
+        "reason": "receipt_already_reversed",
+        "candidateReceiptId": "fx.receipt.advance",
+        "mutation": "none"
+      },
+      "sourceIds": ["fx.source.match-rejected"],
+      "allowedIntents": ["review", "back", "cancel"]
+    },
+    {
+      "id": "fx.view.match.ambiguous",
+      "route": "S12",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental", "subjectId": "fx.obligation.stay" },
+      "state": "error",
+      "body": {
+        "scenarioId": "fx.scenario.booking-allocation",
+        "reason": "receipt_booking_identity_unverified",
+        "candidateReceiptId": "fx.receipt.advance",
+        "mutation": "none"
+      },
+      "sourceIds": ["fx.source.match-rejected"],
+      "allowedIntents": ["review", "back", "cancel"]
+    },
+    {
+      "id": "fx.view.match.mismatch",
+      "route": "S12",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental", "subjectId": "fx.obligation.stay" },
+      "state": "error",
+      "body": {
+        "scenarioId": "fx.scenario.booking-allocation",
+        "reason": "duplicate_payload_mismatch",
+        "candidateReceiptId": "fx.receipt.advance",
+        "mutation": "none"
+      },
+      "sourceIds": ["fx.source.replay"],
+      "allowedIntents": ["review", "back", "cancel"]
+    },
+    {
+      "id": "fx.view.portfolio.unavailable",
+      "route": "S08",
+      "scope": { "workspaceId": "fx.workspace.demo", "spaceId": "fx.space.rental" },
+      "state": "unavailable",
+      "body": {
+        "metrics": [
+          { "kind": "occupancy", "reason": "missing_eligible_night_denominator", "sourceIds": ["fx.source.metric-unavailable"] },
+          { "kind": "net_yield", "reason": "missing_noi_history_or_basis", "sourceIds": ["fx.source.metric-unavailable"] }
+        ]
+      },
+      "sourceIds": ["fx.source.metric-unavailable", "fx.source.view-state"],
+      "allowedIntents": ["back"]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "APP-001",
+  "kind": "implementation",
+  "status": "closed",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/31",
+  "authorization_reference": "Founder direction in Copilot CLI, 2026-12-12: \"I authorize bounded native implementation under #31. Treat these design decisions as implementation authorization, not final visual acceptance.\"",
+  "scope_note": "The founder approved the non-CRM shell direction and V02 Payments selection. Unavailable platform acceptance is deferred, not passed. No other application task, global feasibility pass or release is authorized.",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure); founder approved the exact English and Arabic Android Home baseline and parked iOS. Closure satisfies the successor dependency only for the current Android presentation delivery; unavailable device and golden checks were not passed.",
+  "platform_scope": {
+    "android": "active; founder accepted the English and Arabic Home baseline only",
+    "ios": "parked; do not dispatch until the founder resumes iOS after resolving toolchain access",
+    "owner_direction": "Copilot CLI, 2026-12-12: \"Park IoS Development for now untill get fixed, resume android\""
+  },
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "d49109340f26477fef2022bd71b5c943951f1756",
+  "base_revision": "b01edbb954d6e975278d40bde208c6dfcb95d71c",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "visual_decisions_sha256": "aebb652c4571e0b800eb5a199e63ceaa446b47f06e5b90e7978c6b7e6713a22c",
+  "delivery_scope": "UI-FIRST-01-NON-CRM",
+  "routes": ["Current non-CRM global navigation"],
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "qa-engineer",
+  "active_writer": null,
+  "handover": ".ai/handover/UI-FIRST-IMPLEMENTATION.md#app-001--accepted-android-home-baseline",
+  "android_evidence": ".ai/evidence/APP-001/android/home-refinement/",
+  "android_review": ".ai/handover/UI-FIRST-IMPLEMENTATION.md#app-001--accepted-android-home-baseline",
+  "android_candidate_manifest_sha256": "689d18457fa68ad2da8adade21f0fafd8864b2a17687e8ace3d699f0abda8e9",
+  "write_paths": ["iosApp/Presentation/Shell/", "androidApp/Presentation/Shell/"],
+  "build_scope": "Each first standalone native build entry, resources, and focused checks must stay inside its Presentation/Shell directory.",
+  "review_evidence_path": ".ai/evidence/APP-001/",
+  "rule_ids": ["BR-19"],
+  "dependencies": [".ai/tasks/UI-015.json", ".ai/tasks/PLAN-002.json"],
+  "acceptance": [
+    "Render supported native non-CRM navigation and correct Payments selection with deterministic, visibly synthetic presentation data.",
+    "Keep space context independent of tab selection and hide unsupported actions. No database, ledger, speech, SMS, AI, cloud, billing or CRM integration.",
+    "Produce working screenshots from available native runtimes. Record unavailable platform and physical-device checks without claiming final visual acceptance."
+  ]
+}

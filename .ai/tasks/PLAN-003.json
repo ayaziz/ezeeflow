@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "PLAN-003",
+  "kind": "specification",
+  "status": "closed",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "d6a4d4ededb23e6252634a4f092f00342f6fca7d",
+  "base_revision": "32b66f937a271e05dddf7c1366dc26c337b77e24",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/15",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "qa-engineer",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
+  "review_evidence": ".ai/evidence/PLAN-003/review/QA.md",
+  "review_history": [
+    {
+      "revision": "dc0003d28c561dbbaa8244f45a145167c07988dd",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/PLAN-003/review/QA-INITIAL.md"
+    }
+  ],
+  "work_breakdown": [
+    {"role": "business-analyst", "path": "docs/ui-proposals/presentation/PORTS.md", "objective": "Trace route groups and common view states to a proposal-only fixture-backed presentation port; no final visual or domain behavior."},
+    {"role": "data-architect", "path": "docs/ui-proposals/fixtures/presentation-v1.json", "objective": "Create a versioned, deterministic synthetic dataset with stable IDs, Cairo dates, provenance and separate currency totals."},
+    {"role": "financial-engineer", "path": "docs/ui-proposals/fixtures/FINANCIAL_EXPECTATIONS.md", "objective": "Verify fixture arithmetic and invariants against approved policies and link expected outcomes without writing production rules."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/presentation/PORTS.md",
+    "docs/ui-proposals/fixtures/presentation-v1.json",
+    "docs/ui-proposals/fixtures/FINANCIAL_EXPECTATIONS.md"
+  ],
+  "review_evidence_path": ".ai/evidence/PLAN-003/review/",
+  "rule_ids": ["BR-02", "BR-03", "BR-08", "BR-09", "BR-19"],
+  "dependencies": [".ai/tasks/PLAN-001.json"],
+  "acceptance": [
+    "Stable synthetic IDs, Cairo dates, per-currency totals and source provenance",
+    "Include loading/empty/offline/error/conflict/unavailable states with no product claims",
+    "Opening 100 minus 12.50 equals 87.50; five-night booking totals 17500 and allocated receipt leaves 12500"
+  ]
+}

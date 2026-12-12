@@ -12,6 +12,8 @@ GitHub's [customization comparison](https://docs.github.com/en/copilot/concepts/
 
 ## Per-task contract
 
+Read the [current delivery scope](CURRENT_DELIVERY.md) before applying a frozen issue prompt. The current branch preserves the published issue texts as historical evidence; scoped tasks must use the live route, dependency and path overrides, and deferred work must not be dispatched.
+
 Each task has a stable ID, feature/milestone, proposed status, kind, dependencies, decision dependencies, exact candidate paths, specialist roles, distinct formal reviewer, acceptance and a complete orchestrator prompt. D dependencies identify policy/implementation gates; design documents may capture unapproved alternatives and open questions, while actual implementation requires approved semantics. Estimates are relative planning ranges, not deadlines.
 
 Before execution, split a broad future item into an approved verifiable slice if it will exceed one to three focused sessions. Current issues do not authorize new app folders. Do not automatically authorize a task, close an owner gate, merge a PR, send a customer reply, change credentials or activate a paid resource. Stop on source conflicts, stale packets, unmet dependencies, missing authority, unsupported delegation or overlapping writers. GitHub project status is tracking metadata, not authority.

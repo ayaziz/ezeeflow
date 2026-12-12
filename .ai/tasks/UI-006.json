@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-006",
+  "kind": "specification",
+  "status": "closed",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "519c498833250d34e89a399fec83a943a77ab079",
+  "base_revision": "315c4caa405d16a94700f76b21de6193b5e9d35e",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/21",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/payments/STATE_BRIEFS.md", "objective": "Propose preserved S05-S06 states and an X05 brief, with bilingual schedule, notification and payment recovery."},
+    {"role": "business-analyst", "path": "docs/ui-proposals/payments/ACCEPTANCE.md", "objective": "Specify observable navigation, schedule editing, notification recovery and settlement scenarios without approving deferred visuals."},
+    {"role": "financial-engineer", "path": "docs/ui-proposals/payments/FINANCIAL_EXPECTATIONS.md", "objective": "Verify deterministic Cairo recurrence and settlement examples against BR-03, BR-06 and D11."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/payments/STATE_BRIEFS.md",
+    "docs/ui-proposals/payments/ACCEPTANCE.md",
+    "docs/ui-proposals/payments/FINANCIAL_EXPECTATIONS.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-006/review/",
+  "review_evidence": ".ai/evidence/UI-006/review/UX.md",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
+  "review_history": [
+    {
+      "revision": "a8cd52108893d6e6d16090e6a96421fbaae2320e",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-006/review/UX-INITIAL.md"
+    }
+  ],
+  "rule_ids": ["BR-03", "BR-06", "BR-19"],
+  "dependencies": [".ai/tasks/UI-003.json"],
+  "acceptance": [
+    "Schedule creates no expense; mark paid selects existing or creates one settlement",
+    "Show unpaid/partial/paid/overdue and denied notifications",
+    "Preview month-end/DST/timezone changes without rewriting settled occurrences"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-015",
+  "kind": "specification",
+  "status": "closed",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "bec5e2cb52aefaec077cee630f57d23425097e91",
+  "base_revision": "4204ba60f4fa681d25712ec1f3e1859532edc616",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/30",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "delivery_scope": "UI-FIRST-01-NON-CRM",
+  "routes": ["S01–S13", "S20–S21", "X01–X10"],
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/approval-package/VISUAL_DECISIONS.md", "objective": "Consolidate owner-only visual decisions, distinguishing immutable reference conflicts from missing visual designs and unexecuted checks."},
+    {"role": "planner", "path": "docs/ui-proposals/approval-package/NATIVE_HANDOFF.md", "objective": "Sequence the future UI slices with narrowed scopes, exact gates, platform evidence and concrete environment blockers."},
+    {"role": "documentation-engineer", "path": "docs/ui-proposals/approval-package/README.md", "objective": "Index approved reference assets and in-scope proposal states, integrate the decision and handoff links, and separate retained evidence from pending approval."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/approval-package/VISUAL_DECISIONS.md",
+    "docs/ui-proposals/approval-package/NATIVE_HANDOFF.md",
+    "docs/ui-proposals/approval-package/README.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-015/review/",
+  "review_evidence": ".ai/evidence/UI-015/review/UX.md",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
+  "review_history": [
+    {
+      "revision": "77967dcdb3bbd2f37d0c0b52b7b8b1534bd59277",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-015/review/UX-INITIAL.md"
+    }
+  ],
+  "rule_ids": ["BR-19"],
+  "dependencies": [".ai/tasks/UI-014.json"],
+  "acceptance": [
+    "Index proposed route images/briefs and immutable approved source references",
+    "List exact owner decisions, masks/fonts/icons and future per-platform evidence",
+    "No automatic owner signoff; application tasks remain blocked"
+  ]
+}

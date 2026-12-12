@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-014",
+  "kind": "specification",
+  "status": "closed",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "b77bced7267a0856f2857bf4039b6306f1e78a0e",
+  "base_revision": "04d6b2db6e305c127fcbf17114cdcb12d84331fd",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/29",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "delivery_scope": "UI-FIRST-01-NON-CRM",
+  "routes": ["S01–S13", "S20–S21", "X01–X10"],
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/walkthroughs/STORYBOARDS.md", "objective": "Assemble the three linked bilingual journeys, showing source availability and accessible exception-state continuity without adding routes."},
+    {"role": "business-analyst", "path": "docs/ui-proposals/walkthroughs/ACCEPTANCE.md", "objective": "Specify observable state/effect vectors for all three journeys, their exception branches and deterministic financial boundaries."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/walkthroughs/STORYBOARDS.md",
+    "docs/ui-proposals/walkthroughs/ACCEPTANCE.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-014/review/",
+  "review_evidence": ".ai/evidence/UI-014/review/UX.md",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
+  "review_history": [
+    {
+      "revision": "e418083aeabc2ecb83e7ca2fe85c35d030dbf1b1",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-014/review/UX-INITIAL.md"
+    }
+  ],
+  "rule_ids": ["BR-19"],
+  "dependencies": [".ai/tasks/UI-013.json"],
+  "acceptance": [
+    "Linked design storyboards for first expense, rent collection and direct rental booking without a quote",
+    "Every branch covers cancel, denied, offline, failure and retry",
+    "No application shell or production code; synthetic examples only"
+  ]
+}

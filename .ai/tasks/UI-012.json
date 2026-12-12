@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-012",
+  "kind": "specification",
+  "status": "closed",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "f3b6b0a4f80c94ac4a926e143a555d9cafa97679",
+  "base_revision": "7b85513c3ed5dd121f8b102b1b6f670070b8b0d5",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/27",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/settings-commercial/STATE_BRIEFS.md", "objective": "Propose bilingual accessible S20/S21/X09/X10 states using approved grant, restore and privacy boundaries without new routes or visuals."},
+    {"role": "product-owner-proxy", "path": "docs/ui-proposals/settings-commercial/ACCEPTANCE.md", "objective": "Specify observable grant-source and read/export/restore constraints, plus the remaining owner/legal settings and wording without prices or policy approval."},
+    {"role": "security-reviewer", "path": ".ai/evidence/UI-012/security/BOUNDARY_REVIEW.md", "objective": "Review proposed recovery, scoped deletion/consent and entitlement safety; write evidence only. Do not replace formal independent UX review."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/settings-commercial/STATE_BRIEFS.md",
+    "docs/ui-proposals/settings-commercial/ACCEPTANCE.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-012/review/",
+  "review_evidence": ".ai/evidence/UI-012/review/UX.md",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
+  "review_history": [
+    {
+      "revision": "23b16a4be1bc2f180d3962da227cc3cac410690d",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-012/security/BOUNDARY_REVIEW.md"
+    },
+    {
+      "revision": "a4353f47b4acff3b1b1c61550ce709c12c62eafc",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-012/review/UX-INITIAL.md"
+    }
+  ],
+  "rule_ids": ["BR-14", "BR-15", "BR-19"],
+  "dependencies": [".ai/tasks/UI-002.json"],
+  "acceptance": [
+    "Show full-access free beta with no initial fixed expiry/payment, future paid prices labeled research, and distinct beta/complimentary/paid grant states",
+    "Read/export survive expiry; wrong-key/corrupt import never overwrites live data",
+    "Consent/revoke/delete/recovery copy has unresolved policy labels"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "UI-009",
+  "kind": "specification",
+  "status": "closed",
+  "authorization_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json",
+  "branch": "copilot/ui-first-implementation",
+  "work_base_revision": "531825408ba7369f04f3e9d0cfea21191c90ed75",
+  "base_revision": "d790b5b487bb7090cbfcc923a566acc12f2d3f90",
+  "published_source_revision": "f07a31409d88cb5d40e181d1140b535e4543ee39",
+  "published_backlog_sha256": "64b4a3f965994625722c2e93e4053476bb69524defa1ac007847b98b793e1287",
+  "issue": "https://github.com/ayaziz/ezeeflow/issues/24",
+  "gate": "G0",
+  "provider": "copilot",
+  "owner_role": "orchestrator",
+  "reviewer_role": "ux-reviewer",
+  "work_breakdown": [
+    {"role": "ux-designer", "path": "docs/ui-proposals/matching-ask/STATE_BRIEFS.md", "objective": "Preserve S12/S13 references and propose accessible payment-match and deterministic query states with explicit deferred entry points."},
+    {"role": "financial-engineer", "path": "docs/ui-proposals/matching-ask/ALLOCATION_EXPECTATIONS.md", "objective": "Specify deterministic scoped allocation, replay, reversal and metric-basis vectors using integer minor units."},
+    {"role": "intelligence-engineer", "path": "docs/ui-proposals/matching-ask/QUERY_EXPECTATIONS.md", "objective": "Specify deterministic Ask reads, unsupported and missing-data states, and typed review routing with no mutation from untrusted input."}
+  ],
+  "write_paths": [
+    "docs/ui-proposals/matching-ask/STATE_BRIEFS.md",
+    "docs/ui-proposals/matching-ask/ALLOCATION_EXPECTATIONS.md",
+    "docs/ui-proposals/matching-ask/QUERY_EXPECTATIONS.md"
+  ],
+  "review_evidence_path": ".ai/evidence/UI-009/review/",
+  "review_evidence": ".ai/evidence/UI-009/review/UX.md",
+  "human_decision_reference": ".ai/approvals/UI-FIRST-LAUNCH-2026-12-11.json (delegated routine closure after acceptance and independent review; no personal owner review)",
+  "review_history": [
+    {
+      "revision": "488489d29207d8d6618c9286c433b1ff66f6739b",
+      "result": "changes_required",
+      "evidence": ".ai/evidence/UI-009/review/UX-INITIAL.md"
+    }
+  ],
+  "rule_ids": ["BR-03", "BR-09", "BR-10", "BR-19"],
+  "dependencies": [".ai/tasks/UI-008.json", ".ai/tasks/UI-006.json"],
+  "acceptance": [
+    "Ambiguous/partial/excess/reversed receipt and retry states",
+    "Due 100 minus allocated 60 accepts new allocation 40, rejects 40.01",
+    "Queries show scope/period/basis; mutation opens review; no fabricated analysis"
+  ]
+}

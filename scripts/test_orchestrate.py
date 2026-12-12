@@ -18,10 +18,11 @@ class PacketTests(unittest.TestCase):
         shutil.copy(o.ROOT/'AGENTS.md', self.root/'AGENTS.md')
         shutil.copy(o.ROOT/'MANIFEST.json', self.root/'MANIFEST.json')
         shutil.copy(o.ROOT/'CLAUDE.md', self.root/'CLAUDE.md')
-        # A test fixture is independent of a later real owner CLI activation.
+        # Each test controls its own activation and delivery scope.
         state_path=self.root/'.ai/state/project.json'
         state=json.loads(state_path.read_text(encoding='utf-8'))
         state['implementation_authorized']=False
+        state.pop('delivery_scope', None)
         state_path.write_text(json.dumps(state),encoding='utf-8')
         self.task = o.read(self.root, '.ai/tasks/AUDIT-001.json')
         self.head = self.task['base_revision']
@@ -92,7 +93,7 @@ class PacketTests(unittest.TestCase):
         for content in [{'status': 'proposed'}, {'status': 'closed'}]:
             dep.write_text(json.dumps(content), encoding='utf-8')
             self.rejected(dependencies=['.ai/tasks/dep.json'])
-        dep.write_text(json.dumps({'status': 'closed', 'human_decision_reference': 'human recorded evidence'}))
+        dep.write_text(json.dumps({'id': 'DEP', 'status': 'closed', 'human_decision_reference': 'human recorded evidence'}))
         task = copy.deepcopy(self.task)
         task['dependencies'] = ['.ai/tasks/dep.json']
         self.assertEqual(self.run_packet(task)['task'], 'AUDIT-001')
@@ -171,6 +172,70 @@ class PacketTests(unittest.TestCase):
         dep.write_text(json.dumps({'status': 'closed', 'human_decision_reference': 'human evidence',
                                    'dependencies': ['.ai/tasks/dep.json']}))
         self.rejected(dependencies=['.ai/tasks/dep.json'])
+
+    def set_delivery_scope(self):
+        state_path = self.root/'.ai/state/project.json'
+        state = json.loads(state_path.read_text(encoding='utf-8'))
+        state['delivery_scope'] = '.ai/state/test-scope.json'
+        state_path.write_text(json.dumps(state), encoding='utf-8')
+        (self.root/'docs/current.md').write_text('Current scope', encoding='utf-8')
+        (self.root/state['delivery_scope']).write_text(json.dumps({
+            'schemaVersion': 1,
+            'id': 'CURRENT',
+            'plan': 'docs/current.md',
+            'deferred_tasks': ['PARKED-001'],
+            'deferred_paths': ['docs/parked/', 'iosApp/Presentation/Business/'],
+            'overrides': {'AUDIT-001': {'dependencies': [], 'routes': ['S01'],
+                                        'acceptance': ['Direct booking only']}}
+        }), encoding='utf-8')
+
+    def test_parked_task_and_dependency_cannot_be_dispatched(self):
+        closed = {'status': 'closed', 'human_decision_reference': 'historical acceptance'}
+        canonical, lower = '.ai/tasks/PARKED-001.json', '.ai/tasks/parked-001.json'
+        for path in (canonical, lower):
+            (self.root/path).write_text(json.dumps({**closed, 'id': 'PARKED-001'}), encoding='utf-8')
+        transit = '.ai/tasks/RETAINED-001.json'
+        (self.root/transit).write_text(json.dumps({**closed, 'id': 'RETAINED-001',
+                                                 'dependencies': [lower]}), encoding='utf-8')
+        tasks = [{**self.task, 'dependencies': [path]} for path in (canonical, lower, transit)]
+        saved = [self.run_packet(task) for task in tasks]
+        self.set_delivery_scope()
+        with self.assertRaisesRegex(ValueError, 'Task or dependency is parked'):
+            self.run_packet({**self.task, 'id': 'PARKED-001', 'review_evidence_path': '.ai/evidence/PARKED-001/'})
+        for task, packet in zip(tasks, saved):
+            with self.subTest(dependencies=task['dependencies']):
+                with self.assertRaisesRegex(ValueError, 'Task or dependency is parked'):
+                    self.run_packet(task)
+                with self.assertRaisesRegex(ValueError, 'Task or dependency is parked'):
+                    o.verify(packet, root=self.root, head=self.head)
+
+    def test_current_scope_requires_scoped_routes_and_excludes_parked_writes(self):
+        self.set_delivery_scope()
+        task = {**self.task, 'dependencies': [], 'delivery_scope': 'CURRENT',
+                'routes': ['S01'], 'acceptance': ['Direct booking only']}
+        packet = self.run_packet(task)
+        self.assertIn('current delivery plan', packet['instruction'])
+        with self.assertRaisesRegex(ValueError, 'Task must use the current delivery scope'):
+            self.run_packet({**task, 'routes': ['S01', 'S14']})
+        with self.assertRaisesRegex(ValueError, 'Task must use the current delivery scope'):
+            self.run_packet({**task, 'acceptance': ['Inquiry-to-booking story']})
+        with self.assertRaisesRegex(ValueError, 'Write path is parked'):
+            self.run_packet({**task, 'write_paths': ['docs/PARKED/spec.md']})
+        self.run_packet(task)
+        (self.root/'docs/current.md').write_text('Changed delivery scope', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Packet no longer matches'):
+            o.verify(packet, root=self.root, head=self.head)
+
+    def test_ancestor_scope_cannot_include_parked_work(self):
+        self.set_delivery_scope()
+        state_path = self.root/'.ai/state/project.json'
+        state = json.loads(state_path.read_text(encoding='utf-8'))
+        state_path.write_text(json.dumps({**state, 'implementation_authorized': True}), encoding='utf-8')
+        task = {**self.task, 'id': 'APP-001', 'kind': 'implementation', 'owner_role': 'orchestrator',
+                'review_evidence_path': '.ai/evidence/APP-001/'}
+        with self.assertRaisesRegex(ValueError, 'Write path is parked'):
+            self.run_packet({**task, 'write_paths': ['iosApp/', 'androidApp/']})
+        self.assertEqual(self.run_packet({**task, 'write_paths': ['iosApp/Presentation/Shell/']})['task'], 'APP-001')
 
 
 if __name__ == '__main__':
